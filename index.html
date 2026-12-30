@@ -837,6 +837,68 @@ html{scroll-padding-bottom:120px}
 .launchTitle{font-size:22px}
 .launchStepLbl{font-size:13px}
 }
+
+/* ---------- launch mobile tidy: one column, even rows, nothing ragged ---------- */
+@media(max-width:860px){
+/* context chips: even 2x2 grid instead of a ragged 3-row wrap */
+.launchCtx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 12px}
+.launchCtx span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:7px 8px;line-height:1.35}
+.launchCard{padding:20px 16px 22px;border-radius:18px;box-shadow:5px 5px 0 var(--orange);margin:0 0 14px}
+.launchHead{align-items:center;margin-bottom:16px;padding-bottom:14px;border-bottom:1.5px dashed var(--line)}
+.launchTitle{font-size:23px}
+.launchStepLbl{background:#eef2f6;border:1.5px solid var(--ink);border-radius:999px;padding:5px 11px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+/* compact upload, caption inside the frame */
+.uploadArea{min-height:150px;gap:10px;padding:18px 14px 14px;border-radius:16px}
+.uploadCircle{width:96px;height:96px;font-size:14px;gap:5px;box-shadow:3px 3px 0 rgba(11,18,32,.35)}
+.uploadCircle svg{width:23px;height:23px}
+.uploadCap{font-size:13px}
+.launchHint{font-size:12.5px;line-height:1.55;margin-top:8px}
+/* fields: one rhythm, equal input heights */
+.nameTickerRow{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.launchField{margin-top:16px}
+.launchField label{font-size:14.5px;margin-bottom:7px}
+.launchField input,.launchField textarea{height:52px;padding:0 14px;border-radius:12px}
+.launchField textarea{height:96px;min-height:96px;padding:13px 14px}
+#lnRecipient{font-family:"IBM Plex Mono",monospace;font-size:13.5px}
+/* add-links: full-width row, chevron pinned right */
+.addLinksBtn{width:100%;justify-content:space-between;border-top:1.5px dashed var(--line);margin-top:16px;padding:14px 2px 2px;font-size:15.5px;min-height:52px}
+.addLinksBtn .chev{width:30px;height:30px;flex:none;display:grid;place-items:center;background:#eef2f6;border:1.5px solid var(--ink);border-radius:50%;color:var(--ink)}
+#launchLinks .launchField:first-child{margin-top:12px}
+/* launch fee: one neat boxed row */
+.launchFeeRow{background:#f4f9e6;border:1.5px solid var(--ink);border-radius:12px;margin-top:16px;padding:14px;font-size:15.5px}
+.continueBtn,.signBtn{min-height:56px;border-radius:14px;font-size:16px;padding:14px 16px;box-shadow:3px 3px 0 var(--ink)}
+.launchErr{border-radius:12px}
+/* step 2 */
+.taxRow{grid-template-columns:minmax(0,1fr) 92px;gap:10px;margin-top:10px}
+.taxNum{height:52px;border-radius:12px;padding:0 12px 0 2px}
+.taxNum input{height:auto;padding:0 2px 0 10px}
+.devBuyNum{max-width:none;width:100%}
+#feeTableWrap{margin-top:16px}
+.feeIntro{font-size:13px}
+.feeTable th{vertical-align:middle}
+.feeTable td{padding:10px 4px}
+.launchWarn{border-radius:12px;font-size:13px}
+#view-launch .summaryBox{padding:15px;font-size:13.5px;line-height:1.65;margin-top:18px}
+/* copy / ask: equal halves, one row */
+.launchSmallRow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.launchSmallRow .smallBtn{width:100%;min-height:46px;padding:8px 6px;font-size:11px;line-height:1.35;border-radius:10px;box-shadow:3px 3px 0 var(--ink)}
+#view-launch .previewBox{padding:16px 15px;border-radius:14px;box-shadow:5px 5px 0 var(--orange)}
+#view-launch .previewBox h3{font-size:15px;line-height:1.45}
+#view-launch .previewBox pre{font-size:12px;line-height:1.65}
+#view-launch .previewBox .ctaRow{margin-top:14px!important}
+#view-launch .previewBox .btn{min-height:50px;border-radius:12px;justify-content:center}
+.launchBtnRow{grid-template-columns:104px minmax(0,1fr);gap:10px;margin-top:18px}
+.backBtn{min-height:56px;border-radius:14px;font-size:15px;padding:14px 10px;box-shadow:3px 3px 0 var(--ink)}
+.signBtn{margin-top:10px}
+#launchStep2>.launchHint:last-child{background:#f6f9fc;border:1.5px dashed var(--line);border-radius:12px;padding:13px 14px;margin-top:16px!important}
+/* form is the page on mobile launch: no footer wall under it */
+main:has(#view-launch.on) footer{display:none}
+}
+@media(max-width:430px){
+.launchCtx span{font-size:10px}
+.nameTickerRow{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.launchSmallRow .smallBtn{font-size:10.5px}
+}
 </style>
 
 <!-- ============ CHAT ============ -->
@@ -1141,7 +1203,7 @@ html{scroll-padding-bottom:120px}
 
 <!-- ============ LAUNCH ============ -->
 <div class="view" id="view-launch">
-<p class="launchCtx"><span>X Layer · 196</span><span>Uniswap v4</span><span>One-sided LP · 0 OKB to start</span><span>Factory deploy soon</span></p>
+<p class="launchCtx"><span>X Layer · 196</span><span>Uniswap v4</span><span>One-sided LP · 0 OKB</span><span>Factory deploy soon</span></p>
 <div class="launchCard" id="launchCard">
 
 <!-- Step 1: token basics, Pons-style layout in Croza colours -->
