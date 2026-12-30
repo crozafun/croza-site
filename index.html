@@ -169,12 +169,16 @@ h2:before{content:"";width:14px;height:14px;background:var(--lime);box-shadow:3p
 .chainTag.core{background:var(--lime);color:var(--ink)}
 .chainTag.croza{background:var(--orange);color:#1a0e08}
 .copyIc{border:0;background:transparent;color:var(--faint);padding:4px;font-size:13px}
-.featDesc{color:var(--muted);font-size:13.5px;line-height:1.5;margin:12px 0 0;min-height:20px}
-.statRows{display:grid;grid-template-columns:1fr auto;gap:5px 14px;margin-top:16px;font-size:13.5px;align-items:center;border-top:1.5px dashed var(--line);padding-top:13px}
-.statRows span{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.statRows b{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
-.statRows .sparkCell{grid-row:1/4}
-.spark{display:block}
+.priceRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;min-height:32px}
+.featDesc{color:var(--muted);font-size:13.5px;line-height:1.5;margin:0;min-width:0;font-variant-numeric:tabular-nums}
+.featDesc b{color:var(--ink);font-weight:800}
+.sparkWrap{flex:none;line-height:0}
+.spark{display:block;width:84px;height:32px}
+.statGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px;border-top:1.5px dashed var(--line);padding-top:13px}
+.statGrid>div{min-width:0}
+.statGrid>div+div{border-left:1.5px dashed var(--line);padding-left:10px}
+.statGrid span{display:block;color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;margin-bottom:3px}
+.statGrid b{display:block;font-size:15px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
 /* departure table */
 .tableCard{background:linear-gradient(90deg,var(--orange) 0 25%,var(--lime) 25% 50%,var(--sky) 50% 75%,var(--violet) 75%) top/100% 7px no-repeat,#fff;border:2px solid var(--ink);border-radius:6px;box-shadow:var(--shadow);padding:7px 18px 8px;overflow:hidden}
 table{width:100%;border-collapse:collapse;font-size:15px}
@@ -386,7 +390,7 @@ aside :focus-visible,.hero :focus-visible,footer :focus-visible{outline-color:va
 .starBtn{padding:2px 1px}
 .trendNums>div{min-width:0}
 .trendNums>div:nth-child(2){text-align:right}
-.trendNums b,.metaRows b,.statRows b{white-space:nowrap}
+.trendNums b,.metaRows b,.statGrid b{white-space:nowrap}
 .metaRows b{font-variant-numeric:tabular-nums}
 .tokTile{letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.28);flex:none;font-family:"IBM Plex Mono",monospace}
 .cellTok .tokMain{min-width:0;flex:1}
@@ -404,7 +408,10 @@ aside :focus-visible,.hero :focus-visible,footer :focus-visible{outline-color:va
  .tokName{font-size:15px}
  .trendCard .pct{font-size:13.5px}
  .trendNums b{font-size:16px}
- .spark{width:74px;height:auto}
+ .spark{width:76px;height:29px}
+ .statGrid{gap:8px}
+ .statGrid>div+div{padding-left:8px}
+ .statGrid b{font-size:14.5px}
  td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
  td .visitBtn{margin-left:auto}
  .tableCard{padding:7px 14px 8px}
@@ -1767,9 +1774,10 @@ function barsHtml(t){
 function featCard(t){
  return '<article class="featCard" data-open="'+esc(t.addr)+'"><div class="tokTop">'+avatarHtml(t)
  +'<div class="tokMain"><div class="tokName" title="'+esc(dispName(t))+'">'+esc(dispName(t))+'</div><div class="tokSym"><span class="symTxt">$'+esc(t.sym)+'</span> <button class="copyIc" data-copy="'+esc(t.addr)+'" aria-label="copy contract">⧉</button> '+chainTag(t)+'</div></div>'+starBtn(t)+'</div>'
- +'<p class="featDesc">'+(t.kind==="croza"?fmtAge(t.created)+' · ':"")+fmtPrice(t.price)+' · '+pctHtml(t.ch24)+' today</p>'
- +'<div class="statRows"><span>Market Cap</span><b>'+fmtUsd(t.fdv)+'</b><span class="sparkCell">'+sparkSvg(t)+'</span>'
- +'<span>Liquidity</span><b>'+fmtUsd(t.liq)+'</b><span>24h Volume</span><b>'+fmtUsd(t.vol24)+'</b></div></article>';
+ +'<div class="priceRow"><p class="featDesc">'+(t.kind==="croza"?fmtAge(t.created)+' · ':"")+'<b>'+fmtPrice(t.price)+'</b> · '+pctHtml(t.ch24)+' today</p><span class="sparkWrap">'+sparkSvg(t)+'</span></div>'
+ +'<div class="statGrid"><div><span>Market Cap</span><b>'+fmtUsd(t.fdv)+'</b></div>'
+ +'<div><span>Liquidity</span><b>'+fmtUsd(t.liq)+'</b></div>'
+ +'<div><span>24h Volume</span><b>'+fmtUsd(t.vol24)+'</b></div></div></article>';
 }
 function trendCard(t){
  var ch=t.ch24;
