@@ -13697,7 +13697,7 @@ main:has(#view-launch.on) footer{display:none}
 <div class="pageHead"><h2>Automations</h2><p>Little cloud routines that watch the live feed while this tab is open — Croza-launch pings, watchlist moves, copycat spotting on the board. Read-only: they watch and ping, they never trade or sign.</p></div>
 <div class="previewNote"><span aria-hidden="true">☁️</span><span><b>Local &amp; live in this tab</b><br>Routines run here, in your browser, on the same live feed as Discover. They check on every feed refresh (and when you tap “Check now”). Close the tab and they pause — download a recipe to keep it, re-import it anytime.</span></div>
 <div class="skillGrid">
-<div class="skillCard"><div class="skillHead sh-orange"><span class="pxCloud" aria-hidden="true"></span><span class="skillIcon" aria-hidden="true">🔔</span><span class="liveTag">● Live</span></div><div class="skillBody"><h3>Croza launch alerts</h3><p>A ping when a brand-new Croza launch starts actually moving — volume, not just noise. (Factory deploy soon; no launches to ping yet.)</p><ol class="howTo"><li>Save a routine below</li><li>croza checks Croza launches each refresh</li><li>Alerts land in the log + a toast</li></ol><button class="cmdChip" data-go="freshalerts">$ croza alerts<small>open Fresh Alerts →</small></button></div></div>
+<div class="skillCard"><div class="skillHead sh-orange"><span class="pxCloud" aria-hidden="true"></span><span class="skillIcon" aria-hidden="true">🔔</span><span class="liveTag">● Live</span></div><div class="skillBody"><h3>Croza launch alerts</h3><p>A ping when a brand-new Croza launch starts actually moving — volume, not just noise. (Pings on new Croza factory launches.)</p><ol class="howTo"><li>Save a routine below</li><li>croza checks Croza launches each refresh</li><li>Alerts land in the log + a toast</li></ol><button class="cmdChip" data-go="freshalerts">$ croza alerts<small>open Fresh Alerts →</small></button></div></div>
 <div class="skillCard"><div class="skillHead sh-sky"><span class="pxCloud" aria-hidden="true"></span><span class="skillIcon" aria-hidden="true">🌧️</span><span class="liveTag">● Live</span></div><div class="skillBody"><h3>Dip umbrella</h3><p>Your watchlist, watched quietly. Big drops or sudden pumps get a heads-up before the group chat does.</p><ol class="howTo"><li>Star tokens into your watchlist</li><li>Save a watchlist-move routine</li><li>croza pings you — never trades for you</li></ol><button class="cmdChip" data-try="watchlist">$ croza watchlist<small>your starred tokens →</small></button></div></div>
 <div class="skillCard"><div class="skillHead sh-violet"><span class="pxCloud" aria-hidden="true"></span><span class="skillIcon" aria-hidden="true">🛡️</span><span class="liveTag">● Live</span></div><div class="skillBody"><h3>Copycat guard</h3><p>Watch a ticker: if another contract shows up on the Croza board using the same symbol, croza flags it with both contracts side by side.</p><ol class="howTo"><li>Enter the symbol + real contract</li><li>Save the routine</li><li>Lookalikes get flagged in the log</li></ol><button class="cmdChip" data-go="discover">$ croza discover<small>verify by contract, never symbol →</small></button></div></div>
 </div>
@@ -14075,7 +14075,7 @@ main:has(#view-launch.on) footer{display:none}
 <h3>Chat commands</h3>
 <p>croza understands plain asks, not just exact commands — these are the reliable ones. Tap <b>Copy</b> and paste into chat:</p>
 <div class="docTableWrap"><table class="cmdTable"><thead><tr><th>You type</th><th>croza answers</th></tr></thead><tbody>
-<tr><td><code>fresh launches</code><button class="docCopy" data-copy="fresh launches" data-copy-msg="command copied ☁️">Copy</button></td><td>Newest Croza launches, with price, 24h move, volume and age. (Factory soon — honestly empty until then.)</td></tr>
+<tr><td><code>fresh launches</code><button class="docCopy" data-copy="fresh launches" data-copy-msg="command copied ☁️">Copy</button></td><td>Newest Croza launches, with price, 24h move, volume and age — read from the factory's Launched events.</td></tr>
 <tr><td><code>core</code><button class="docCopy" data-copy="core" data-copy-msg="command copied ☁️">Copy</button></td><td>The X Layer core board: USDG, USDC, USDe, USDT, WOKB, xETH, xBTC, xSOL.</td></tr>
 <tr><td><code>trending</code> · <code>gainers</code> · <code>dips</code></td><td>What's hot, what's pumping, what's dumping today.</td></tr>
 <tr><td><code>v4</code> · <code>uniswap</code></td><td>Why the board is core + Croza launches only, even though Croza launches trade in Uniswap v4 pools.</td></tr>
@@ -14353,6 +14353,151 @@ function verifyCrozaLaunches(candidates){
  return attempt(0);
  }).catch(function(){return done()});
 }
+
+/* Croza launches straight from the factory's Launched events — the source of
+   truth. GeckoTerminal only enriches market numbers once a pool trades; a
+   fresh launch with 0 OKB liquidity (like the first TEST) still belongs on
+   the board. X Layer RPC caps eth_getLogs at 100 blocks per call, so we scan
+   in 100-block chunks, batched, and cache launches + scanned height in
+   localStorage; each refresh only scans blocks newer than the cache. The
+   seed below is the verified event history up to the seed block, so a first
+   visit does not rescan from the factory deploy block. */
+var CROZA_FACTORY_DEPLOY_BLOCK=79917104;
+var CROZA_LAUNCHED_TOPIC="0x57492103adc2c4c0284c98735623108fd4c52e4e965173ef9270739d6ec44509";
+var CROZA_LAUNCH_SEED={scannedTo:79917381,items:[
+ {addr:"0x8aA51610F93DE8Fd4F3bab5751Ec4B98c8e87732",name:"Test",sym:"TEST",
+  creator:"0x892a9A839Af10940955402686aFc23fA730c5E95",tokenId:"45075",taxBps:0,
+  block:79917153,ts:1798686189,tx:"0xbea9571531bb41f7cd09aeb63c65dfc87c8325aee9581540e9d78b33ac9145ab"}
+]};
+var CROZA_START_PRICE_OKB=5.060780335729542e-8; /* pool init tick: ~1.98e7 token/OKB */
+function xlRpcBatch(reqs){
+ function attempt(i){
+  if(i>=XL_RPCS.length)return Promise.reject(new Error("rpc unreachable"));
+  return fetch(XL_RPCS[i],{method:"POST",headers:{"content-type":"application/json"},
+   body:JSON.stringify(reqs.map(function(r,idx){return{jsonrpc:"2.0",id:idx,method:r[0],params:r[1]}}))})
+  .then(function(r){if(!r.ok)throw new Error("rpc "+r.status);return r.json()})
+  .then(function(res){
+   if(!Array.isArray(res))throw new Error("bad rpc reply");
+   var out=new Array(reqs.length);
+   res.forEach(function(x){out[x.id]=x});
+   return out;
+  }).catch(function(){return attempt(i+1)});
+ }
+ return attempt(0);
+}
+function decodeAbiString(data,byteOff){
+ var hex=data.replace(/^0x/,"");
+ var w=byteOff/32;
+ var len=parseInt(hex.substr(w*64,64),16);
+ if(!len||len>512)return"";
+ var bytes=hex.substr((w+1)*64,len*2),out="";
+ for(var i=0;i<bytes.length;i+=2)out+=String.fromCharCode(parseInt(bytes.substr(i,2),16));
+ try{return decodeURIComponent(escape(out))}catch(e){return out}
+}
+function parseLaunchedLog(l){
+ try{
+  var hex=(l.data||"").replace(/^0x/,"");
+  var word=function(i){return hex.substr(i*64,64)};
+  return{
+   addr:"0x"+l.topics[1].slice(-40),
+   creator:"0x"+l.topics[2].slice(-40),
+   tokenId:BigInt("0x"+word(0)).toString(),
+   taxBps:parseInt(word(1),16),
+   name:decodeAbiString(l.data,parseInt(word(3),16)),
+   sym:decodeAbiString(l.data,parseInt(word(4),16)),
+   block:parseInt(l.blockNumber,16),ts:0,tx:l.transactionHash
+  };
+ }catch(e){return null}
+}
+function crozaLaunchCache(){
+ try{
+  var c=JSON.parse(localStorage.getItem("crozaLaunchesV1")||"null");
+  if(c&&c.factory&&CROZA_FACTORY&&c.factory.toLowerCase()===CROZA_FACTORY.toLowerCase()
+     &&Array.isArray(c.items)&&c.scannedTo>=CROZA_LAUNCH_SEED.scannedTo)return c;
+ }catch(e){}
+ return{factory:CROZA_FACTORY,scannedTo:CROZA_LAUNCH_SEED.scannedTo,
+        items:CROZA_LAUNCH_SEED.items.slice()};
+}
+var factoryScanP=null;
+function fetchFactoryLaunches(){
+ if(!CROZA_FACTORY)return Promise.resolve([]);
+ if(factoryScanP)return factoryScanP;
+ var cache=crozaLaunchCache();
+ factoryScanP=xlRpcBatch([["eth_blockNumber",[]]]).then(function(res){
+  var bn=res[0]&&res[0].result?parseInt(res[0].result,16):0;
+  if(!bn||bn<=cache.scannedTo)return cache.items;
+  var chunks=[];
+  for(var b=cache.scannedTo+1;b<=bn;b+=100)chunks.push([b,Math.min(b+99,bn)]);
+  var found=[],failed=[];
+  function runBatch(i){
+   if(i>=chunks.length)return Promise.resolve();
+   var slice=chunks.slice(i,i+4);
+   return xlRpcBatch(slice.map(function(c){
+    return["eth_getLogs",[{address:CROZA_FACTORY,topics:[CROZA_LAUNCHED_TOPIC],
+     fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]];
+   })).then(function(out){
+    out.forEach(function(x,idx){
+     if(x&&Array.isArray(x.result))x.result.forEach(function(l){
+      var it=parseLaunchedLog(l);if(it)found.push(it);
+     });
+     else failed.push(slice[idx]);
+    });
+   }).catch(function(){slice.forEach(function(c){failed.push(c)})})
+   .then(function(){
+    return new Promise(function(r){setTimeout(r,350)}).then(function(){return runBatch(i+4)});
+   });
+  }
+  return runBatch(0).then(function(){
+   /* one retry pass for rate-limited chunks, slower */
+   var retry=failed;failed=[];
+   function runRetry(i){
+    if(i>=retry.length)return Promise.resolve();
+    var c=retry[i];
+    return xlRpcBatch([["eth_getLogs",[{address:CROZA_FACTORY,topics:[CROZA_LAUNCHED_TOPIC],
+      fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]]])
+     .then(function(out){
+      if(out[0]&&Array.isArray(out[0].result))out[0].result.forEach(function(l){
+       var it=parseLaunchedLog(l);if(it)found.push(it);
+      });else failed.push(c);
+     }).catch(function(){failed.push(c)})
+     .then(function(){
+      return new Promise(function(r){setTimeout(r,800)}).then(function(){return runRetry(i+1)});
+     });
+   }
+   return runRetry(0);
+  }).then(function(){
+   var seen={};cache.items.forEach(function(it){seen[it.addr.toLowerCase()]=1});
+   var fresh=found.filter(function(it){return !seen[it.addr.toLowerCase()]});
+   var stamp=function(){
+    cache.items=cache.items.concat(fresh);
+    if(!failed.length)cache.scannedTo=bn;
+    try{localStorage.setItem("crozaLaunchesV1",JSON.stringify(cache))}catch(e){}
+    return cache.items;
+   };
+   if(!fresh.length)return stamp();
+   return xlRpcBatch(fresh.map(function(it){
+    return["eth_getBlockByNumber",["0x"+it.block.toString(16),false]];
+   })).then(function(out){
+    out.forEach(function(x,idx){
+     if(x&&x.result&&x.result.timestamp)fresh[idx].ts=parseInt(x.result.timestamp,16);
+    });
+    return stamp();
+   }).catch(stamp);
+  });
+ }).catch(function(){return cache.items})
+ .then(function(items){factoryScanP=null;return items},
+       function(){factoryScanP=null;return cache.items});
+ return factoryScanP;
+}
+function factoryLaunchToken(it,okbPrice){
+ var price=okbPrice>0?CROZA_START_PRICE_OKB*okbPrice:0;
+ return{name:cleanName(it.name,it.sym),sym:cleanSym(it.sym),addr:it.addr,kind:"croza",
+  price:price,ch24:0,ch1:0,ch6:0,ch5m:0,vol24:0,liq:0,
+  fdv:price>0?price*1e9:0,created:it.ts?new Date(it.ts*1000).toISOString():null,
+  img:null,tx24:0,dex:"uniswap-v4-x-layer",holders:null,
+  creator:it.creator,feeRecipient:it.creator,taxBps:it.taxBps,
+  taxPct:it.taxBps!=null?(it.taxBps/100):null,tokenId:it.tokenId,launchTx:it.tx};
+}
 function fetchFeed(){
  var gen=++feedGen;feedLoading=true;renderTradeSelect();fetchOkbUsd();
  var base="https://api.geckoterminal.com/api/v2/networks/x-layer/";
@@ -14400,7 +14545,23 @@ function fetchFeed(){
   var core=CORE_TOKENS.map(function(c){return coreByAddr[c.addr]}).filter(Boolean);
   /* Croza launches: non-core pool tokens the factory confirms as its own */
   var candidates=dedupe(poolToks.filter(function(t){return !isCoreAddr(t.addr)}));
-  return verifyCrozaLaunches(candidates).then(function(croza){
+  return Promise.all([verifyCrozaLaunches(candidates),fetchFactoryLaunches()])
+  .then(function(pair){
+   var croza=pair[0],factoryItems=pair[1]||[];
+   /* factory events are the roster; pool feed only enriches market numbers */
+   var wokb0=coreByAddr["0xe538905cf8410324e03a5a23c1c177a474d59b2b"];
+   var okbPrice=wokb0&&wokb0.price>0?wokb0.price:okbUsd;
+   var byAddr={};
+   croza.forEach(function(t){byAddr[t.addr.toLowerCase()]=t});
+   factoryItems.forEach(function(it){
+    var k=it.addr.toLowerCase(),base=factoryLaunchToken(it,okbPrice),t=byAddr[k];
+    if(!t){croza.push(base);byAddr[k]=base;return}
+    if(!t.created)t.created=base.created;
+    t.creator=base.creator;t.feeRecipient=base.feeRecipient;
+    t.taxBps=base.taxBps;t.taxPct=base.taxPct;t.tokenId=base.tokenId;t.launchTx=base.launchTx;
+    if(t.needsName){t.name=base.name;t.needsName=false}
+    if(!t.price&&base.price){t.price=base.price;t.fdv=base.fdv}
+   });
    if(gen!==feedGen)return;
    if(!core.length&&!croza.length){
     if(state.loaded&&boardTokens().length){renderAll();return} /* keep last good board */
@@ -17173,7 +17334,7 @@ var ZH={
 "Routines run here, in your browser, on the same live feed as Discover. They check on every feed refresh (and when you tap “Check now”). Close the tab and they pause — download a recipe to keep it, re-import it anytime.":
 "例程在你的浏览器里运行，使用与发现页相同的实时行情。每次行情刷新时检查（点“立即检查”时也会）。关闭标签页即暂停——下载配方保存它，随时重新导入。",
 "● Live":"● 实时","Croza launch alerts":"Croza 发射提醒",
-"A ping when a brand-new Croza launch starts actually moving — volume, not just noise. (Factory deploy soon; no launches to ping yet.)":
+"A ping when a brand-new Croza launch starts actually moving — volume, not just noise. (Pings on new Croza factory launches.)":
 "当全新的 Croza 发射真正开始异动时提醒你——看交易量，不只是噪音。（工厂即将部署；暂无发射可提醒。）",
 "Save a routine below":"在下方保存一个例程","croza checks Croza launches each refresh":"croza 每次刷新都检查 Croza 发射",
 "Alerts land in the log + a toast":"提醒会进入日志并弹出提示","open Fresh Alerts →":"打开新币提醒 →",
@@ -17537,7 +17698,7 @@ var ZH={
 "croza understands plain asks, not just exact commands — these are the reliable ones. Tap":
 "croza 理解通俗的提问，不只是确切命令——这些是可靠的。点",
 "Copy":"复制","and paste into chat:":"并粘贴到聊天中：","You type":"你输入","croza answers":"croza 回答",
-"Newest Croza launches, with price, 24h move, volume and age. (Factory soon — honestly empty until then.)":
+"Newest Croza launches, with price, 24h move, volume and age — read from the factory's Launched events.":
 "最新 Croza 发射，含价格、24 小时涨跌、交易量和年龄。（工厂即将到来——在此之前诚实地为空。）",
 "The X Layer core board: USDG, USDC, USDe, USDT, WOKB, xETH, xBTC, xSOL.":
 "X Layer 核心榜单：USDG、USDC、USDe、USDT、WOKB、xETH、xBTC、xSOL。",
