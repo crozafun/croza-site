@@ -13085,7 +13085,7 @@ html[lang="zh-CN"] h1,html[lang="zh-CN"] h2,html[lang="zh-CN"] h3,html[lang="zh-
 <button class="navBtn" data-go="projects"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Croza launches</button>
 <button class="navBtn" data-go="marketplace"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 4.9L20 9l-4 3.9.9 5.6L12 15.9 7.1 18.5 8 12.9 4 9l5.6-1.1z"/></svg></span>Marketplace<span class="badge">LOCAL</span></button>
 <button class="navBtn" data-go="skills"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg></span>Skills<span class="badge">LIVE</span></button>
-<button class="navBtn" data-go="metrics"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Metrics</button>
+<button class="navBtn" data-go="metrics"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Stats</button>
 <button class="navBtn" data-go="leaderboard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></span>Leaderboard</button>
 <button class="navBtn" data-go="stake"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></span>Stake $CROZA<span class="badge soon">PLAN</span></button>
 </div>
@@ -13146,6 +13146,11 @@ html[lang="zh-CN"] h1,html[lang="zh-CN"] h2,html[lang="zh-CN"] h3,html[lang="zh-
 </div>
 
 <div class="board">
+<section>
+<div class="secHead"><h2>Croza stats</h2><span style="display:flex;gap:10px;align-items:center"><button class="viewAll" data-go="metrics">Stats + claim fees ›</button></span></div>
+<div class="statGrid" id="statGridHome"><div class="emptyState"><span class="big">☁️</span>reading Croza stats on-chain…</div></div>
+<p class="tableNote">All-time Croza launchpad totals, read from factory + pool swap events on X Layer. Creator earnings are estimated from on-chain volume (creator 0.7% + extra tax).</p>
+</section>
 <section>
 <div class="secHead"><h2>X Layer core</h2></div>
 <div class="featGrid" id="featuredGrid"><div class="emptyState"><span class="big">☁️</span>gathering clouds…</div></div>
@@ -13219,6 +13224,16 @@ html[lang="zh-CN"] h1,html[lang="zh-CN"] h2,html[lang="zh-CN"] h3,html[lang="zh-
 .metric:nth-child(2n){box-shadow:5px 5px 0 var(--orange)}
 .metric span{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .metric b{display:block;font-family:Anton,sans-serif;font-size:36px;font-weight:400;margin-top:6px;letter-spacing:.02em}
+.statGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.statCard{border:2px solid var(--ink);border-radius:22px;padding:22px 24px;color:#fff;box-shadow:5px 5px 0 var(--ink);min-width:0}
+.statCard span{display:block;color:rgba(255,255,255,.72);font-weight:600;font-size:16px}
+.statCard b{display:block;font-size:clamp(26px,4.5vw,42px);font-weight:800;letter-spacing:-.5px;margin-top:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.statCard small{display:block;color:rgba(255,255,255,.62);font-weight:600;font-size:12.5px;margin-top:6px}
+.statVol{background:linear-gradient(135deg,#3b1470,#12081f 72%)}
+.statEarn{background:linear-gradient(135deg,#5a2408,#170b04 72%)}
+.statTokens{background:linear-gradient(135deg,#4d3d05,#161104 72%)}
+.statTrades{background:linear-gradient(135deg,#0d2a6b,#050d21 72%)}
+@media(max-width:560px){.statGrid{gap:10px}.statCard{padding:16px;border-radius:18px}.statCard span{font-size:13.5px}.statCard b{font-size:24px}}
 .autoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .rankRow{display:flex;align-items:center;gap:13px;padding:13px 4px;border-bottom:1.5px dashed var(--line);font-weight:700}
 .rankRow:last-child{border-bottom:0}
@@ -13877,9 +13892,14 @@ main:has(#view-launch.on) footer{display:none}
 <p class="tableNote" style="margin-top:20px">Live skills read GeckoTerminal for X Layer core tokens + Croza launches. If the feed is down, croza says so instead of inventing numbers.</p>
 </div>
 
-<!-- ============ METRICS ============ -->
+<!-- ============ STATS ============ -->
 <div class="view" id="view-metrics">
-<div class="pageHead"><h2>Metrics</h2><p>Honest numbers from the board — X Layer core tokens plus Croza launches. Not platform totals, nothing inflated.</p></div>
+<div class="pageHead"><h2>Stats</h2><p>All-time Croza launchpad numbers, read on-chain from the factory and its Uniswap v4 pools — volume, creator earnings, tokens launched and trades. Nothing inflated.</p></div>
+<div class="statGrid" id="statGrid"><div class="emptyState"><span class="big">☁️</span>reading Croza stats on-chain…</div></div>
+<p class="tableNote" id="statNote">Volume and trades come from pool Swap events. Creator earnings are estimated from that volume at each token's creator rate (0.7% + extra tax; Croza keeps 0.3%). The exact claimable amount is whatever the locker has accrued when you claim.</p>
+<div class="secLabel">Claim creator fees <small>your launches · you only pay gas</small></div>
+<div class="card" id="statsClaimCard"><p class="claimStatus">Connect your creator wallet to see your launches and claim accrued fees here. Fees split automatically: creator 0.7% + 100% of extra tax to you, Croza 0.3%.</p><div class="ctaRow" style="margin-top:14px"><button class="btn btnPrimary" type="button" data-stats-connect="1">Connect wallet</button><button class="btn btnGhost" type="button" data-go="wallet">Open Wallet</button></div></div>
+<div class="secLabel">Board metrics <small>core + Croza · live feed</small></div>
 <div class="metricGrid" id="metricGrid"><div class="emptyState"><span class="big">☁️</span>loading metrics…</div></div>
 </div>
 
@@ -14221,6 +14241,7 @@ function go(view){
  if(view==="trade"){renderTradeSelect();if(!state.loaded&&!feedLoading)fetchFeed();refreshTradeBalances();scheduleTradeQuote()}
  if(view==="launch"){refreshLaunchWalletNote();if(typeof renderDeployPanel==="function"){renderDeployPanel();refreshDeployGas()}}
  if(view==="freshalerts"&&typeof freshAlerts!=="undefined"){freshAlerts.unread=0;faRender()}
+ if(view==="metrics"&&typeof loadCrozaStats==="function"){loadCrozaStats(false);renderStats()}
 }
 document.addEventListener("click",function(e){
  var tg=e.target.closest("[data-toggle]");
@@ -14794,6 +14815,7 @@ function renderAll(){
    +'<div class="metric"><span>Core tokens</span><b>'+core.length+'</b></div>'
    +'<div class="metric"><span>Croza launches</span><b>'+(CROZA_FACTORY?croza.length:"soon")+'</b></div>'
    +'<div class="metric"><span>Tokens green today</span><b>'+gainers+' / '+all.length+'</b></div>';
+  if(typeof renderStats==="function")renderStats();
   /* indexes */
   var stables=core.filter(function(t){return t.coreKind==="stable"}).sort(function(a,b){return b.vol24-a.vol24});
   var wrapped=core.filter(function(t){return t.coreKind!=="stable"}).sort(function(a,b){return b.vol24-a.vol24});
@@ -15156,6 +15178,7 @@ function afterWalletChange(){
  if(typeof refreshTradeBalances==="function"){refreshTradeBalances();updateTradePreviewBtn()}
  if(typeof refreshLaunchWalletNote==="function")refreshLaunchWalletNote();
  if(typeof renderDeployPanel==="function"){renderDeployPanel();refreshDeployGas()}
+ if(typeof renderStats==="function")renderStats();
 }
 function renderWallet(){
  syncConnectBtn();
@@ -17132,6 +17155,191 @@ $("#launchCancelBtn").addEventListener("click",function(){
 });
 refreshLaunchWalletNote();
 
+
+/* ---------- Croza stats + claim (all-time, on-chain) ----------
+   Volume/trades from Swap events on every Croza pool; creator earnings
+   estimated from volume at (0.7% + extra tax). Collected events from the
+   locker track what was already claimed. Aggregates cache in localStorage
+   and only new blocks are scanned (RPC caps eth_getLogs at 100 blocks). */
+var CROZA_COLLECTED_TOPIC="0xa6058cf42e083ccff63920edc5d0c029caddc99bd6988fbe58cb8d1a52f4d097";
+var crozaStats=null,crozaStatsP=null,crozaStatsAt=0,crozaStatsErr=false;
+function fmtStatUsd(v){var n=num(v);if(n>=1e9)return"$"+(n/1e9).toFixed(2)+"B";if(n>=1e6)return"$"+(n/1e6).toFixed(2)+"M";if(n>=1e3)return"$"+(n/1e3).toFixed(2)+"K";return"$"+n.toFixed(2)}
+function statsCacheLoad(){
+ try{var c=JSON.parse(localStorage.getItem("crozaStatsV1")||"null");
+  if(c&&c.factory&&CROZA_FACTORY&&c.factory.toLowerCase()===CROZA_FACTORY.toLowerCase()&&c.per&&c.known)return c;}catch(e){}
+ return{factory:CROZA_FACTORY,scannedTo:CROZA_FACTORY_DEPLOY_BLOCK-1,known:{},per:{}};
+}
+function statsPer(cache,addr){
+ var k=addr.toLowerCase();
+ if(!cache.per[k])cache.per[k]={trades:0,volOkb:0,creatorOkb:0,crozaOkb:0,claimedCreatorOkb:0,claimedCrozaOkb:0,claims:0};
+ return cache.per[k];
+}
+function scanLogsRange(address,topics,from,to){
+ if(to<from)return Promise.resolve({logs:[],failed:0});
+ var chunks=[];for(var b=from;b<=to;b+=100)chunks.push([b,Math.min(b+99,to)]);
+ var logs=[],failed=0;
+ function run(i){
+  if(i>=chunks.length)return Promise.resolve();
+  var slice=chunks.slice(i,i+4);
+  return xlRpcBatch(slice.map(function(c){
+   return["eth_getLogs",[{address:address,topics:topics,fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]];
+  })).then(function(out){
+   out.forEach(function(x){if(x&&Array.isArray(x.result))logs=logs.concat(x.result);else failed++});
+  }).catch(function(){failed+=slice.length})
+  .then(function(){return new Promise(function(r){setTimeout(r,300)}).then(function(){return run(i+4)})});
+ }
+ return run(0).then(function(){return{logs:logs,failed:failed}});
+}
+function loadCrozaStats(force){
+ if(!CROZA_FACTORY)return Promise.resolve(null);
+ if(crozaStatsP)return crozaStatsP;
+ if(!force&&crozaStats&&Date.now()-crozaStatsAt<60000)return Promise.resolve(crozaStats);
+ fetchOkbUsd();
+ crozaStatsP=Promise.all([fetchFactoryLaunches(),loadEthers()]).then(function(res){
+  var items=res[0]||[],ethers=res[1];
+  var cache=statsCacheLoad();
+  var poolOf={},byPool={},byTokenId={};
+  items.forEach(function(it){
+   var fee=10000+(it.taxBps||0)*100;
+   var pid=ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(
+    ["address","address","uint24","int24","address"],
+    [ethers.ZeroAddress,it.addr,fee,200,ethers.ZeroAddress])).toLowerCase();
+   poolOf[it.addr.toLowerCase()]=pid;byPool[pid]=it;byTokenId[String(it.tokenId)]=it;
+  });
+  return xlRpcBatch([["eth_blockNumber",[]]]).then(function(bres){
+   var bn=bres[0]&&bres[0].result?parseInt(bres[0].result,16):0;
+   if(!bn)throw new Error("no block");
+   var poolIds=Object.keys(byPool);
+   var jobs=[];
+   /* backfill pools first seen after the cache height */
+   items.forEach(function(it){
+    var pid=poolOf[it.addr.toLowerCase()];
+    if(!cache.known[pid]&&it.block&&it.block<=cache.scannedTo)
+     jobs.push(scanLogsRange(V4_POOL_MANAGER,[V4_SWAP_TOPIC,pid],it.block,cache.scannedTo));
+   });
+   var mainFrom=Math.max(CROZA_FACTORY_DEPLOY_BLOCK,cache.scannedTo+1);
+   if(poolIds.length&&bn>=mainFrom)
+    jobs.push(scanLogsRange(V4_POOL_MANAGER,[V4_SWAP_TOPIC,poolIds],mainFrom,bn));
+   if(bn>=mainFrom)
+    jobs.push(scanLogsRange(CROZA_LOCKER,[CROZA_COLLECTED_TOPIC],mainFrom,bn));
+   return Promise.all(jobs).then(function(parts){
+    var failed=parts.reduce(function(s,p){return s+p.failed},0);
+    if(failed)throw new Error("log scan incomplete");
+    parts.forEach(function(p){p.logs.forEach(function(l){
+     if(l.address&&l.address.toLowerCase()===CROZA_LOCKER.toLowerCase()){
+      var tid=BigInt(l.topics[1]).toString(),it2=byTokenId[tid];if(!it2)return;
+      var h=(l.data||"").replace(/^0x/,""),w=function(i){return h.substr(i*64,64)};
+      var per2=statsPer(cache,it2.addr);
+      per2.claimedCreatorOkb+=Number(BigInt("0x"+w(2)))/1e18;
+      per2.claimedCrozaOkb+=Number(BigInt("0x"+w(3)))/1e18;
+      per2.claims++;
+     }else{
+      var it=byPool[String(l.topics[1]).toLowerCase()];if(!it)return;
+      var hh=(l.data||"").replace(/^0x/,"");
+      var a0=BigInt("0x"+hh.substr(0,64));if(a0>=2n**255n)a0-=2n**256n;
+      var vol=Math.abs(Number(a0))/1e18,per=statsPer(cache,it.addr);
+      per.trades++;per.volOkb+=vol;
+      per.creatorOkb+=vol*(70+(it.taxBps||0))/10000;
+      per.crozaOkb+=vol*30/10000;
+     }
+    })});
+    poolIds.forEach(function(pid){cache.known[pid]=1});
+    if(bn>cache.scannedTo)cache.scannedTo=bn;
+    try{localStorage.setItem("crozaStatsV1",JSON.stringify(cache))}catch(e){}
+    var tot={trades:0,volOkb:0,creatorOkb:0,crozaOkb:0,claimedCreatorOkb:0};
+    items.forEach(function(it){var per=statsPer(cache,it.addr);
+     tot.trades+=per.trades;tot.volOkb+=per.volOkb;tot.creatorOkb+=per.creatorOkb;
+     tot.crozaOkb+=per.crozaOkb;tot.claimedCreatorOkb+=per.claimedCreatorOkb;});
+    crozaStats={launches:items,per:cache.per,tot:tot,block:bn};
+    crozaStatsAt=Date.now();crozaStatsErr=false;
+    renderStats();
+    return crozaStats;
+   });
+  });
+ }).catch(function(){
+  crozaStatsErr=true;
+  if(!crozaStats){var cache=statsCacheLoad();
+   crozaStats={launches:crozaLaunches().map(function(t){return{addr:t.addr,name:t.name,sym:t.sym,creator:t.creator,tokenId:t.tokenId,taxBps:t.taxBps,block:t.launchBlock}}),
+    per:cache.per,tot:{trades:0,volOkb:0,creatorOkb:0,crozaOkb:0,claimedCreatorOkb:0},block:cache.scannedTo};
+   Object.keys(cache.per).forEach(function(k){var per=cache.per[k];
+    crozaStats.tot.trades+=per.trades;crozaStats.tot.volOkb+=per.volOkb;
+    crozaStats.tot.creatorOkb+=per.creatorOkb;crozaStats.tot.crozaOkb+=per.crozaOkb;
+    crozaStats.tot.claimedCreatorOkb+=per.claimedCreatorOkb;});
+  }
+  renderStats();
+  return crozaStats;
+ }).then(function(r){crozaStatsP=null;return r},function(){crozaStatsP=null;return crozaStats});
+ return crozaStatsP;
+}
+function statCardsHtml(){
+ if(!crozaStats)return '<div class="emptyState"><span class="big">☁️</span>reading Croza stats on-chain…</div>';
+ var okb=(typeof okbUsd!=="undefined"&&okbUsd>0)?okbUsd:0,t=crozaStats.tot;
+ function usd(okbAmt){return okb>0?fmtStatUsd(okbAmt*okb):"—"}
+ function sub(okbAmt){return okbAmt.toLocaleString(undefined,{maximumFractionDigits:4})+" OKB all-time"}
+ return '<div class="statCard statVol"><span>Volume</span><b>'+usd(t.volOkb)+'</b><small>'+sub(t.volOkb)+'</small></div>'
+  +'<div class="statCard statEarn"><span>Creator earnings</span><b>'+usd(t.creatorOkb)+'</b><small>'+sub(t.creatorOkb)+' · est.</small></div>'
+  +'<div class="statCard statTokens"><span>Tokens launched</span><b>'+crozaStats.launches.length.toLocaleString()+'</b><small>via the Croza factory</small></div>'
+  +'<div class="statCard statTrades"><span>Trades</span><b>'+t.trades.toLocaleString()+'</b><small>pool swaps all-time</small></div>';
+}
+function renderStats(){
+ var html=statCardsHtml();
+ ["#statGrid","#statGridHome"].forEach(function(sel){var el=$(sel);if(el)el.innerHTML=html});
+ var note=$("#statNote");
+ if(note&&crozaStats)note.textContent="All-time to X Layer block "+crozaStats.block.toLocaleString()
+  +(crozaStatsErr?" · live scan hiccuped, showing last cached totals":"")
+  +". Volume and trades come from pool Swap events. Creator earnings are estimated from that volume at each token's creator rate (0.7% + extra tax; Croza keeps 0.3%). The exact claimable amount is whatever the locker has accrued when you claim.";
+ renderStatsClaim();
+}
+function renderStatsClaim(){
+ var card=$("#statsClaimCard");if(!card)return;
+ if(!walletAddr){
+  card.innerHTML='<p class="claimStatus">Connect your creator wallet to see your launches and claim accrued fees here. Fees split automatically: creator 0.7% + 100% of extra tax to you, Croza 0.3%.</p>'
+   +'<div class="ctaRow" style="margin-top:14px"><button class="btn btnPrimary" type="button" data-stats-connect="1">Connect wallet</button>'
+   +'<button class="btn btnGhost" type="button" data-go="wallet">Open Wallet</button></div>';
+  var cb=card.querySelector("[data-stats-connect]");
+  if(cb)cb.addEventListener("click",function(){openConnect("signin")});
+  return;
+ }
+ if(!crozaStats){card.innerHTML='<p class="claimStatus">loading your Croza launches…</p>';loadCrozaStats(false);return}
+ var me=walletAddr.toLowerCase(),isFeeWallet=me===CROZA_FEE_WALLET.toLowerCase();
+ var mine=crozaStats.launches.filter(function(it){return isFeeWallet||String(it.creator||"").toLowerCase()===me});
+ mine.sort(function(a,b){return (b.block||0)-(a.block||0)});
+ var okb=(typeof okbUsd!=="undefined"&&okbUsd>0)?okbUsd:0;
+ var head='<b>Claim creator fees</b> · '+(isFeeWallet
+  ?"Croza fee wallet — collect any launch; Croza 0.3% lands here, creator share goes to each creator."
+  :"your launches — collect accrued pool fees; you keep 0.7% + 100% of extra tax, Croza 0.3% is sent automatically. You only pay gas.");
+ if(!mine.length){
+  card.innerHTML=head+'<p class="claimStatus">No Croza launches for this wallet yet. Launch a token first — its Claim fees button will appear here, in Wallet, and on the token page.</p>'
+   +'<div class="ctaRow" style="margin-top:14px"><button class="btn btnPrimary" type="button" data-go="launch">Launch a token</button></div>';
+  return;
+ }
+ card.innerHTML=head+mine.map(function(it,i){
+  var per=crozaStats.per[it.addr.toLowerCase()]||{trades:0,volOkb:0,creatorOkb:0,crozaOkb:0,claimedCreatorOkb:0,claimedCrozaOkb:0};
+  var earned=isFeeWallet?per.crozaOkb:per.creatorOkb;
+  var claimed=isFeeWallet?per.claimedCrozaOkb:per.claimedCreatorOkb;
+  var claimable=Math.max(0,earned-claimed);
+  var extra=it.taxBps?(" · extra tax "+(it.taxBps/100)+"%"):"";
+  return '<div class="claimRow"><div class="claimMeta"><b>$'+esc(it.sym||"?")+'</b> '+esc(it.name||"")
+   +'<br><small>'+esc(shortAddr(it.addr))+' · creator '+esc(shortAddr(it.creator))+extra
+   +' · '+per.trades.toLocaleString()+' trades · volume '+fmtStatUsd(per.volOkb*okb)
+   +'<br>earned ≈ '+earned.toLocaleString(undefined,{maximumFractionDigits:6})+' OKB'
+   +(okb>0?' ('+fmtStatUsd(earned*okb)+')':"")
+   +' · claimed '+claimed.toLocaleString(undefined,{maximumFractionDigits:6})+' OKB'
+   +' · <b>claimable ≈ '+claimable.toLocaleString(undefined,{maximumFractionDigits:6})+' OKB</b></small></div>'
+   +(per.trades?'<button class="smallBtn solid" type="button" data-stats-claim="'+i+'">Claim fees</button>':'<button class="smallBtn" type="button" disabled>No fees yet</button>')+'</div>'
+   +'<p class="claimStatus" data-stats-claim-status="'+i+'"></p>';
+ }).join("");
+ $$("#statsClaimCard [data-stats-claim]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var it=mine[num(b.getAttribute("data-stats-claim"))];
+   var st=$("#statsClaimCard [data-stats-claim-status='"+b.getAttribute("data-stats-claim")+"']");
+   claimFees({addr:it.addr,sym:it.sym,tokenId:it.tokenId},b,st);
+   setTimeout(function(){loadCrozaStats(true)},20000);
+  });
+ });
+}
+loadCrozaStats(false);
+
 fetchFeed();
 setInterval(fetchFeed,90000);
 </script>
@@ -17149,7 +17357,7 @@ var ZH={
 "Connect":"连接","New Chat":"新建聊天","Agent":"智能体","Chat":"聊天","Wallet":"钱包","Trade":"交易",
 "Automations":"自动化","LOCAL":"本地","Explore":"探索","Fresh Alerts":"新币提醒","LIVE":"实时",
 "Discover":"发现","Indexes":"指数","Croza launches":"Croza 发射","Marketplace":"市场","Skills":"技能",
-"Metrics":"数据指标","Leaderboard":"排行榜","Stake $CROZA":"质押 $CROZA","PLAN":"计划中",
+"Metrics":"数据指标","Stats":"数据统计","Creator earnings":"创作者收益","Tokens launched":"已发射代币","Claim creator fees":"领取创作者费用","Claim fees":"领取费用","Connect wallet":"连接钱包","Open Wallet":"打开钱包","Board metrics":"榜单指标","Croza stats":"Croza 数据统计","Stats + claim fees ›":"数据统计 + 领取费用 ›","Leaderboard":"排行榜","Stake $CROZA":"质押 $CROZA","PLAN":"计划中",
 "Resources":"资源","Docs":"文档","Contact support":"联系支持","Board":"榜单","core + Croza":"核心 + Croza",
 "coming soon":"即将推出","Connect wallet":"连接钱包","Home":"首页","Launch":"发射","Ask":"问问",
 "open menu":"打开菜单","close menu":"关闭菜单","Croza home":"Croza 首页","Main":"主导航",
