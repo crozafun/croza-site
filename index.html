@@ -17025,6 +17025,15 @@ function readContract(addr,abi,method,args){
   return c[method].apply(c,args||[]);
  });
 }
+/* Nonpayable-but-read-only calls (Uniswap v4 quoter) must go through
+   staticCall (eth_call); a plain call on a read-only provider makes ethers
+   try to send a transaction and fail with UNSUPPORTED_OPERATION. */
+function staticReadContract(addr,abi,method,args){
+ return rpcTry(function(ethers,provider){
+  var c=new ethers.Contract(addr,abi,provider);
+  return c[method].staticCall.apply(c[method],args||[]);
+ });
+}
 function ethCall(tx){
  return rpcTry(function(ethers,provider){return provider.call(tx)});
 }
@@ -17323,7 +17332,7 @@ function probeV4Quote(tokenAddr,side,amountInRaw,taxBps){
  var zeroForOne=side==="buy";
  function tryKey(fee,ts){
   var poolKey={currency0:window.ethers.ZeroAddress,currency1:tokenAddr,fee:fee,tickSpacing:ts,hooks:window.ethers.ZeroAddress};
-  return readContract(XL.quoterV4,
+  return staticReadContract(XL.quoterV4,
    ["function quoteExactInputSingle(tuple(tuple(address currency0,address currency1,uint24 fee,int24 tickSpacing,address hooks) poolKey,bool zeroForOne,uint128 exactAmount,bytes hookData) params) returns (uint256 amountOut,uint256 gasEstimate)"],
    "quoteExactInputSingle",[{poolKey:poolKey,zeroForOne:zeroForOne,exactAmount:amountInRaw,hookData:"0x"}])
    .then(function(q){return q[0]>0n?{poolKey:poolKey,amountOut:q[0],gasEstimate:q[1]}:null})
@@ -17715,7 +17724,8 @@ function simulateLaunch(noScroll){
    return ethCall(tx).then(function(){
     return estimateGasTx(tx).catch(function(){return null}).then(function(gas){
      var gasCost=gas?gas*gasPrice:null;
-     launchPlan={values:v,recipient:recipient||walletAddr,taxBps:taxBps,launchFee:launchFee,
+     var devBuyWei=v.devBuyOkb>0?ethers.parseUnits(String(v.devBuyOkb),18):0n;
+     launchPlan={values:v,recipient:recipient||walletAddr,taxBps:taxBps,launchFee:launchFee,devBuyWei:devBuyWei,
       value:launchFee+1000n,data:data,predicted:predicted,gas:gas,gasCostWei:gasCost,salt:salt,withMeta:withMeta,at:Date.now()};
      lines.splice(1,0,"from: "+walletAddr+" ("+signerName()+")","factory: "+CROZA_LAUNCH_FACTORY+(withMeta?" · launchWithMeta(name, symbol, taxBps, creatorFeeRecipient, salt, image, description, x, website, telegram)":" · launch(name, symbol, taxBps, creatorFeeRecipient, salt)"));
      if(withMeta)lines.push("image/description/links: saved on-chain in this same transaction — one signature total, logo shows on the board + coin page automatically");
@@ -17723,11 +17733,12 @@ function simulateLaunch(noScroll){
      lines.push("predicted contract: "+predicted);
      lines.push("value sent with transaction: "+fmtOkb(launchFee));
      lines.push("gas estimate: "+(gas?gas.toLocaleString()+" gas ≈ "+fmtOkb(gasCost):"unavailable — your wallet will show it at signing"));
-     if(v.devBuyOkb>0)lines.push("dev buy is a separate first buy after launch ("+v.devBuyOkb+" OKB) — it is not bundled into this launch transaction");
-     lines.push("total OKB leaving your wallet for launch ≈ "+fmtOkb(launchFee+(gasCost||0n))+(okbUsd>0?" ("+fmtUsd(parseFloat(ethers.formatEther(launchFee+(gasCost||0n)))*okbUsd)+")":""));
+     if(v.devBuyOkb>0)lines.push("dev buy: right after the launch confirms, croza quotes + simulates your "+v.devBuyOkb+" OKB first buy and asks you to sign it (second signature, min out 99% of quote) — it is not bundled into the launch transaction");
+     var totalWei=launchFee+devBuyWei+(gasCost||0n);
+     lines.push("total OKB leaving your wallet ≈ "+fmtOkb(totalWei)+(devBuyWei>0n?" + dev-buy gas":"")+(okbUsd>0?" ("+fmtUsd(parseFloat(ethers.formatEther(totalWei))*okbUsd)+")":""));
      if(bal!=null){
       lines.push("your OKB balance: "+fmtOkb(bal));
-      if(bal<launchFee+(gasCost||0n))lines.push("⚠️ balance looks short for launch fee + gas — top up this wallet with OKB first");
+      if(bal<totalWei)lines.push("⚠️ balance looks short for launch + dev buy + gas — top up this wallet with OKB first");
      }
      lines.push("simulation passed ✓ · name, symbol, extra tax and recipient are fixed forever once signed.");
      $("#launchPreviewText").textContent=lines.join("\n");
@@ -17743,6 +17754,32 @@ function simulateLaunch(noScroll){
  }).catch(function(e){
   status.textContent="🌧️ "+revertReason(e);
  }).then(function(){btn.disabled=false});
+}
+var devBuyBusy=false;
+function executeDevBuy(plan,tokenAddr,statusEl,btn){
+ if(devBuyBusy||!plan||!(plan.devBuyWei>0n))return;
+ devBuyBusy=true;if(btn)btn.disabled=true;
+ var sym=plan.values.symbol;
+ statusEl.textContent="quoting your dev buy of "+plan.values.devBuyOkb+" OKB on the fresh $"+sym+" pool…";
+ loadEthers().then(function(ethers){
+  return probeV4Quote(tokenAddr,"buy",plan.devBuyWei,plan.taxBps).then(function(hit){
+   if(!hit)throw new Error("no quote for the dev buy yet — tap the button to retry in a moment");
+   var minOut=hit.amountOut*99n/100n;
+   var data=encodeV4Swap(ethers,{poolKey:hit.poolKey},"buy",tokenAddr,plan.devBuyWei,minOut);
+   var tx={from:walletAddr,to:XL.universalRouter,data:data,value:plan.devBuyWei};
+   statusEl.textContent="dev buy quote ≈ "+fmtUnitsTrim(hit.amountOut,18,2)+" $"+sym+" (min "+fmtUnitsTrim(minOut,18,2)+") — simulating, then sign in your wallet…";
+   return ethCall(tx).then(function(){
+    return sendAndWait({to:XL.universalRouter,value:plan.devBuyWei,data:data},statusEl,"dev buy $"+sym);
+   }).then(function(res){
+    statusEl.innerHTML="✅ Dev buy confirmed — "+plan.values.devBuyOkb+" OKB into $"+esc(sym)+".<br><a target=\"_blank\" rel=\"noopener\" href=\""+explorerTx(res.hash)+"\">"+esc(res.hash)+"</a>";
+    if(btn)btn.hidden=true;
+    fetchFeed();
+   });
+  });
+ }).catch(function(e){
+  statusEl.textContent="🌧️ Dev buy not sent: "+revertReason(e)+" — your token is live either way; retry when ready.";
+  if(btn){btn.hidden=false;btn.disabled=false;btn.textContent="Retry dev buy · "+plan.values.devBuyOkb+" OKB"}
+ }).then(function(){devBuyBusy=false});
 }
 function confirmLaunch(){
  var plan=launchPlan;
@@ -17770,6 +17807,7 @@ function confirmLaunch(){
      +"<br><button class=\"smallBtn solid\" id=\"copyLaunchedCa\" type=\"button\">Copy contract</button> "
      +"<button class=\"smallBtn\" id=\"tradeLaunched\" type=\"button\">Trade it</button> "
      +"<button class=\"smallBtn\" id=\"coinLaunched\" type=\"button\">Open coin page</button>"
+     +(plan.devBuyWei>0n?"<br><br><b>Dev buy:</b> "+plan.values.devBuyOkb+" OKB first buy — quoting now, sign it in your wallet.<br><button class=\"smallBtn solid\" id=\"devBuyLaunched\" type=\"button\">Sign dev buy · "+plan.values.devBuyOkb+" OKB</button><p class=\"claimStatus\" id=\"devBuyStatus\"></p>":"")
      +(plan.withMeta
        ?((pendingLaunchImage||plan.values.desc||plan.values.twitter||plan.values.website||plan.values.telegram)?"<br><br>✅ image + description + links saved on-chain in the launch transaction — they show on the board and coin page automatically.":"")
        :((pendingLaunchImage||plan.values.desc||plan.values.twitter||plan.values.website||plan.values.telegram)
@@ -17780,6 +17818,9 @@ function confirmLaunch(){
      setTradeSide("buy");go("trade");renderTradeSelect();$("#tradeToken").value=predicted;scheduleTradeQuote();
     });
     var cn=$("#coinLaunched");if(cn)cn.addEventListener("click",function(){fetchFeed();setTimeout(function(){openToken(predicted)},600)});
+    var db=$("#devBuyLaunched");
+    if(db){db.addEventListener("click",function(){executeDevBuy(plan,predicted,$("#devBuyStatus"),db)});
+     executeDevBuy(plan,predicted,$("#devBuyStatus"),db);}
     var sm=$("#saveMetaLaunched");if(sm)sm.addEventListener("click",function(){
      saveTokenMeta(predicted,{image:pendingLaunchImage,description:plan.values.desc||"",x:plan.values.twitter||"",website:plan.values.website||"",telegram:plan.values.telegram||"",factory:CROZA_LAUNCH_FACTORY},$("#saveMetaStatus"),sm);
     });
