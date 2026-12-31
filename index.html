@@ -14033,7 +14033,7 @@ main:has(#view-launch.on) footer{display:none}
 <button class="backBtn" id="launchBackBtn" type="button">← Back</button>
 <button class="continueBtn" id="launchSimBtn" type="button">Preview launch</button>
 </div>
-<button class="signBtn" id="launchConfirmBtn" type="button" disabled>Factory belum deploy</button>
+<button class="signBtn" id="launchConfirmBtn" type="button" disabled>Factory not deployed yet</button>
 <p class="launchHint" style="margin-top:14px">How it works: the Croza factory deploys your token (1B supply, no owner/mint/blacklist), inits an OKB/token Uniswap v4 pool (fee = 1% base tax + your extra creator tax, tickSpacing 200, no hook) and mints one-sided LP — token only, 0 OKB — into a locker with no withdraw. Every buy adds OKB to the LP. Fees split from the locked LP: the 1% base tax is creator 0.7% + Croza 0.3%, and 100% of any extra tax goes to you — Croza stays 0.3%. Launch fee 0 OKB — launching costs only gas. The factory is not on mainnet yet, so signing stays honestly disabled until it is.</p>
 </div>
 
@@ -14880,7 +14880,7 @@ function launchSummary(){
  $("#launchOut").textContent=txt;
  return txt;
 }
-function invalidateLaunchPlan(msg){launchPlan=null;$("#launchPreview").hidden=true;var cb=$("#launchConfirmBtn");cb.disabled=true;cb.textContent=CROZA_FACTORY?"Preview first to sign":"Factory belum deploy";if(msg)$("#launchStatus").textContent=msg}
+function invalidateLaunchPlan(msg){launchPlan=null;$("#launchPreview").hidden=true;var cb=$("#launchConfirmBtn");cb.disabled=true;cb.textContent=CROZA_FACTORY?"Preview first to sign":"Factory not deployed yet";if(msg)$("#launchStatus").textContent=msg}
 ["lnName","lnSym","lnDesc","lnX","lnWeb","lnTg","lnRecipient","lnDevBuy"].forEach(function(id){$("#"+id).addEventListener("input",function(){launchSummary();invalidateLaunchPlan("form changed — preview again for fresh numbers")})});
 $("#lnTax").addEventListener("input",function(){$("#lnTaxRange").value=$("#lnTax").value;launchSummary();invalidateLaunchPlan()});
 $("#lnTaxRange").addEventListener("input",function(){$("#lnTax").value=$("#lnTaxRange").value;launchSummary();invalidateLaunchPlan()});
@@ -16654,7 +16654,7 @@ function byteLen(str){return new TextEncoder().encode(str).length}
 function simulateLaunch(noScroll){
  var status=$("#launchStatus"),btn=$("#launchSimBtn");
  var v=launchFormValues();
- launchPlan=null;$("#launchPreview").hidden=true;var cb0=$("#launchConfirmBtn");cb0.disabled=true;cb0.textContent=CROZA_FACTORY?"Preview first to sign":"Factory belum deploy";
+ launchPlan=null;$("#launchPreview").hidden=true;var cb0=$("#launchConfirmBtn");cb0.disabled=true;cb0.textContent=CROZA_FACTORY?"Preview first to sign":"Factory not deployed yet";
  if(!v.name||!v.symbol){status.textContent="add a token name + ticker first ☁️";return}
  if(byteLen(v.name)>64){status.textContent="name is over 64 bytes — shorten it";return}
  if(byteLen(v.symbol)>16){status.textContent="symbol is over 16 bytes — shorten it";return}
@@ -16683,10 +16683,10 @@ function simulateLaunch(noScroll){
   if(!CROZA_FACTORY){
    lines.push("predicted pool: OKB/$"+v.symbol+" on Uniswap v4 (PoolManager "+XL.poolManager+") — contract address is CREATE2-predicted once the factory is deployed");
    lines.push("total: "+(CROZA_LAUNCH_FEE_OKB+v.devBuyOkb).toFixed(4).replace(/\.?0+$/,"")+" OKB + gas (launch fee "+CROZA_LAUNCH_FEE_OKB+" OKB"+(v.devBuyOkb>0?" + dev buy "+v.devBuyOkb+" OKB":"")+" · gas quoted exactly at signing)");
-   lines.push("status: factory belum deploy — signing is disabled until the Croza factory is live on X Layer. Nothing here is fake-live.");
+   lines.push("status: factory not deployed yet — signing is disabled until the Croza factory is live on X Layer. Nothing here is fake-live.");
    $("#launchPreviewText").textContent=lines.join("\n");
    $("#launchPreview").hidden=false;
-   var cb=$("#launchConfirmBtn");cb.disabled=true;cb.textContent="Factory belum deploy";
+   var cb=$("#launchConfirmBtn");cb.disabled=true;cb.textContent="Factory not deployed yet";
    status.textContent="preview ready — factory deploy soon, signing opens then.";
    if(!noScroll)$("#launchPreview").scrollIntoView({behavior:"smooth",block:"nearest"});
    return null;
@@ -16743,7 +16743,7 @@ function simulateLaunch(noScroll){
 }
 function confirmLaunch(){
  var plan=launchPlan;
- if(!plan||!CROZA_FACTORY){toast("factory belum deploy — signing opens when it's live on X Layer ☁️");return}
+ if(!plan||!CROZA_FACTORY){toast("factory not deployed yet — signing opens when it's live on X Layer ☁️");return}
  var status=$("#launchStatus"),btn=$("#launchConfirmBtn");
  if(Date.now()-plan.at>180000){
   status.textContent="preview is over 3 minutes old — re-simulating before you sign…";
@@ -17454,7 +17454,7 @@ var ZH={
 "填写名称和符号——croza 起草完整的发射预览：池子、LP、费用和 OKB 总额。",
 "Copy launch summary":"复制发射摘要","Ask croza about fees":"问 croza 费用",
 "Cancel preview":"取消预览","← Back":"← 返回","Preview launch":"预览发射",
-"Factory belum deploy":"\u5de5\u5382\u5c1a\u672a\u90e8\u7f72",
+"Factory not deployed yet":"\u5de5\u5382\u5c1a\u672a\u90e8\u7f72",
 "Deploy Croza factory":"\u90e8\u7f72 Croza \u5de5\u5382","Not deployed yet":"\u5c1a\u672a\u90e8\u7f72","Factory live":"\u5de5\u5382\u5df2\u4e0a\u7ebf",
 "One signature from the owner wallet puts the Croza factory on X Layer. After that, launch signing below opens for everyone. You sign in your own wallet \u2014 Croza never holds keys.":"\u6240\u6709\u8005\u94b1\u5305\u7684\u4e00\u6b21\u7b7e\u540d\u5373\u53ef\u5c06 Croza \u5de5\u5382\u90e8\u7f72\u5230 X Layer\u3002\u4e4b\u540e\uff0c\u4e0b\u65b9\u7684\u53d1\u5c04\u7b7e\u540d\u5c06\u5bf9\u6240\u6709\u4eba\u5f00\u653e\u3002\u4f60\u5728\u81ea\u5df1\u7684\u94b1\u5305\u4e2d\u7b7e\u540d\u2014\u2014Croza \u6c38\u4e0d\u4fdd\u7ba1\u4f60\u7684\u79c1\u94a5\u3002",
 "Chain":"\u94fe","Deployer":"\u90e8\u7f72\u8005","Fee wallet (locked in)":"\u8d39\u7528\u94b1\u5305\uff08\u5df2\u9501\u5b9a\uff09","Launch fee (locked in)":"\u53d1\u5c04\u8d39\uff08\u5df2\u9501\u5b9a\uff09","Value sent":"\u53d1\u9001\u91d1\u989d","Gas estimate":"Gas \u9884\u4f30",
@@ -17489,7 +17489,7 @@ var ZH={
 "connect a wallet — your wallet launches and receives creator fees":"连接钱包——你的钱包负责发射并接收创作者费用",
 "preview ready — factory deploy soon, signing opens then.":"预览就绪——工厂即将部署，届时开放签名。",
 "connect a wallet first — simulation runs from your launching wallet":"先连接钱包——模拟从你的发射钱包运行",
-"factory belum deploy — signing opens when it's live on X Layer ☁️":"工厂尚未部署——在 X Layer 上线时开放签名 ☁️",
+"factory not deployed yet — signing opens when it's live on X Layer ☁️":"工厂尚未部署——在 X Layer 上线时开放签名 ☁️",
 "preview is over 3 minutes old — re-simulating before you sign…":"预览已超过 3 分钟——签名之前重新模拟…",
 "cancelled — nothing was sent.":"已取消——什么都没有发送。",
 "simulation passed ✓ · name, symbol, extra tax and recipient are fixed forever once signed.":
@@ -17814,7 +17814,7 @@ var PATTERNS=[
 [/^creator fee recipient: (.+)$/,"创作者费用接收者：$1"],
 [/^dev buy: (.+) OKB — your first buy right after launch$/,"开发者买入：$1 OKB——发射后你的第一笔买入"],
 [/^none \(LP still starts at 0 OKB; buys fill it\)$/,"无（LP 仍以 0 OKB 开始；买入填充它）"],
-[/^status: factory belum deploy — signing is disabled until the Croza factory is live on X Layer\. Nothing here is fake-live\.$/,
+[/^status: factory not deployed yet — signing is disabled until the Croza factory is live on X Layer\. Nothing here is fake-live\.$/,
  "状态：工厂尚未部署——Croza 工厂在 X Layer 上线前签名禁用。这里没有任何虚假上线。"],
 [/^factory: (.+)$/,"工厂：$1"],[/^predicted contract: (.+)$/,"预测合约：$1"],
 [/^value sent with transaction: (.+)$/,"随交易发送的价值：$1"],
