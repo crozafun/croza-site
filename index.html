@@ -14916,8 +14916,146 @@ function txRowsHtml(trades,t){
    +'<a target="_blank" rel="noopener" href="'+explorer+'/tx/'+esc(a.tx_hash||"")+'">tx ↗</a></span></div>';
  }).join("");
 }
+/* Croza launches: GeckoTerminal needs minutes to index a fresh pool (and a
+   no-trade pool never appears), so chart + txs fall back to the pool's own
+   Swap events on the Uniswap v4 PoolManager — live from the first buy. */
+var V4_SWAP_TOPIC="0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f";
+var V4_POOL_MANAGER="0x360E68faCcca8cA495c1B759Fd9EEe466db9FB32";
+function detailBucketSec(){
+ if(detailState.tf==="minute")return 60*detailState.agg;
+ if(detailState.tf==="day")return 86400*detailState.agg;
+ return 3600*detailState.agg;
+}
+function onchainCandles(oc){
+ var bucket=detailBucketSec(),byTs={};
+ function point(ts,price,vol){
+  var k=Math.floor(ts/bucket)*bucket,r=byTs[k];
+  if(!r)r=byTs[k]=[k,price,price,price,price,0];
+  r[2]=Math.max(r[2],price);r[3]=Math.min(r[3],price);r[4]=price;r[5]+=vol||0;
+ }
+ if(oc.startTs&&oc.startUsd>0)point(oc.startTs,oc.startUsd,0);
+ oc.swaps.forEach(function(s){point(s.ts,s.priceUsd,s.volUsd)});
+ var rows=Object.keys(byTs).map(function(k){return byTs[k]}).sort(function(a,b){return a[0]-b[0]});
+ if(rows.length===1){var r=rows[0];rows.push([r[0]+bucket,r[4],r[4],r[4],r[4],0])}
+ return rows;
+}
+function onchainTxHtml(oc,t){
+ if(!oc.swaps.length)return '<div class="txEmpty">no trades yet — the first buy starts this chart ☁️</div>';
+ var explorer="https://www.okx.com/web3/explorer/xlayer";
+ return oc.swaps.slice().reverse().slice(0,20).map(function(s){
+  var when=new Date(s.ts*1000);
+  var clock=when.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  return '<div class="txRow"><span class="txTime">'+esc(clock)+'<br>'+esc(fmtAgoShort(when.toISOString()))+'</span>'
+   +'<span class="txPill '+s.kind+'">'+s.kind.toUpperCase()+'</span>'
+   +'<span class="txAmt">'+esc(fmtAmt(s.tokenAmt))+' $'+esc(t.sym)+'<small>'+fmtUsd(s.volUsd)+' · '+fmtPrice(s.priceUsd)+'</small></span>'
+   +'<span class="txMeta"><a target="_blank" rel="noopener" href="'+explorer+'/address/'+esc(s.sender)+'">'+esc(shortAddr(s.sender))+'</a><br>'
+   +'<a target="_blank" rel="noopener" href="'+explorer+'/tx/'+esc(s.tx)+'">tx ↗</a></span></div>';
+ }).join("");
+}
+function renderOnchainDetail(seq,t){
+ var oc=detailState.onchain;if(!oc||seq!==detailState.seq)return;
+ var chart=$("#detailChart");if(chart)chart.innerHTML=candleSvg(onchainCandles(oc));
+ var txs=$("#detailTxs");if(txs)txs.innerHTML=onchainTxHtml(oc,t);
+ var lbl=$("#detailPairLbl");
+ if(lbl)lbl.textContent="pool: $"+t.sym+" / OKB · Uniswap v4 · "
+  +(oc.swaps.length?"on-chain swaps":"awaiting first buy");
+ var txLbl=$("#detailTxLbl");
+ if(txLbl)txLbl.textContent="live · on-chain swaps · updated "
+  +new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+ var nowS=Math.floor(Date.now()/1000),vol24=0,tx24=0,netOkb=0;
+ oc.swaps.forEach(function(sw){
+  if(sw.ts>=nowS-86400){vol24+=sw.volUsd;tx24++}
+  netOkb+=sw.kind==="buy"?sw.okbAmt:-sw.okbAmt;
+ });
+ var lastPx=oc.swaps.length?oc.swaps[oc.swaps.length-1].priceUsd:oc.startUsd;
+ var setKv=function(id,v){var e=$(id);if(e&&v)e.textContent=v};
+ if(lastPx>0)setKv("#detailFdv",fmtUsd(lastPx*1e9));
+ if(oc.okbUsd>0&&netOkb>0)setKv("#detailLiq","≈ "+fmtUsd(netOkb*oc.okbUsd));
+ setKv("#detailVol",fmtUsd(vol24));
+ setKv("#detailTx24",tx24.toLocaleString());
+ if(oc.swaps.length){
+  var last=oc.swaps[oc.swaps.length-1],pe=$("#detailPrice");
+  if(pe&&last.priceUsd>0){
+   var ch=oc.startUsd>0?(last.priceUsd/oc.startUsd-1)*100:0;
+   pe.innerHTML=fmtPrice(last.priceUsd)+' <span class="'+(ch>=0?"up":"down")
+    +'" style="font-size:16px">'+(ch>=0?"+":"")+ch.toFixed(2)+'% since launch</span>';
+  }
+ }
+}
+function loadDetailOnchain(seq,t){
+ var lbl=$("#detailPairLbl");if(lbl)lbl.textContent="pool: $"+t.sym+" / OKB · Uniswap v4 · reading swaps…";
+ return loadEthers().then(function(ethers){
+  var fee=10000+(t.taxBps||0)*100;
+  var poolId=ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(
+   ["address","address","uint24","int24","address"],
+   [ethers.ZeroAddress,t.addr,fee,200,ethers.ZeroAddress]));
+  return xlRpcBatch([["eth_blockNumber",[]]]).then(function(res){
+   var bn=res[0]&&res[0].result?parseInt(res[0].result,16):0;
+   if(!bn)throw new Error("no block");
+   var from=t.launchBlock>0?t.launchBlock:Math.max(0,bn-2000);
+   if(bn-from>30000)from=bn-30000; /* cap scan; Gecko covers older history once indexed */
+   var chunks=[];
+   for(var b=from;b<=bn;b+=100)chunks.push([b,Math.min(b+99,bn)]);
+   var logs=[];
+   function runBatch(i){
+    if(i>=chunks.length)return Promise.resolve();
+    var slice=chunks.slice(i,i+4);
+    return xlRpcBatch(slice.map(function(c){
+     return["eth_getLogs",[{address:V4_POOL_MANAGER,topics:[V4_SWAP_TOPIC,poolId],
+      fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]];
+    })).then(function(out){
+     out.forEach(function(x){if(x&&Array.isArray(x.result))logs=logs.concat(x.result)});
+    }).catch(function(){}).then(function(){return runBatch(i+4)});
+   }
+   return runBatch(0).then(function(){
+    logs.sort(function(a,b){
+     return parseInt(a.blockNumber,16)-parseInt(b.blockNumber,16)
+      ||parseInt(a.logIndex,16)-parseInt(b.logIndex,16)});
+    var blocks={};logs.forEach(function(l){blocks[parseInt(l.blockNumber,16)]=1});
+    var blockList=Object.keys(blocks).map(Number).slice(-120);
+    return xlRpcBatch(blockList.map(function(b){
+     return["eth_getBlockByNumber",["0x"+b.toString(16),false]];
+    })).then(function(out){
+     var tsByBlock={};
+     out.forEach(function(x,idx){
+      if(x&&x.result&&x.result.timestamp)tsByBlock[blockList[idx]]=parseInt(x.result.timestamp,16);
+     });
+     var okb=(typeof okbUsd!=="undefined"&&okbUsd>0)?okbUsd
+      :(t.price>0&&CROZA_START_PRICE_OKB>0?t.price/CROZA_START_PRICE_OKB:0);
+     function i128(h){var v=BigInt("0x"+h);if(v>=2n**255n)v-=2n**256n;return v}
+     var swaps=logs.map(function(l){
+      var h=(l.data||"").replace(/^0x/,""),w=function(i){return h.substr(i*64,64)};
+      var a0=i128(w(0)),a1=i128(w(1));
+      var sqrt=Number(BigInt("0x"+w(2)))/Math.pow(2,96);
+      var priceOkb=sqrt>0?1/(sqrt*sqrt):0;
+      var blk=parseInt(l.blockNumber,16);
+      return{ts:tsByBlock[blk]||Math.floor(Date.now()/1000),
+       kind:a0<0n?"buy":"sell",
+       tokenAmt:Math.abs(Number(a1))/1e18,
+       okbAmt:Math.abs(Number(a0))/1e18,
+       volUsd:Math.abs(Number(a0))/1e18*okb,
+       priceUsd:priceOkb*okb,
+       sender:"0x"+l.topics[2].slice(-40),tx:l.transactionHash};
+     }).filter(function(s){return s.priceUsd>0});
+     detailState.onchain={
+      swaps:swaps,
+      startTs:t.created?Math.floor(new Date(t.created).getTime()/1000):0,
+      startUsd:CROZA_START_PRICE_OKB*okb,okbUsd:okb};
+     renderOnchainDetail(seq,t);
+    });
+   });
+  });
+ }).catch(function(){
+  if(seq!==detailState.seq)return;
+  var box=$("#detailChart");
+  if(box)box.innerHTML='<div class="chartMsg">couldn\'t reach the live feed for chart data 🌧️</div>';
+  var tx=$("#detailTxs");
+  if(tx)tx.innerHTML='<div class="txEmpty">couldn\'t reach the live feed for transactions 🌧️</div>';
+ });
+}
 function loadDetailChart(seq){
  var box=$("#detailChart");if(!box||seq!==detailState.seq)return;
+ if(detailState.onchain){box.innerHTML=candleSvg(onchainCandles(detailState.onchain));return}
  if(!detailState.pool){box.innerHTML='<div class="chartMsg">no pool found for this token yet ☁️</div>';return}
  var url="https://api.geckoterminal.com/api/v2/networks/x-layer/pools/"+detailState.pool
   +"/ohlcv/"+detailState.tf+"?aggregate="+detailState.agg+"&limit=96&currency=usd"
@@ -14925,6 +15063,7 @@ function loadDetailChart(seq){
  fetchJson(url).then(function(d){
   if(seq!==detailState.seq||!$("#detailChart"))return;
   var rows=((d&&d.data&&d.data.attributes&&d.data.attributes.ohlcv_list)||[]).slice().reverse();
+  if(!rows.length&&detailState.token&&detailState.token.kind==="croza"){loadDetailOnchain(seq,detailState.token);return}
   $("#detailChart").innerHTML=candleSvg(rows);
  }).catch(function(){
   if(seq===detailState.seq&&$("#detailChart"))$("#detailChart").innerHTML='<div class="chartMsg">couldn\'t load candles just now 🌧️ tap a timeframe to retry.</div>';
@@ -14932,6 +15071,7 @@ function loadDetailChart(seq){
 }
 function loadDetailTxs(seq,t){
  var box=$("#detailTxs");if(!box||seq!==detailState.seq)return;
+ if(detailState.onchain){box.innerHTML=onchainTxHtml(detailState.onchain,t);return}
  if(!detailState.pool){box.innerHTML='<div class="txEmpty">no pool found for this token yet ☁️</div>';return}
  fetchJson("https://api.geckoterminal.com/api/v2/networks/x-layer/pools/"+detailState.pool+"/trades")
  .then(function(d){
@@ -14944,9 +15084,19 @@ function loadDetailTxs(seq,t){
 }
 function loadDetail(t){
  var seq=++detailState.seq;
- detailState.addr=t.addr;detailState.pool=null;detailState.flip=false;
+ detailState.addr=t.addr;detailState.pool=null;detailState.flip=false;detailState.onchain=null;detailState.token=t;
+ var recent=t.created&&(Date.now()-new Date(t.created).getTime()<12*3600*1000);
+ if(t.kind==="croza"&&recent){
+  loadDetailOnchain(seq,t);
+  if(detailState.timer)clearInterval(detailState.timer);
+  detailState.timer=setInterval(function(){
+   if(!$("#modalWrap").classList.contains("on")){clearInterval(detailState.timer);detailState.timer=null;return}
+   loadDetail(t);
+  },30000);
+  return;
+ }
  var base="https://api.geckoterminal.com/api/v2/networks/x-layer/";
- fetchJson(base+"tokens/"+t.addr+"/pools?include=base_token,dex&page=1").then(function(d){
+ fetchRetry(base+"tokens/"+t.addr+"/pools?include=base_token,dex&page=1").then(function(d){
   if(seq!==detailState.seq)return;
   var inc={};((d&&d.included)||[]).forEach(function(x){inc[x.id]=x});
   var pools=((d&&d.data)||[]).map(function(p){
@@ -14959,6 +15109,7 @@ function loadDetail(t){
   pools.sort(function(a,b){return (b.isBase-a.isBase)||(b.liq-a.liq)});
   var top=pools[0];
   if(top){detailState.pool=top.addr;detailState.poolName=top.name||"";detailState.flip=!top.isBase}
+  if(!top&&t.kind==="croza"){loadDetailOnchain(seq,t);return}
   var lbl=$("#detailPairLbl");
   if(lbl)lbl.textContent=top?("pool: "+detailState.poolName+" · "+fmtUsd(top.liq)+" liquidity"):"no pool found yet";
   var gl=$("#detailGeckoLink");
@@ -14966,13 +15117,14 @@ function loadDetail(t){
   loadDetailChart(seq);loadDetailTxs(seq,t);
  }).catch(function(){
   if(seq!==detailState.seq)return;
+  if(t.kind==="croza"){loadDetailOnchain(seq,t);return}
   var box=$("#detailChart");if(box)box.innerHTML='<div class="chartMsg">couldn\'t reach the live feed for chart data 🌧️</div>';
   var tx=$("#detailTxs");if(tx)tx.innerHTML='<div class="txEmpty">couldn\'t reach the live feed for transactions 🌧️</div>';
  });
  if(detailState.timer)clearInterval(detailState.timer);
  detailState.timer=setInterval(function(){
   if(!$("#modalWrap").classList.contains("on")){clearInterval(detailState.timer);detailState.timer=null;return}
-  loadDetailChart(detailState.seq);loadDetailTxs(detailState.seq,t);
+  loadDetail(t); /* re-discover: on-chain swaps until GeckoTerminal indexes the pool */
  },30000);
 }
 function openToken(addr){
@@ -14985,25 +15137,27 @@ function openToken(addr){
    +(t.taxPct!=null?' + extra creator tax <b>'+esc(t.taxPct)+'%</b> (100% to creator)':' + any extra creator tax set at launch (100% to creator)')
    +'<br><b>Status</b> · live in its OKB pool · LP locked (one-sided, no withdraw)'
    +'<br><b>Creator fee recipient</b> · '+(t.feeRecipient?esc(shortAddr(t.feeRecipient)):"—")
-   +'<div class="claimRow"><div class="claimMeta"><b>Claim fees</b><br><small>Collects accrued pool fees from the locker — creator share + Croza 0.3% are sent automatically. You only pay gas.</small></div>'
-   +'<button class="smallBtn solid" id="claimFeesBtn" type="button">Claim fees</button></div>'
+   +'<div class="claimRow"><div class="claimMeta"><b>Claim fees</b><br><small>Only the creator wallet or the Croza fee wallet can claim. Collects accrued pool fees from the locker — creator share + Croza 0.3% are sent automatically. You only pay gas.</small></div>'
+   +(walletAddr&&!claimAllowed(t)
+     ?'<button class="smallBtn" id="claimFeesBtn" type="button" disabled>Creator / Croza only</button>'
+     :'<button class="smallBtn solid" id="claimFeesBtn" type="button">Claim fees</button>')+'</div>'
    +'<p class="claimStatus" id="claimFeesStatus"></p></div>'
   :'<div class="feeBox"><b>X Layer core token</b> · verified by contract address on the Croza board. Not a Croza launch, so no Croza fee split applies.</div>';
  $("#modalBody").innerHTML=
   '<div class="modalHead">'+avatarHtml(t)
   +'<div class="tokMain"><div class="tokName" style="font-size:20px" title="'+esc(dispName(t))+'">'+esc(dispName(t))+'</div><div class="tokSym"><span class="symTxt">$'+esc(t.sym)+'</span> '+chainTag(t)+'</div></div>'
   +starBtn(t)+'<button class="modalClose" id="modalClose" aria-label="close">✕</button></div>'
-  +'<div style="margin-top:16px"><span style="color:var(--muted);font-weight:700;font-size:13px">Price</span><div style="font-size:30px;font-weight:800;letter-spacing:-.5px">'+fmtPrice(t.price)+' <span class="'+(t.ch24>=0?"up":"down")+'" style="font-size:16px">'+(t.ch24>=0?"+":"")+t.ch24.toFixed(2)+'% 24h</span></div></div>'
+  +'<div style="margin-top:16px"><span style="color:var(--muted);font-weight:700;font-size:13px">Price</span><div id="detailPrice" style="font-size:30px;font-weight:800;letter-spacing:-.5px">'+fmtPrice(t.price)+' <span class="'+(t.ch24>=0?"up":"down")+'" style="font-size:16px">'+(t.ch24>=0?"+":"")+t.ch24.toFixed(2)+'% 24h</span></div></div>'
   +'<div class="chartBox"><div class="chartHead"><span class="pairLbl" id="detailPairLbl">finding deepest pool…</span>'
   +'<span class="tabs" id="detailTfTabs">'+TF_OPTS.map(function(o){
      return '<button class="tab'+(o[1]===detailState.tf&&o[2]===detailState.agg?" active":"")+'" data-tf="'+o[1]+'" data-agg="'+o[2]+'" type="button">'+o[0]+'</button>'}).join("")
   +'</span></div><div id="detailChart"><div class="chartMsg">loading candles… ☁️</div></div></div>'
   +'<div class="chgGrid">'+chgCell("5m",t.ch5m)+chgCell("1h",t.ch1)+chgCell("6h",t.ch6)+chgCell("24h",t.ch24)+'</div>'
   +'<div class="kvRows">'
-  +'<span>Market cap (FDV)</span><b>'+fmtUsd(t.fdv)+'</b>'
-  +'<span>Liquidity</span><b>'+fmtUsd(t.liq)+'</b>'
-  +'<span>24h volume</span><b>'+fmtUsd(t.vol24)+'</b>'
-  +'<span>Trades · 24h</span><b>'+(t.tx24?t.tx24.toLocaleString():"—")+'</b>'
+  +'<span>Market cap (FDV)</span><b id="detailFdv">'+fmtUsd(t.fdv)+'</b>'
+  +'<span>Liquidity</span><b id="detailLiq">'+fmtUsd(t.liq)+'</b>'
+  +'<span>24h volume</span><b id="detailVol">'+fmtUsd(t.vol24)+'</b>'
+  +'<span>Trades · 24h</span><b id="detailTx24">'+(t.tx24?t.tx24.toLocaleString():"—")+'</b>'
   +(t.kind==="croza"
     ?'<span>Status</span><b>Live · OKB pair · Uniswap v4</b><span>Launched</span><b>'+fmtAge(t.created)+'</b><span>Holders</span><b>'+(t.holders?t.holders.toLocaleString():"—")+'</b>'
     :'<span>Board</span><b>X Layer core token</b><span>Venue</span><b>'+esc(dexLabel(t))+'</b>')
@@ -16432,8 +16586,26 @@ var CROZA_LOCKER="0xd3fa3830c21c2874e9d8f20c424f7fa57898c581"; /* factory.locker
 function collectData(tokenId){
  return "0xce3f865f"+BigInt(tokenId).toString(16).padStart(64,"0"); /* collect(uint256) */
 }
+function claimAllowed(t){
+ if(!walletAddr)return false;
+ var me=walletAddr.toLowerCase();
+ if(me===CROZA_FEE_WALLET.toLowerCase())return true;
+ return [t.creator,t.feeRecipient].some(function(a){return a&&String(a).toLowerCase()===me});
+}
 function claimFees(t,btn,statusEl){
  if(!walletAddr){toast("connect your wallet first, then claim fees ☁️");openConnect("signin");return}
+ if(!t.creator&&!t.feeRecipient){
+  /* resolve creator from the factory, then re-check the gate */
+  readContract(CROZA_FACTORY,["function creatorOf(address) view returns (address)"],"creatorOf",[t.addr])
+   .then(function(c){t.creator=c;claimFees(t,btn,statusEl)})
+   .catch(function(){if(statusEl)statusEl.textContent="🌧️ couldn't verify the creator wallet — claim is creator / Croza only."});
+  return;
+ }
+ if(!claimAllowed(t)){
+  if(statusEl)statusEl.textContent="🔒 Claim is creator / Croza only — connect the creator wallet ("+shortAddr(t.creator||t.feeRecipient)+") or the Croza fee wallet.";
+  toast("claim is creator / Croza only 🔒");
+  return;
+ }
  if(btn){btn.disabled=true;btn.textContent="Claiming…"}
  var done=function(){if(btn){btn.disabled=false;btn.textContent="Claim fees"}};
  var resolveId=(t.tokenId!=null&&String(t.tokenId)!=="0")
@@ -16485,7 +16657,7 @@ function renderClaimSection(){
   $$("#claimFeesBox [data-claim]").forEach(function(b){
    b.addEventListener("click",function(){
     var it=mine[num(b.getAttribute("data-claim"))];
-    claimFees({addr:it.addr,sym:it.sym,tokenId:it.tokenId},b,
+    claimFees({addr:it.addr,sym:it.sym,tokenId:it.tokenId,creator:it.creator},b,
       $("#claimFeesBox [data-claim-status='"+b.getAttribute("data-claim")+"']"));
    });
   });
@@ -17167,7 +17339,7 @@ var CROZA_COLLECTED_TOPIC="0xa6058cf42e083ccff63920edc5d0c029caddc99bd6988fbe58c
 var crozaStats=null,crozaStatsP=null,crozaStatsAt=0,crozaStatsErr=false;
 function fmtStatUsd(v){var n=num(v);if(n>=1e9)return"$"+(n/1e9).toFixed(2)+"B";if(n>=1e6)return"$"+(n/1e6).toFixed(2)+"M";if(n>=1e3)return"$"+(n/1e3).toFixed(2)+"K";return"$"+n.toFixed(2)}
 function statsCacheLoad(){
- try{var c=JSON.parse(localStorage.getItem("crozaStatsV1")||"null");
+ try{var c=JSON.parse(localStorage.getItem("crozaStatsV2")||"null");
   if(c&&c.factory&&CROZA_FACTORY&&c.factory.toLowerCase()===CROZA_FACTORY.toLowerCase()&&c.per&&c.known)return c;}catch(e){}
  return{factory:CROZA_FACTORY,scannedTo:CROZA_FACTORY_DEPLOY_BLOCK-1,known:{},per:{}};
 }
@@ -17186,7 +17358,15 @@ function scanLogsRange(address,topics,from,to){
   return xlRpcBatch(slice.map(function(c){
    return["eth_getLogs",[{address:address,topics:topics,fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]];
   })).then(function(out){
-   out.forEach(function(x){if(x&&Array.isArray(x.result))logs=logs.concat(x.result);else failed++});
+   var retry=[];
+   out.forEach(function(x,idx){if(x&&Array.isArray(x.result))logs=logs.concat(x.result);else retry.push(slice[idx])});
+   return retry.reduce(function(pr,c){
+    return pr.then(function(){return new Promise(function(r){setTimeout(r,600)})}).then(function(){
+     return xlRpcBatch([["eth_getLogs",[{address:address,topics:topics,fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]]])
+      .then(function(o2){if(o2&&o2[0]&&Array.isArray(o2[0].result))logs=logs.concat(o2[0].result);else failed++})
+      .catch(function(){failed++});
+    });
+   },Promise.resolve());
   }).catch(function(){failed+=slice.length})
   .then(function(){return new Promise(function(r){setTimeout(r,300)}).then(function(){return run(i+4)})});
  }
@@ -17224,7 +17404,7 @@ function loadCrozaStats(force){
     jobs.push(scanLogsRange(V4_POOL_MANAGER,[V4_SWAP_TOPIC,poolIds],mainFrom,bn));
    if(bn>=mainFrom)
     jobs.push(scanLogsRange(CROZA_LOCKER,[CROZA_COLLECTED_TOPIC],mainFrom,bn));
-   return Promise.all(jobs).then(function(parts){
+   return jobs.reduce(function(pr,j){return pr.then(function(acc){return j.then(function(p){acc.push(p);return acc})})},Promise.resolve([])).then(function(parts){
     var failed=parts.reduce(function(s,p){return s+p.failed},0);
     if(failed)throw new Error("log scan incomplete");
     parts.forEach(function(p){p.logs.forEach(function(l){
@@ -17247,7 +17427,7 @@ function loadCrozaStats(force){
     })});
     poolIds.forEach(function(pid){cache.known[pid]=1});
     if(bn>cache.scannedTo)cache.scannedTo=bn;
-    try{localStorage.setItem("crozaStatsV1",JSON.stringify(cache))}catch(e){}
+    try{localStorage.setItem("crozaStatsV2",JSON.stringify(cache))}catch(e){}
     var tot={trades:0,volOkb:0,creatorOkb:0,crozaOkb:0,claimedCreatorOkb:0};
     items.forEach(function(it){var per=statsPer(cache,it.addr);
      tot.trades+=per.trades;tot.volOkb+=per.volOkb;tot.creatorOkb+=per.creatorOkb;
@@ -17328,14 +17508,14 @@ function renderStatsClaim(){
    +(okb>0?' ('+fmtStatUsd(earned*okb)+')':"")
    +' · claimed '+claimed.toLocaleString(undefined,{maximumFractionDigits:6})+' OKB'
    +' · <b>claimable ≈ '+claimable.toLocaleString(undefined,{maximumFractionDigits:6})+' OKB</b></small></div>'
-   +(per.trades?'<button class="smallBtn solid" type="button" data-stats-claim="'+i+'">Claim fees</button>':'<button class="smallBtn" type="button" disabled>No fees yet</button>')+'</div>'
+   +'<button class="smallBtn solid" type="button" data-stats-claim="'+i+'">Claim fees</button></div>'
    +'<p class="claimStatus" data-stats-claim-status="'+i+'"></p>';
  }).join("");
  $$("#statsClaimCard [data-stats-claim]").forEach(function(b){
   b.addEventListener("click",function(){
    var it=mine[num(b.getAttribute("data-stats-claim"))];
    var st=$("#statsClaimCard [data-stats-claim-status='"+b.getAttribute("data-stats-claim")+"']");
-   claimFees({addr:it.addr,sym:it.sym,tokenId:it.tokenId},b,st);
+   claimFees({addr:it.addr,sym:it.sym,tokenId:it.tokenId,creator:it.creator},b,st);
    setTimeout(function(){loadCrozaStats(true)},20000);
   });
  });
