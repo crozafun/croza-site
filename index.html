@@ -12697,6 +12697,7 @@ h2:before{content:"";width:14px;height:14px;background:var(--lime);box-shadow:3p
 .chainTag{background:#fff;color:var(--ink);border:1.5px solid var(--ink);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:2px}
 .chainTag.core{background:var(--lime);color:var(--ink)}
 .chainTag.croza{background:var(--orange);color:#1a0e08}
+.chainTag.notOfficial{background:#e05260;color:#fff;border-color:#7f1d1d;white-space:nowrap}
 .copyIc{border:0;background:transparent;color:var(--faint);padding:4px;font-size:13px}
 .priceRow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;min-height:32px}
 .featDesc{color:var(--muted);font-size:13.5px;line-height:1.5;margin:0;min-width:0;font-variant-numeric:tabular-nums}
@@ -14672,9 +14673,20 @@ document.addEventListener("error",function(e){
  }
 },true);
 function dexLabel(t){return t.dex?t.dex.replace(/-x-layer$/,"").replace(/-/g," "):"x layer"}
+/* $CROZA has no official CA yet. Until CROZA_OFFICIAL_CA is set to the
+   verified official contract, every $CROZA on the board is a clone and
+   must carry the Not official label — never an Official one. */
+var CROZA_OFFICIAL_CA="";
+function isNotOfficialCroza(t){
+ return String(t.sym||"").replace(/^\$/,"").trim().toUpperCase()==="CROZA"
+  &&String(t.addr||"").toLowerCase()!==CROZA_OFFICIAL_CA;
+}
+function notOfficialTag(t){
+ return isNotOfficialCroza(t)?'<span class="chainTag notOfficial" title="Not the official $CROZA — no official contract has been announced">\u26a0 Not official</span>':"";
+}
 function chainTag(t){
- if(t.kind==="croza")return '<span class="chainTag croza">Croza launch</span>';
- return '<span class="chainTag core">X Layer core</span>';
+ var base=t.kind==="croza"?'<span class="chainTag croza">Croza launch</span>':'<span class="chainTag core">X Layer core</span>';
+ return base+notOfficialTag(t);
 }
 function pctHtml(v,dec){return '<span class="'+(v>=0?"up":"down")+'">'+(v>=0?"+":"")+v.toFixed(dec==null?1:dec)+'%</span>'}
 function barsHtml(t){
@@ -14721,7 +14733,7 @@ function projectsTable(list,limit){
  if(!list.length)return crozaEmptyHtml();
  var rows=list.slice(0,limit||10).map(function(t,i){
   return '<tr><td class="cellMain"><div class="cellTok"><span style="color:var(--muted);font-weight:700">#'+(i+1)+'</span>'+avatarHtml(t)+'<span class="tokMain"><b title="'+esc(dispName(t))+'">'+esc(dispName(t))+'</b><small style="color:var(--muted)">$'+esc(t.sym)+' · '+fmtAge(t.created)+'</small></span></div></td>'
-  +'<td data-l="Status"><span class="chainTag croza">Live · OKB pair</span></td>'
+  +'<td data-l="Status"><span class="chainTag croza">Live · OKB pair</span>'+(isNotOfficialCroza(t)?' '+notOfficialTag(t):'')+'</td>'
   +'<td class="num" data-l="Market Cap">'+fmtUsd(t.fdv)+'</td>'
   +'<td class="num" data-l="24h Change">'+pctHtml(t.ch24,2)+'</td>'
   +'<td class="num" data-l="24h Volume">'+fmtUsd(t.vol24)+'</td>'
@@ -15138,6 +15150,7 @@ function openToken(addr){
  var feeHtml=t.kind==="croza"
   ?'<div class="feeBox"><b>Fee split</b> · base tax 1% = creator <b>0.7%</b> + Croza <b>0.3%</b>'
    +(t.taxPct!=null?' + extra creator tax <b>'+esc(t.taxPct)+'%</b> (100% to creator)':' + any extra creator tax set at launch (100% to creator)')
+   +(isNotOfficialCroza(t)?'<br><b>\u26a0 Not official</b> · this $CROZA is not the official Croza token — no official $CROZA contract has been announced yet.':'')
    +'<br><b>Status</b> · live in its OKB pool · LP locked (one-sided, no withdraw)'
    +'<br><b>Creator fee recipient</b> · '+(t.feeRecipient?esc(shortAddr(t.feeRecipient)):"—")
    +'<div class="claimRow"><div class="claimMeta"><b>Claim fees</b><br><small>Only the creator wallet or the Croza fee wallet can claim. Collects accrued pool fees from the locker — creator share + Croza 0.3% are sent automatically. You only pay gas.</small></div>'
@@ -17600,7 +17613,7 @@ var ZH={
 "Market Cap":"市值","24h Volume":"24 小时交易量","Status":"状态","Live · OKB pair":"已上线 · OKB 交易对",
 "Launched":"发射时间","Venue":"场所","Trades · 24h":"交易笔数 · 24 小时","Buy":"买入","Sell":"卖出",
 "today":"今日","5m · 1h · 6h · 24h":"5 分钟 · 1 小时 · 6 小时 · 24 小时",
-"toggle watchlist":"切换自选","copy contract":"复制合约","Croza launch":"Croza 发射",
+"toggle watchlist":"切换自选","copy contract":"复制合约","Croza launch":"Croza 发射","\u26a0 Not official":"\u26a0 非官方",
 "24h Change":"24 小时涨跌","Holders":"持有人数","Visit ›":"查看 ›","Token":"代币","Try again":"重试",
 "no Croza launches yet — the first one lands here the moment it deploys.":"暂无 Croza 发射——第一个代币部署的瞬间就会出现在这里。",
 "Launch the first token":"发射第一个代币","live basket · view only":"实时组合 · 仅供查看",
