@@ -12788,6 +12788,13 @@ th[data-sort]:hover{color:#fff}
 .chartMsg{text-align:center;color:var(--muted);font-weight:600;padding:44px 12px}
 .feeBox{border:1.5px dashed var(--ink);border-radius:6px;background:#fff8ec;padding:13px 15px;margin:14px 0;font-size:13.5px;line-height:1.65;font-weight:600}
 .feeBox b{font-weight:800}
+.claimRow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1.5px dashed var(--ink)}
+.claimRow:first-of-type{border-top:0;padding-top:2px}
+.claimMeta{min-width:0;line-height:1.5}
+.claimMeta small{color:var(--muted);font-weight:600}
+.claimRow .smallBtn{flex:0 0 auto}
+.claimStatus{font-weight:600;line-height:1.6;margin:8px 0 0;word-break:break-word}
+.claimStatus:empty{display:none}
 .detailLinks{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 4px}
 .detailLinks a{border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:12px;padding:9px 12px;text-decoration:none;min-height:38px;display:inline-flex;align-items:center}
 .detailLinks a:hover{background:var(--lime)}
@@ -13864,7 +13871,7 @@ main:has(#view-launch.on) footer{display:none}
 <div class="secLabel">More tricks <small>one live guard · two on the way</small></div>
 <div class="skillGrid">
 <div class="skillCard soonCard"><div class="skillHead sh-sky"><span class="pxCloud" aria-hidden="true"></span><span class="skillIcon" aria-hidden="true">🎯</span><span class="soonTag">Soon</span></div><div class="skillBody"><h3>Launch scoring</h3><p>A guard score for Croza launches — liquidity depth, holder spread and copycat signals in one number. Today, guard check shows the raw numbers; the score comes later.</p><button class="promoBtn" disabled style="opacity:.6;align-self:flex-start">Coming soon</button></div></div>
-<div class="skillCard soonCard"><div class="skillHead sh-lime"><span class="pxCloud" aria-hidden="true"></span><span class="skillIcon" aria-hidden="true">🗂️</span><span class="soonTag">Soon</span></div><div class="skillBody"><h3>Fee accountant</h3><p>Creator fees tracked across all your launches in one place, with claim-worthy nudges. Fee maths for a single launch already works above.</p><button class="promoBtn" disabled style="opacity:.6;align-self:flex-start">Coming soon</button></div></div>
+<div class="skillCard"><div class="skillHead sh-lime"><span class="pxCloud" aria-hidden="true"></span><span class="skillIcon" aria-hidden="true">🗂️</span><span class="liveTag">● Live</span></div><div class="skillBody"><h3>Claim creator fees</h3><p>Your Croza launches in one place: connect the creator wallet and collect accrued pool fees — creator share + Croza 0.3% split automatically, you only pay gas.</p><button class="cmdChip" data-go="wallet">$ croza claim fees<small>open Wallet → Claim creator fees</small></button></div></div>
 <div class="skillCard"><div class="skillHead sh-violet"><span class="pxCloud" aria-hidden="true"></span><span class="skillIcon" aria-hidden="true">👀</span><span class="liveTag">● Live</span></div><div class="skillBody"><h3>Copycat guard</h3><p>Save a copycat routine in Automations: if another contract shows up on the Croza board using your ticker, croza flags it with both contracts side by side.</p><button class="cmdChip" data-go="automations">$ croza guard<small>set it up in Automations →</small></button></div></div>
 </div>
 <p class="tableNote" style="margin-top:20px">Live skills read GeckoTerminal for X Layer core tokens + Croza launches. If the feed is down, croza says so instead of inventing numbers.</p>
@@ -14162,7 +14169,7 @@ main:has(#view-launch.on) footer{display:none}
 <details class="faq"><summary>Where does the token data come from?</summary><p>GeckoTerminal for the X Layer network — fetched by contract address for the official core tokens (USDG, USDC, USDe, USDT/USD₮0, WOKB, xETH, xBTC, xSOL), plus Croza launches verified against the live Croza factory. Market cap shown is FDV from the feed. If the feed is down, pages say so rather than showing invented numbers.</p></details>
 <details class="faq"><summary>How do I know a token is the real one?</summary><p>Check its board label — official core tokens say “X Layer core”, real Croza launches say “Croza launch” — and verify by contract, never by symbol, because copycats reuse names and tickers. Paste the 0x… address into chat for a guard check, and compare it character-for-character with the address the project itself published.</p></details>
 <details class="faq"><summary>Do I need a wallet to use Croza?</summary><p>No. Browsing, chat, skills, quotes and simulations all work signed-out. Sign in with Privy (X, Google or email — no phone) or connect your own wallet via WalletConnect / Reown when you want to trade or launch; your wallet signs those transactions.</p></details>
-<details class="faq"><summary>What does launching cost, and what do I earn?</summary><p>No launch fee — only gas — and no LP capital: the pool starts one-sided with your whole 1B supply and 0 OKB, buys fill it. From then on every trade pays the default 1% base tax — creator 0.7% + Croza 0.3% — plus any extra creator tax you set at launch (0–10%, default 0%, 100% of the extra to you, Croza stays 0.3%). Example: extra tax 2% on $10,000 of volume earns you about $270 (Croza $30, traders pay 3% all-in); with no extra tax it's $70 to you, $30 to Croza, 1% all-in. Try your numbers with <code>fee volume 10000 tax 2</code> in chat. The Croza factory is live on X Layer mainnet, so you can launch right after the preview.</p></details>
+<details class="faq"><summary>What does launching cost, and what do I earn?</summary><p>No launch fee — only gas — and no LP capital: the pool starts one-sided with your whole 1B supply and 0 OKB, buys fill it. From then on every trade pays the default 1% base tax — creator 0.7% + Croza 0.3% — plus any extra creator tax you set at launch (0–10%, default 0%, 100% of the extra to you, Croza stays 0.3%). Example: extra tax 2% on $10,000 of volume earns you about $270 (Croza $30, traders pay 3% all-in); with no extra tax it's $70 to you, $30 to Croza, 1% all-in. Claim accrued fees any time from <b>Wallet → Claim creator fees</b> (your launches are listed there) or the <b>Claim fees</b> button on your token page — collecting splits creator/Croza automatically, you only pay gas. Try your numbers with <code>fee volume 10000 tax 2</code> in chat. The Croza factory is live on X Layer mainnet, so you can launch right after the preview.</p></details>
 <details class="faq"><summary>Why did my watchlist empty after reload?</summary><p>Watchlist stars live in this session only — some in-app browsers block the storage that would keep them. Re-star your tokens and they'll hold while the page stays open.</p></details>
 <details class="faq"><summary>Login with Privy got rejected. Now what?</summary><p>Privy only accepts logins from allowlisted domains — sign in on croza.fun. If it still fails, “Continue with a wallet” (WalletConnect / Reown) works either way.</p></details>
 </div>
@@ -14954,7 +14961,10 @@ function openToken(addr){
   ?'<div class="feeBox"><b>Fee split</b> · base tax 1% = creator <b>0.7%</b> + Croza <b>0.3%</b>'
    +(t.taxPct!=null?' + extra creator tax <b>'+esc(t.taxPct)+'%</b> (100% to creator)':' + any extra creator tax set at launch (100% to creator)')
    +'<br><b>Status</b> · live in its OKB pool · LP locked (one-sided, no withdraw)'
-   +'<br><b>Creator fee recipient</b> · '+(t.feeRecipient?esc(shortAddr(t.feeRecipient)):"—")+'</div>'
+   +'<br><b>Creator fee recipient</b> · '+(t.feeRecipient?esc(shortAddr(t.feeRecipient)):"—")
+   +'<div class="claimRow"><div class="claimMeta"><b>Claim fees</b><br><small>Collects accrued pool fees from the locker — creator share + Croza 0.3% are sent automatically. You only pay gas.</small></div>'
+   +'<button class="smallBtn solid" id="claimFeesBtn" type="button">Claim fees</button></div>'
+   +'<p class="claimStatus" id="claimFeesStatus"></p></div>'
   :'<div class="feeBox"><b>X Layer core token</b> · verified by contract address on the Croza board. Not a Croza launch, so no Croza fee split applies.</div>';
  $("#modalBody").innerHTML=
   '<div class="modalHead">'+avatarHtml(t)
@@ -14995,6 +15005,7 @@ function openToken(addr){
  $("#modalWrap").classList.add("on");
  $("#modalBody").scrollTop=0;
  $("#modalClose").addEventListener("click",closeToken);
+ var cfb=$("#claimFeesBtn");if(cfb)cfb.addEventListener("click",function(){claimFees(t,cfb,$("#claimFeesStatus"))});
  ["modalBuy","modalSell","modalAsk"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",closeToken)});
  $$("#detailTfTabs .tab").forEach(function(c){c.addEventListener("click",function(){
   detailState.tf=c.getAttribute("data-tf");detailState.agg=num(c.getAttribute("data-agg"))||1;
@@ -15160,11 +15171,12 @@ function renderWallet(){
    +'<a class="btn btnGhost" target="_blank" rel="noopener" href="https://www.okx.com/web3/explorer/xlayer/address/'+esc(walletAddr)+'">Explorer ↗</a>'
    +'<button class="btn btnGhost" id="switchWalletBtn">Switch wallet</button>'
    +'<button class="btn btnPrimary" id="logoutBtn">'+(activeSigner==="ext"?"Disconnect":"Log out")+'</button></div>'
+   +'<div class="feeBox" id="claimFeesBox"><b>Claim creator fees</b><p class="claimStatus" id="claimFeesList">loading your Croza launches…</p></div>'
    +'<p style="color:var(--muted);font-weight:600;line-height:1.65">Trade + Launch hand this wallet fully previewed transactions to sign on X Layer (196) — croza never holds keys and nothing moves without your signature.</p>';
   var loadBal=function(){var el=$("#walletBal");if(el)el.textContent="…";
    readBalance(walletAddr).then(function(b){var e2=$("#walletBal");if(e2)e2.textContent=b})
    .catch(function(){var e2=$("#walletBal");if(e2)e2.textContent="unreachable right now 🌧️"})};
-  loadBal();
+  loadBal();renderClaimSection();
   var rb=$("#refreshBal");if(rb)rb.addEventListener("click",loadBal);
   var sw=$("#switchWalletBtn");if(sw)sw.addEventListener("click",function(){openConnect("wallets")});
   var lo=$("#logoutBtn");if(lo)lo.addEventListener("click",function(){
@@ -16387,6 +16399,74 @@ function sendAndWait(tx,statusEl,label){
   return waitReceipt(hash,statusEl,label).then(function(rc){return{hash:hash,receipt:rc}});
  });
 }
+
+/* ---------- claim creator fees (locker collect) ---------- */
+var CROZA_LOCKER="0xd3fa3830c21c2874e9d8f20c424f7fa57898c581"; /* factory.locker(), verified on-chain */
+function collectData(tokenId){
+ return "0xce3f865f"+BigInt(tokenId).toString(16).padStart(64,"0"); /* collect(uint256) */
+}
+function claimFees(t,btn,statusEl){
+ if(!walletAddr){toast("connect your wallet first, then claim fees ☁️");openConnect("signin");return}
+ if(btn){btn.disabled=true;btn.textContent="Claiming…"}
+ var done=function(){if(btn){btn.disabled=false;btn.textContent="Claim fees"}};
+ var resolveId=(t.tokenId!=null&&String(t.tokenId)!=="0")
+  ?Promise.resolve(t.tokenId)
+  :readContract(CROZA_FACTORY,["function tokenIdOf(address) view returns (uint256)"],"tokenIdOf",[t.addr])
+    .then(function(id){return id.toString()});
+ resolveId.then(function(tokenId){
+  if(!tokenId||String(tokenId)==="0")throw new Error("this token is not registered in the Croza locker");
+  var data=collectData(tokenId);
+  if(statusEl)statusEl.textContent="simulating collect() on X Layer…";
+  /* simulate first — revert stops here, nothing is sent */
+  return ethCall({from:walletAddr,to:CROZA_LOCKER,data:data}).then(function(){
+   return estimateGasTx({from:walletAddr,to:CROZA_LOCKER,data:data}).catch(function(){return null});
+  }).then(function(gas){
+   if(statusEl)statusEl.innerHTML="simulation ok · locker <b>"+esc(shortAddr(CROZA_LOCKER))+"</b> · collect(tokenId "+esc(String(tokenId))+")"
+    +(gas?" · est. gas "+gas.toString():"")+" · value 0 OKB — review and sign in your wallet…";
+   return sendAndWait({to:CROZA_LOCKER,value:0,data:data},statusEl,"claim $"+(t.sym||"")+" fees");
+  });
+ }).then(function(res){
+  if(statusEl)statusEl.innerHTML="✅ fees collected — creator share + Croza 0.3% sent automatically.<br><a target=\"_blank\" rel=\"noopener\" href=\""+explorerTx(res.hash)+"\">"+esc(res.hash)+"</a>";
+  toast("fees claimed ☁️");
+  var wb=$("#walletBal");if(wb&&walletAddr)readBalance(walletAddr).then(function(b){var e2=$("#walletBal");if(e2)e2.textContent=b}).catch(function(){});
+ }).catch(function(e){
+  if(statusEl)statusEl.textContent="🌧️ "+revertReason(e);
+ }).then(done,done);
+}
+function renderClaimSection(){
+ var box=$("#claimFeesBox");if(!box||!walletAddr)return;
+ var listEl=$("#claimFeesList");
+ fetchFactoryLaunches().then(function(items){
+  if(!$("#claimFeesBox")||!walletAddr)return;
+  var me=walletAddr.toLowerCase(),isFeeWallet=me===CROZA_FEE_WALLET.toLowerCase();
+  var mine=(items||[]).filter(function(it){return isFeeWallet||String(it.creator||"").toLowerCase()===me});
+  mine.sort(function(a,b){return (b.block||0)-(a.block||0)});
+  var head='<b>Claim creator fees</b> · '+(isFeeWallet
+    ?"Croza fee wallet — collect any launch; Croza 0.3% lands here, creator share goes to each creator."
+    :"your launches — collect accrued pool fees; you keep 0.7% + 100% of extra tax, Croza 0.3% is sent automatically. You only pay gas.");
+  if(!mine.length){
+   box.innerHTML=head+'<p class="claimStatus">No Croza launches for this wallet yet. Launch a token first — its Claim fees button will appear here and on the token page.</p>';
+   return;
+  }
+  box.innerHTML=head+mine.map(function(it,i){
+   var extra=it.taxBps?(" · extra tax "+(it.taxBps/100)+"%"):"";
+   return '<div class="claimRow"><div class="claimMeta"><b>$'+esc(it.sym||"?")+'</b> '+esc(it.name||"")
+    +'<br><small>'+esc(shortAddr(it.addr))+' · creator '+esc(shortAddr(it.creator))+extra+'</small></div>'
+    +'<button class="smallBtn solid" type="button" data-claim="'+i+'">Claim fees</button></div>'
+    +'<p class="claimStatus" data-claim-status="'+i+'"></p>';
+  }).join("");
+  $$("#claimFeesBox [data-claim]").forEach(function(b){
+   b.addEventListener("click",function(){
+    var it=mine[num(b.getAttribute("data-claim"))];
+    claimFees({addr:it.addr,sym:it.sym,tokenId:it.tokenId},b,
+      $("#claimFeesBox [data-claim-status='"+b.getAttribute("data-claim")+"']"));
+   });
+  });
+ }).catch(function(){
+  if(listEl)listEl.textContent="couldn't load your launches just now 🌧️ — reopen Wallet to retry. You can also claim from the token page.";
+ });
+}
+
 function downloadJson(name,obj){
  var blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
