@@ -12772,11 +12772,12 @@ th[data-sort]:hover{color:#fff}
 .coinHead .tokImg,.coinHead .tokTile{width:64px;height:64px;font-size:22px;border-radius:14px}
 .coinName{font-size:30px;font-weight:900;letter-spacing:-.5px;line-height:1.05}
 .coinSub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-weight:700;font-size:13px}
-.coinCaRow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:9px}
-.coinCaPill{display:inline-flex;align-items:center;gap:8px;background:#eef1f4;color:var(--ink);border:0;border-radius:999px;padding:7px 14px;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14px;cursor:pointer}
-.coinCaPill:hover{background:#e0e7ef}
+.coinCaRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.coinCaPill{display:inline-flex;align-items:center;gap:8px;background:#d9e4ef;color:#000;border:1.5px solid rgba(11,18,32,.45);border-radius:999px;padding:7px 14px;font-family:"IBM Plex Mono",monospace;font-weight:800;font-size:14px;cursor:pointer}
+.coinCaPill:hover{background:#c9d8e8}
 .coinCaPill svg{width:15px;height:15px;flex:none}
-.coinIconLink{display:inline-flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none}
+.coinIconLink{display:inline-flex;align-items:center;justify-content:center;color:#000;text-decoration:none;background:#d9e4ef;border:1.5px solid rgba(11,18,32,.45);border-radius:999px;width:34px;height:34px;box-sizing:border-box}
+.coinHeadDesc{margin:10px 0 0;max-width:560px;color:#1c2b42;font-weight:600;line-height:1.55;font-size:14px;white-space:pre-wrap;word-break:break-word}
 .coinIconLink svg{width:19px;height:19px;flex:none}
 .coinIconLink:hover{opacity:.6}
 .coinGrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
@@ -15370,7 +15371,7 @@ function openToken(addr,keepHash){
   +'<div style="min-width:0"><div class="coinName">'+esc(dispName(t))+'</div>'
   +'<div class="coinSub"><span class="symTxt">$'+esc(t.sym)+'</span> '+chainTag(t)
   +(t.created?'<span>· '+fmtAge(t.created)+'</span>':"")
-  +'</div>'+coinCaIcons(t,explorer)+'</div>'
+  +'</div>'+coinCaIcons(t,explorer)+(t.desc?'<p class="coinHeadDesc">'+esc(t.desc)+'</p>':"")+'</div>'
   +starBtn(t)+'</div>'
   +'<div class="coinGrid"><div class="coinMain">'
   +'<div class="coinCard"><span style="color:var(--muted);font-weight:700;font-size:13px">Price</span>'
@@ -15380,7 +15381,7 @@ function openToken(addr,keepHash){
      return '<button class="tab'+(o[1]===detailState.tf&&o[2]===detailState.agg?" active":"")+'" data-tf="'+o[1]+'" data-agg="'+o[2]+'" type="button">'+o[0]+'</button>'}).join("")
   +'</span></div><div id="detailChart"><div class="chartMsg">loading candles… ☁️</div></div></div>'
   +'<div class="chgGrid">'+chgCell("5m",t.ch5m)+chgCell("1h",t.ch1)+chgCell("6h",t.ch6)+chgCell("24h",t.ch24)+'</div></div>'
-  +((t.desc||coinMetaLinks(t))?'<div class="coinCard"><h4>About $'+esc(t.sym)+'</h4>'+(t.desc?'<p class="coinDesc">'+esc(t.desc)+'</p>':"")+coinMetaLinks(t)+'</div>':"")
+  +(coinMetaLinks(t)?'<div class="coinCard"><h4>About $'+esc(t.sym)+'</h4>'+coinMetaLinks(t)+'</div>':"")
   +'<div class="coinCard"><div class="txHead"><span class="liveDot" aria-hidden="true"></span><h4 style="margin:0">Recent transactions</h4>'
   +'<button class="smallBtn" id="detailTxRefresh" type="button">Refresh</button></div>'
   +'<p class="tableNote" id="detailTxLbl" style="margin:6px 0 8px">live · deepest pool</p>'
