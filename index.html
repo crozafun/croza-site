@@ -15396,7 +15396,27 @@ function openToken(addr,keepHash){
   $("#coinBuyTab").className=side==="buy"?"onBuy":"";
   $("#coinSellTab").className=side==="sell"?"onSell":"";
   var b=$("#coinTradeBtn");b.textContent=(side==="buy"?"Buy $":"Sell $")+t.sym;b.className="coinTradeBtn"+(side==="sell"?" sell":"");
-  $("#coinAmtLbl").textContent=side==="buy"?"Amount (OKB)":"Amount (OKB worth to sell)";
+  /* sell amount is token units, never OKB — label + chips must say so */
+  $("#coinAmtLbl").textContent=side==="buy"?"Amount (OKB)":("Amount ($"+t.sym+" to sell)");
+  $("#coinAmt").value=side==="buy"?"0.1":"";
+  $("#coinAmt").placeholder=side==="buy"?"0.1":("how many $"+t.sym);
+  var q=$("#coinQuick");
+  if(side==="buy"){
+   q.innerHTML=["0.01","0.1","0.5","1"].map(function(v){return '<button type="button" data-q="'+v+'">'+v+' OKB</button>'}).join("");
+   $$("#coinQuick [data-q]").forEach(function(x){x.addEventListener("click",function(){$("#coinAmt").value=x.getAttribute("data-q")})});
+  }else{
+   q.innerHTML=[25,50,75,100].map(function(p){return '<button type="button" data-pct="'+p+'">'+(p===100?"Max":p+"%")+'</button>'}).join("");
+   $$("#coinQuick [data-pct]").forEach(function(x){x.addEventListener("click",function(){
+    if(!walletAddr){toast("connect your wallet first, then pick how much to sell ☁️");openConnect("signin");return}
+    var pct=num(x.getAttribute("data-pct"));
+    loadEthers().then(function(ethers){return tokenDecimals(t.addr).then(function(dec){
+     return readContract(t.addr,ERC20_ABI,"balanceOf",[walletAddr]).then(function(bal){
+      if(bal<=0n){toast("this wallet holds no $"+t.sym+" to sell 🌧️");return}
+      $("#coinAmt").value=ethers.formatUnits(bal*BigInt(pct)/100n,dec);
+     });
+    })}).catch(function(){toast("couldn't read your $"+t.sym+" balance 🌧️")});
+   })});
+  }
  }
  $("#coinBuyTab").addEventListener("click",function(){setSide("buy")});
  $("#coinSellTab").addEventListener("click",function(){setSide("sell")});
@@ -15404,7 +15424,9 @@ function openToken(addr,keepHash){
  $("#coinTradeBtn").addEventListener("click",function(){
   tradePinned=t;setTradeSide(coinTradeSide);go("trade");renderTradeSelect();
   $("#tradeToken").value=t.addr;
-  var amt=num($("#coinAmt").value);if(amt>0)$("#tradeAmt").value=String(amt);
+  var amt=num($("#coinAmt").value);
+  if(!(amt>0)){toast(coinTradeSide==="sell"?("enter how many $"+t.sym+" to sell, or tap 25% / 50% / Max ☁️"):"enter an OKB amount to buy ☁️");return}
+  $("#tradeAmt").value=String(amt);
   scheduleTradeQuote();toast("live quote loading — you preview + sign yourself ☁️");
  });
  var coinImgData="";
@@ -17022,11 +17044,14 @@ function refreshTradeBalances(){
    extra creator tax, tickSpacing 200, hooks none). Pools with hooks or a non-OKB
    quote asset are honestly reported as no verified route. */
 function v4Candidates(){
+ /* standard tiers, then Croza launch fees at the form's 0.1% tax step
+    (extra tax 0.1%..10% => pool fee 1.1%..11%). A launch's exact fee is
+    probed first from its known taxBps, so this sweep is only a fallback. */
  var list=[[100,1],[500,10],[3000,60],[10000,200]];
- for(var taxBps=50;taxBps<=1000;taxBps+=50)list.push([10000+taxBps*100,200]);
+ for(var taxBps=10;taxBps<=1000;taxBps+=10)list.push([10000+taxBps*100,200]);
  return list;
 }
-function probeV4Quote(tokenAddr,side,amountInRaw){
+function probeV4Quote(tokenAddr,side,amountInRaw,taxBps){
  var zeroForOne=side==="buy";
  function tryKey(fee,ts){
   var poolKey={currency0:window.ethers.ZeroAddress,currency1:tokenAddr,fee:fee,tickSpacing:ts,hooks:window.ethers.ZeroAddress};
@@ -17037,17 +17062,32 @@ function probeV4Quote(tokenAddr,side,amountInRaw){
    .catch(function(){return null});
  }
  var k=tokenAddr.toLowerCase(),cached=routeCache[k];
- var first=(cached&&Date.now()-cached.at<600000)
-  ?tryKey(cached.poolKey.fee,cached.poolKey.tickSpacing):Promise.resolve(null);
- return first.then(function(hit){
-  if(hit)return hit;
-  return Promise.all(v4Candidates().map(function(c){return tryKey(c[0],c[1])}))
-   .then(function(results){
-    var best=null;
-    results.forEach(function(r){if(r&&(!best||r.amountOut>best.amountOut))best=r});
+ /* exact Croza launch pool first: fee = 1% base + extra tax, tickSpacing 200.
+    taxBps comes from the factory Launched event, so any tax (even a
+    non-0.1% step set directly on-chain) quotes without a blind sweep. */
+ var exact=(taxBps!=null&&isFinite(taxBps)&&taxBps>=0&&taxBps<=1000)
+  ?tryKey(10000+Math.round(taxBps)*100,200):Promise.resolve(null);
+ return exact.then(function(hit){
+  if(hit){routeCache[k]={at:Date.now(),poolKey:hit.poolKey};return hit}
+  var first=(cached&&Date.now()-cached.at<600000)
+   ?tryKey(cached.poolKey.fee,cached.poolKey.tickSpacing):Promise.resolve(null);
+  return first.then(function(hit2){
+   if(hit2)return hit2;
+   /* fallback sweep in batches of 20 so 100+ quote calls don't trip RPC limits */
+   var cands=v4Candidates(),best=null;
+   function batch(i){
+    if(i>=cands.length)return Promise.resolve(best);
+    return Promise.all(cands.slice(i,i+20).map(function(c){return tryKey(c[0],c[1])}))
+     .then(function(results){
+      results.forEach(function(r){if(r&&(!best||r.amountOut>best.amountOut))best=r});
+      return batch(i+20);
+     });
+   }
+   return batch(0).then(function(){
     if(best)routeCache[k]={at:Date.now(),poolKey:best.poolKey};
     return best;
    });
+  });
  });
 }
 function scheduleTradeQuote(){
@@ -17079,7 +17119,7 @@ function quoteTrade(){
    try{amountInRaw=ethers.parseUnits(amtStr,tradeSide==="buy"?18:dec)}
    catch(e){out.textContent="That amount doesn't parse — check the number and try again.";return}
    if(amountInRaw<=0n){out.textContent="Enter an amount above zero.";return}
-   return probeV4Quote(t.addr,tradeSide,amountInRaw).then(function(hit){
+   return probeV4Quote(t.addr,tradeSide,amountInRaw,t.taxBps).then(function(hit){
     if(seq!==tradeQuoteSeq)return;
     if(!hit){
      routeEl.textContent="no verified Uniswap v4 OKB pool found for this token";
