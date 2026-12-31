@@ -14427,19 +14427,23 @@ function verifyCrozaLaunches(candidates){
  return loadEthers().then(function(ethers){
  var sel=ethers.id("tokenIdOf(address)").slice(0,10);
  var batch=[];unknown.slice(0,20).forEach(function(t){CROZA_FACTORIES.forEach(function(f){batch.push({jsonrpc:"2.0",id:batch.length,method:"eth_call",params:[{to:f,data:sel+t.addr.toLowerCase().replace(/^0x/,"").padStart(64,"0")},"latest"]});})});
- function attempt(rpcIdx){
-  if(rpcIdx>=XL_RPCS.length)return Promise.resolve(done());
-  return fetch(XL_RPCS[rpcIdx],{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(batch)})
+ function attemptChunk(slice,rpcIdx){
+  if(rpcIdx>=XL_RPCS.length)return Promise.resolve();
+  return fetch(XL_RPCS[rpcIdx],{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(slice)})
    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
    .then(function(res){
-    (Array.isArray(res)?res:[]).forEach(function(r){
+    if(!Array.isArray(res))throw new Error("bad rpc reply");
+    res.forEach(function(r){
      var t=unknown[Math.floor(r.id/CROZA_FACTORIES.length)];if(!t||!r.result)return;
      if(!/^0x0*$/.test(r.result))crozaVerified[t.addr.toLowerCase()]=true;else if(crozaVerified[t.addr.toLowerCase()]!==true)crozaVerified[t.addr.toLowerCase()]=false;
     });
-    return done();
-   }).catch(function(){return attempt(rpcIdx+1)});
+   }).catch(function(){return attemptChunk(slice,rpcIdx+1)});
  }
- return attempt(0);
+ var chain=Promise.resolve();
+ for(var ci=0;ci<batch.length;ci+=8)(function(slice){
+  chain=chain.then(function(){return attemptChunk(slice,0)});
+ })(batch.slice(ci,ci+8));
+ return chain.then(done);
  }).catch(function(){return done()});
 }
 
@@ -14583,19 +14587,31 @@ var CROZA_TOKENMETA_TOPIC="0xb4fc69559e6f5f238af10e630c22c7aff4dbcf3f0ce52b49472
 var CROZA_LAUNCH_SEED={scannedTo:79917381,items:[]};
 var CROZA_START_PRICE_OKB=5.060780335729542e-8; /* pool init tick: ~1.98e7 token/OKB */
 function xlRpcBatch(reqs){
- function attempt(i){
-  if(i>=XL_RPCS.length)return Promise.reject(new Error("rpc unreachable"));
-  return fetch(XL_RPCS[i],{method:"POST",headers:{"content-type":"application/json"},
-   body:JSON.stringify(reqs.map(function(r,idx){return{jsonrpc:"2.0",id:idx,method:r[0],params:r[1]}}))})
-  .then(function(r){if(!r.ok)throw new Error("rpc "+r.status);return r.json()})
-  .then(function(res){
-   if(!Array.isArray(res))throw new Error("bad rpc reply");
-   var out=new Array(reqs.length);
-   res.forEach(function(x){out[x.id]=x});
-   return out;
-  }).catch(function(){return attempt(i+1)});
+ /* X Layer RPC rejects batches over ~10 ("too many RPC calls in batch
+    request"), so split into sub-batches of 8, run sequentially, keep order. */
+ function subBatch(slice){
+  function attempt(i){
+   if(i>=XL_RPCS.length)return Promise.reject(new Error("rpc unreachable"));
+   return fetch(XL_RPCS[i],{method:"POST",headers:{"content-type":"application/json"},
+    body:JSON.stringify(slice.map(function(r,idx){return{jsonrpc:"2.0",id:idx,method:r[0],params:r[1]}}))})
+   .then(function(r){if(!r.ok)throw new Error("rpc "+r.status);return r.json()})
+   .then(function(res){
+    if(!Array.isArray(res))throw new Error("bad rpc reply");
+    var out=new Array(slice.length);
+    res.forEach(function(x){out[x.id]=x});
+    return out;
+   }).catch(function(){return attempt(i+1)});
+  }
+  return attempt(0);
  }
- return attempt(0);
+ var out=[];
+ function run(i){
+  if(i>=reqs.length)return Promise.resolve(out);
+  return subBatch(reqs.slice(i,i+8)).then(function(part){
+   out=out.concat(part);return run(i+8);
+  });
+ }
+ return run(0);
 }
 function decodeAbiString(data,byteOff){
  var hex=data.replace(/^0x/,"");
@@ -15238,29 +15254,23 @@ function loadDetailOnchain(seq,t){
    if(!bn)throw new Error("no block");
    var from=t.launchBlock>0?t.launchBlock:Math.max(0,bn-2000);
    if(bn-from>30000)from=bn-30000; /* cap scan; Gecko covers older history once indexed */
-   var chunks=[];
-   for(var b=from;b<=bn;b+=100)chunks.push([b,Math.min(b+99,bn)]);
-   var logs=[];
-   function runBatch(i){
-    if(i>=chunks.length)return Promise.resolve();
-    var slice=chunks.slice(i,i+4);
-    return xlRpcBatch(slice.map(function(c){
-     return["eth_getLogs",[{address:V4_POOL_MANAGER,topics:[V4_SWAP_TOPIC,poolId],
-      fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]];
-    })).then(function(out){
-     out.forEach(function(x){if(x&&Array.isArray(x.result))logs=logs.concat(x.result)});
-    }).catch(function(){}).then(function(){return runBatch(i+4)});
-   }
-   return runBatch(0).then(function(){
+   return scanLogsRange(V4_POOL_MANAGER,[V4_SWAP_TOPIC,poolId],from,bn).then(function(scanned){
+    var logs=scanned.logs;
     logs.sort(function(a,b){
      return parseInt(a.blockNumber,16)-parseInt(b.blockNumber,16)
       ||parseInt(a.logIndex,16)-parseInt(b.logIndex,16)});
-    var blocks={};logs.forEach(function(l){blocks[parseInt(l.blockNumber,16)]=1});
-    var blockList=Object.keys(blocks).map(Number).slice(-120);
+    /* X Layer logs carry blockTimestamp; only fetch blocks lacking it
+       (xlRpcBatch chunks to 8, so this can no longer be rejected whole). */
+    var tsByBlock={},missing={};
+    logs.forEach(function(l){
+     var blk=parseInt(l.blockNumber,16);
+     if(l.blockTimestamp)tsByBlock[blk]=parseInt(l.blockTimestamp,16);
+     else missing[blk]=1;
+    });
+    var blockList=Object.keys(missing).map(Number).slice(-120);
     return xlRpcBatch(blockList.map(function(b){
      return["eth_getBlockByNumber",["0x"+b.toString(16),false]];
     })).then(function(out){
-     var tsByBlock={};
      out.forEach(function(x,idx){
       if(x&&x.result&&x.result.timestamp)tsByBlock[blockList[idx]]=parseInt(x.result.timestamp,16);
      });
