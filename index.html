@@ -14396,12 +14396,16 @@ var CROZA_FACTORIES=[CROZA_FACTORY_V1,CROZA_FACTORY_V2_ADDR];
 var CROZA_LOCKER_V1="0xd3fa3830c21c2874e9d8f20c424f7fa57898c581";
 var CROZA_LOCKER_V2="0xdE0992929fa5B6F8e9c4fE68cd25EbCc4afa2F65";
 function crozaLockerFor(factory){return factory&&factory.toLowerCase()===CROZA_FACTORY_V2_ADDR.toLowerCase()?CROZA_LOCKER_V2:CROZA_LOCKER_V1}
+/* Owner test launches — hidden from board, stats, alerts and claim lists.
+   They still exist on-chain; this only keeps them off the public site. */
+var CROZA_HIDDEN_ADDRS={
+ "0x8aa51610f93de8fd4f3bab5751ec4b98c8e87732":1, /* Test ($TEST) */
+ "0x12110d03e67cba79d4e62dccfc66a7621f1b004d":1  /* Test v2 ($TEST) */
+};
+function isHiddenCrozaAddr(addr){return !!CROZA_HIDDEN_ADDRS[String(addr||"").toLowerCase()]}
+function visibleCrozaLaunches(items){return (items||[]).filter(function(it){return !isHiddenCrozaAddr(it.addr)})}
 var CROZA_LAUNCHED_TOPIC="0x57492103adc2c4c0284c98735623108fd4c52e4e965173ef9270739d6ec44509";
-var CROZA_LAUNCH_SEED={scannedTo:79917381,items:[
- {addr:"0x8aA51610F93DE8Fd4F3bab5751Ec4B98c8e87732",name:"Test",sym:"TEST",
-  creator:"0x892a9A839Af10940955402686aFc23fA730c5E95",tokenId:"45075",taxBps:0,
-  block:79917153,ts:1798686189,tx:"0xbea9571531bb41f7cd09aeb63c65dfc87c8325aee9581540e9d78b33ac9145ab",factory:CROZA_FACTORY_V1,locker:CROZA_LOCKER_V1}
-]};
+var CROZA_LAUNCH_SEED={scannedTo:79917381,items:[]};
 var CROZA_START_PRICE_OKB=5.060780335729542e-8; /* pool init tick: ~1.98e7 token/OKB */
 function xlRpcBatch(reqs){
  function attempt(i){
@@ -14518,8 +14522,8 @@ function fetchFactoryLaunches(){
    }).catch(stamp);
   });
  }).catch(function(){return cache.items})
- .then(function(items){factoryScanP=null;return items},
-       function(){factoryScanP=null;return cache.items});
+ .then(function(items){factoryScanP=null;return visibleCrozaLaunches(items)},
+       function(){factoryScanP=null;return visibleCrozaLaunches(cache.items)});
  return factoryScanP;
 }
 function factoryLaunchToken(it,okbPrice){
@@ -14577,7 +14581,7 @@ function fetchFeed(){
   });
   var core=CORE_TOKENS.map(function(c){return coreByAddr[c.addr]}).filter(Boolean);
   /* Croza launches: non-core pool tokens the factory confirms as its own */
-  var candidates=dedupe(poolToks.filter(function(t){return !isCoreAddr(t.addr)}));
+  var candidates=dedupe(poolToks.filter(function(t){return !isCoreAddr(t.addr)&&!isHiddenCrozaAddr(t.addr)}));
   return Promise.all([verifyCrozaLaunches(candidates),fetchFactoryLaunches()])
   .then(function(pair){
    var croza=pair[0],factoryItems=pair[1]||[];
