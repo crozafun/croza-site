@@ -15124,7 +15124,7 @@ $$("#projTabs .tab").forEach(function(c){c.addEventListener("click",function(){
 /* token detail modal */
 function chgCell(lbl,v){return '<div class="chgCell"><span>'+lbl+'</span><b class="'+(v>=0?"up":"down")+'">'+(v>=0?"+":"")+v.toFixed(1)+'%</b></div>'}
 /* token detail: candle chart + live transactions (deepest pool) */
-var detailState={addr:null,tf:"hour",agg:1,pool:null,poolName:"",flip:false,timer:null,seq:0};
+var detailState={addr:null,tf:"hour",agg:1,pool:null,poolName:"",flip:false,timer:null,seq:0,onchain:null,loading:false,ocLoading:false,geckoOk:false};
 var TF_OPTS=[["15m","minute",15],["1h","hour",1],["4h","hour",4],["1d","day",1]];
 function fmtAmt(v){var n=num(v);if(!n)return"0";if(n>=1e6)return (n/1e6).toFixed(2)+"M";if(n>=1e3)return (n/1e3).toFixed(2)+"K";if(n>=1)return n.toLocaleString(undefined,{maximumFractionDigits:4});return n.toPrecision(3)}
 function fmtAgoShort(iso){var ms=Date.now()-new Date(iso).getTime();if(isNaN(ms))return"";var sec=Math.max(0,Math.floor(ms/1000));if(sec<60)return sec+"s ago";var m=Math.floor(sec/60);if(m<60)return m+"m ago";var h=Math.floor(m/60);if(h<24)return h+"h ago";return Math.floor(h/24)+"d ago"}
@@ -15230,9 +15230,8 @@ function renderOnchainDetail(seq,t){
  var lastPx=oc.swaps.length?oc.swaps[oc.swaps.length-1].priceUsd:oc.startUsd;
  var setKv=function(id,v){var e=$(id);if(e&&v)e.textContent=v};
  if(lastPx>0)setKv("#detailFdv",fmtUsd(lastPx*1e9));
- if(oc.okbUsd>0&&netOkb>0)setKv("#detailLiq","≈ "+fmtUsd(netOkb*oc.okbUsd));
- setKv("#detailVol",fmtUsd(vol24));
- setKv("#detailTx24",tx24.toLocaleString());
+ if(!oc.partialLiq&&oc.okbUsd>0&&netOkb>0)setKv("#detailLiq","≈ "+fmtUsd(netOkb*oc.okbUsd));
+ if(!oc.partial24){setKv("#detailVol",fmtUsd(vol24));setKv("#detailTx24",tx24.toLocaleString())}
  if(oc.swaps.length){
   var last=oc.swaps[oc.swaps.length-1],pe=$("#detailPrice");
   if(pe&&last.priceUsd>0){
@@ -15242,25 +15241,52 @@ function renderOnchainDetail(seq,t){
   }
  }
 }
-function loadDetailOnchain(seq,t){
- var lbl=$("#detailPairLbl");if(lbl)lbl.textContent="pool: $"+t.sym+" / OKB · Uniswap v4 · reading swaps…";
+function crozaPoolId(t){
+ if(t._poolId)return Promise.resolve(t._poolId);
  return loadEthers().then(function(ethers){
   var fee=10000+(t.taxBps||0)*100;
-  var poolId=ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(
+  t._poolId=ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(
    ["address","address","uint24","int24","address"],
    [ethers.ZeroAddress,t.addr,fee,200,ethers.ZeroAddress]));
+  return t._poolId;
+ });
+}
+function swapCacheLoad(poolId){
+ try{var all=JSON.parse(localStorage.getItem("crozaSwapCacheV1")||"{}");
+  var c=all[poolId.toLowerCase()];
+  if(c&&Array.isArray(c.swaps))return c;}catch(e){}
+ return null;
+}
+function swapCacheSave(poolId,cache){
+ try{var all=JSON.parse(localStorage.getItem("crozaSwapCacheV1")||"{}");
+  all[poolId.toLowerCase()]=cache;
+  var keys=Object.keys(all);
+  if(keys.length>12)keys.slice(0,keys.length-12).forEach(function(k){delete all[k]});
+  localStorage.setItem("crozaSwapCacheV1",JSON.stringify(all));}catch(e){}
+}
+/* On-chain fallback only (GeckoTerminal has no candles yet): bounded to the
+   last 3000 blocks and incremental via a per-pool swap cache, so it can
+   never grow into the 13k-block / 131-chunk scan that timed out on phones.
+   Partial chunk failures still render the swaps that did arrive. */
+function loadDetailOnchain(seq,t){
+ if(detailState.ocLoading)return Promise.resolve();
+ detailState.ocLoading=true;
+ var lbl=$("#detailPairLbl");if(lbl)lbl.textContent="pool: $"+t.sym+" / OKB · Uniswap v4 · reading swaps…";
+ function done(){detailState.ocLoading=false}
+ return crozaPoolId(t).then(function(poolId){
   return xlRpcBatch([["eth_blockNumber",[]]]).then(function(res){
    var bn=res[0]&&res[0].result?parseInt(res[0].result,16):0;
    if(!bn)throw new Error("no block");
-   var from=t.launchBlock>0?t.launchBlock:Math.max(0,bn-2000);
-   if(bn-from>30000)from=bn-30000; /* cap scan; Gecko covers older history once indexed */
+   var cache=swapCacheLoad(poolId);
+   var launchFrom=t.launchBlock>0?t.launchBlock:Math.max(0,bn-3000);
+   var from=Math.max(launchFrom,bn-3000);
+   if(cache&&cache.scannedTo>=from)from=cache.scannedTo+1;
+   var windowStartTs=Math.floor(Date.now()/1000)-(bn-Math.min(from,bn));
    return scanLogsRange(V4_POOL_MANAGER,[V4_SWAP_TOPIC,poolId],from,bn).then(function(scanned){
     var logs=scanned.logs;
     logs.sort(function(a,b){
      return parseInt(a.blockNumber,16)-parseInt(b.blockNumber,16)
       ||parseInt(a.logIndex,16)-parseInt(b.logIndex,16)});
-    /* X Layer logs carry blockTimestamp; only fetch blocks lacking it
-       (xlRpcBatch chunks to 8, so this can no longer be rejected whole). */
     var tsByBlock={},missing={};
     logs.forEach(function(l){
      var blk=parseInt(l.blockNumber,16);
@@ -15274,33 +15300,56 @@ function loadDetailOnchain(seq,t){
      out.forEach(function(x,idx){
       if(x&&x.result&&x.result.timestamp)tsByBlock[blockList[idx]]=parseInt(x.result.timestamp,16);
      });
-     var okb=(typeof okbUsd!=="undefined"&&okbUsd>0)?okbUsd
-      :(t.price>0&&CROZA_START_PRICE_OKB>0?t.price/CROZA_START_PRICE_OKB:0);
      function i128(h){var v=BigInt("0x"+h);if(v>=2n**255n)v-=2n**256n;return v}
-     var swaps=logs.map(function(l){
+     var seen={},merged=[];
+     ((cache&&cache.swaps)||[]).forEach(function(s){
+      var k=s.tx+":"+s.li;if(!seen[k]){seen[k]=1;merged.push(s)}});
+     logs.forEach(function(l){
+      var k=l.transactionHash+":"+parseInt(l.logIndex,16);
+      if(seen[k])return;seen[k]=1;
       var h=(l.data||"").replace(/^0x/,""),w=function(i){return h.substr(i*64,64)};
       var a0=i128(w(0)),a1=i128(w(1));
       var sqrt=Number(BigInt("0x"+w(2)))/Math.pow(2,96);
-      var priceOkb=sqrt>0?1/(sqrt*sqrt):0;
       var blk=parseInt(l.blockNumber,16);
-      return{ts:tsByBlock[blk]||Math.floor(Date.now()/1000),
+      merged.push({ts:tsByBlock[blk]||Math.floor(Date.now()/1000),
        kind:a0<0n?"buy":"sell",
        tokenAmt:Math.abs(Number(a1))/1e18,
        okbAmt:Math.abs(Number(a0))/1e18,
-       volUsd:Math.abs(Number(a0))/1e18*okb,
-       priceUsd:priceOkb*okb,
-       sender:"0x"+l.topics[2].slice(-40),tx:l.transactionHash};
-     }).filter(function(s){return s.priceUsd>0});
+       priceOkb:sqrt>0?1/(sqrt*sqrt):0,
+       sender:"0x"+l.topics[2].slice(-40),tx:l.transactionHash,
+       li:parseInt(l.logIndex,16),blk:blk});
+     });
+     merged=merged.filter(function(s){return s.priceOkb>0})
+      .sort(function(a,b){return a.blk-b.blk||a.li-b.li});
+     var cutoff=Math.floor(Date.now()/1000)-7*86400;
+     merged=merged.filter(function(s){return s.ts>=cutoff}).slice(-600);
+     var startBlock=cache&&cache.startBlock?Math.min(cache.startBlock,from):from;
+     var startTs=cache&&cache.startTs?Math.min(cache.startTs,windowStartTs):windowStartTs;
+     /* only advance the watermark on a complete scan; a partial scan is
+        re-tried next refresh instead of silently losing chunks */
+     swapCacheSave(poolId,{scannedTo:scanned.failed?((cache&&cache.scannedTo)||from-1):bn,
+      startBlock:startBlock,startTs:startTs,swaps:merged});
+     if(!merged.length&&scanned.failed)throw new Error("log scan failed");
+     var okb=(typeof okbUsd!=="undefined"&&okbUsd>0)?okbUsd
+      :(t.price>0&&CROZA_START_PRICE_OKB>0?t.price/CROZA_START_PRICE_OKB:0);
+     var swaps=merged.map(function(s){
+      return{ts:s.ts,kind:s.kind,tokenAmt:s.tokenAmt,okbAmt:s.okbAmt,
+       volUsd:s.okbAmt*okb,priceUsd:s.priceOkb*okb,sender:s.sender,tx:s.tx};
+     });
      detailState.onchain={
       swaps:swaps,
       startTs:t.created?Math.floor(new Date(t.created).getTime()/1000):0,
-      startUsd:CROZA_START_PRICE_OKB*okb,okbUsd:okb};
+      startUsd:CROZA_START_PRICE_OKB*okb,okbUsd:okb,
+      partialLiq:!!scanned.failed||(t.launchBlock>0&&startBlock>t.launchBlock),
+      partial24:!!scanned.failed||(startTs>Math.floor(Date.now()/1000)-86400
+       &&t.created&&new Date(t.created).getTime()<startTs*1000)};
      renderOnchainDetail(seq,t);
     });
    });
   });
- }).catch(function(){
-  if(seq!==detailState.seq)return;
+ }).then(done,function(){
+  done();
+  if(seq!==detailState.seq||detailState.onchain)return;
   var box=$("#detailChart");
   if(box)box.innerHTML='<div class="chartMsg">couldn\'t reach the live feed for chart data 🌧️</div>';
   var tx=$("#detailTxs");
@@ -15308,45 +15357,108 @@ function loadDetailOnchain(seq,t){
  });
 }
 function loadDetailChart(seq){
- var box=$("#detailChart");if(!box||seq!==detailState.seq)return;
- if(detailState.onchain){box.innerHTML=candleSvg(onchainCandles(detailState.onchain));return}
- if(!detailState.pool){box.innerHTML='<div class="chartMsg">no pool found for this token yet ☁️</div>';return}
+ var box=$("#detailChart");if(!box||seq!==detailState.seq)return Promise.resolve();
+ if(detailState.onchain){box.innerHTML=candleSvg(onchainCandles(detailState.onchain));return Promise.resolve()}
+ if(!detailState.pool){box.innerHTML='<div class="chartMsg">no pool found for this token yet ☁️</div>';return Promise.resolve()}
  var url="https://api.geckoterminal.com/api/v2/networks/x-layer/pools/"+detailState.pool
   +"/ohlcv/"+detailState.tf+"?aggregate="+detailState.agg+"&limit=96&currency=usd"
   +(detailState.flip?"&token=quote":"");
- fetchJson(url).then(function(d){
+ return fetchJson(url).then(function(d){
   if(seq!==detailState.seq||!$("#detailChart"))return;
   var rows=((d&&d.data&&d.data.attributes&&d.data.attributes.ohlcv_list)||[]).slice().reverse();
-  if(!rows.length&&detailState.token&&detailState.token.kind==="croza"){loadDetailOnchain(seq,detailState.token);return}
+  if(!rows.length&&detailState.token&&detailState.token.kind==="croza"){
+   return loadDetailOnchain(seq,detailState.token)}
+  detailState.geckoOk=true;
   $("#detailChart").innerHTML=candleSvg(rows);
  }).catch(function(){
-  if(seq===detailState.seq&&$("#detailChart"))$("#detailChart").innerHTML='<div class="chartMsg">couldn\'t load candles just now 🌧️ tap a timeframe to retry.</div>';
+  if(seq!==detailState.seq||!$("#detailChart"))return;
+  if(detailState.token&&detailState.token.kind==="croza"){
+   return loadDetailOnchain(seq,detailState.token)}
+  $("#detailChart").innerHTML='<div class="chartMsg">couldn\'t load candles just now 🌧️ tap a timeframe to retry.</div>';
  });
+}
+function loadDetailPoolStats(seq,t){
+ if(!detailState.pool)return Promise.resolve();
+ return fetchJson("https://api.geckoterminal.com/api/v2/networks/x-layer/pools/"+detailState.pool)
+ .then(function(d){
+  if(seq!==detailState.seq)return;
+  var a=d&&d.data&&d.data.attributes;if(!a)return;
+  var px=num(detailState.flip?a.quote_token_price_usd:a.base_token_price_usd);
+  var ch=a.price_change_percentage?num(a.price_change_percentage.h24):0;
+  var pe=$("#detailPrice");
+  if(pe&&px>0)pe.innerHTML=fmtPrice(px)+' <span class="'+(ch>=0?"up":"down")
+   +'" style="font-size:16px">'+(ch>=0?"+":"")+ch.toFixed(2)+'% 24h</span>';
+  var setKv=function(id,v){var e=$(id);if(e&&v)e.textContent=v};
+  if(num(a.fdv_usd)>0)setKv("#detailFdv",fmtUsd(num(a.fdv_usd)));
+  if(num(a.reserve_in_usd)>0)setKv("#detailLiq",fmtUsd(num(a.reserve_in_usd)));
+  if(a.volume_usd&&num(a.volume_usd.h24)>0)setKv("#detailVol",fmtUsd(num(a.volume_usd.h24)));
+  if(a.transactions&&a.transactions.h24)
+   setKv("#detailTx24",(num(a.transactions.h24.buys)+num(a.transactions.h24.sells)).toLocaleString());
+  var lbl=$("#detailPairLbl");
+  if(lbl&&a.name)lbl.textContent="pool: "+a.name+" · Uniswap v4 · "
+   +fmtUsd(num(a.reserve_in_usd))+" liquidity";
+ }).catch(function(){});
 }
 function loadDetailTxs(seq,t){
- var box=$("#detailTxs");if(!box||seq!==detailState.seq)return;
- if(detailState.onchain){box.innerHTML=onchainTxHtml(detailState.onchain,t);return}
- if(!detailState.pool){box.innerHTML='<div class="txEmpty">no pool found for this token yet ☁️</div>';return}
- fetchJson("https://api.geckoterminal.com/api/v2/networks/x-layer/pools/"+detailState.pool+"/trades")
+ var box=$("#detailTxs");if(!box||seq!==detailState.seq)return Promise.resolve();
+ if(detailState.onchain){box.innerHTML=onchainTxHtml(detailState.onchain,t);return Promise.resolve()}
+ if(!detailState.pool){box.innerHTML='<div class="txEmpty">no pool found for this token yet ☁️</div>';return Promise.resolve()}
+ return fetchJson("https://api.geckoterminal.com/api/v2/networks/x-layer/pools/"+detailState.pool+"/trades")
  .then(function(d){
   if(seq!==detailState.seq||!$("#detailTxs"))return;
-  $("#detailTxs").innerHTML=txRowsHtml((d&&d.data)||[],t);
+  var rows=(d&&d.data)||[];
+  if(!rows.length&&t.kind==="croza"&&!detailState.geckoOk){
+   return loadDetailOnchain(seq,t)}
+  $("#detailTxs").innerHTML=txRowsHtml(rows,t);
   var lbl=$("#detailTxLbl");if(lbl)lbl.textContent="live · deepest pool · updated "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
  }).catch(function(){
-  if(seq===detailState.seq&&$("#detailTxs"))$("#detailTxs").innerHTML='<div class="txEmpty">couldn\'t load transactions just now 🌧️</div>';
+  if(seq!==detailState.seq||!$("#detailTxs"))return;
+  if(t.kind==="croza"&&!detailState.geckoOk)return loadDetailOnchain(seq,t);
+  $("#detailTxs").innerHTML='<div class="txEmpty">couldn\'t load transactions just now 🌧️</div>';
  });
 }
-function loadDetail(t){
+function loadDetail(t,refresh){
+ /* never restart a load that is still running: the old 30s timer bumped
+    seq and discarded a slow on-chain scan before it could render */
+ if(refresh&&detailState.loading)return;
+ if(refresh&&t.kind==="croza"&&detailState.pool&&detailState.addr===t.addr){
+  detailState.loading=true;
+  var rseq=detailState.seq;
+  var rp=detailState.onchain?loadDetailOnchain(rseq,t)
+   :Promise.all([loadDetailChart(rseq),loadDetailPoolStats(rseq,t)])
+     .then(function(){return loadDetailTxs(rseq,t)});
+  Promise.resolve(rp).then(function(){detailState.loading=false},
+   function(){detailState.loading=false});
+  return;
+ }
  var seq=++detailState.seq;
- detailState.addr=t.addr;detailState.pool=null;detailState.flip=false;detailState.onchain=null;detailState.token=t;
- var recent=t.created&&(Date.now()-new Date(t.created).getTime()<12*3600*1000);
- if(t.kind==="croza"&&recent){
-  loadDetailOnchain(seq,t);
-  if(detailState.timer)clearInterval(detailState.timer);
-  detailState.timer=setInterval(function(){
-   if(!$("#view-coin").classList.contains("on")){clearInterval(detailState.timer);detailState.timer=null;return}
-   loadDetail(t);
-  },30000);
+ detailState.addr=t.addr;detailState.pool=null;detailState.flip=false;
+ detailState.onchain=null;detailState.token=t;detailState.geckoOk=false;
+ detailState.loading=true;
+ function finish(){if(seq===detailState.seq)detailState.loading=false}
+ if(detailState.timer)clearInterval(detailState.timer);
+ detailState.timer=setInterval(function(){
+  if(!$("#view-coin").classList.contains("on")){clearInterval(detailState.timer);detailState.timer=null;return}
+  loadDetail(t,true);
+ },30000);
+ if(t.kind==="croza"){
+  /* Gecko-first for every Croza token: the computed v4 poolId IS the
+     GeckoTerminal pool address (base = token), so OHLCV/trades/stats load
+     direct with no discovery call. On-chain swaps are only the fallback
+     for a pool Gecko has not indexed yet. */
+  crozaPoolId(t).then(function(poolId){
+   if(seq!==detailState.seq)return;
+   detailState.pool=poolId;detailState.flip=false;
+   detailState.poolName="$"+t.sym+" / OKB";
+   var lbl=$("#detailPairLbl");
+   if(lbl)lbl.textContent="pool: $"+t.sym+" / OKB · Uniswap v4 · loading…";
+   var gl=$("#detailGeckoLink");
+   if(gl){gl.href="https://www.geckoterminal.com/x-layer/pools/"+poolId;gl.hidden=false}
+   return Promise.all([loadDetailChart(seq),loadDetailPoolStats(seq,t)])
+    .then(function(){return loadDetailTxs(seq,t)});
+  }).catch(function(){
+   if(seq===detailState.seq)return loadDetailOnchain(seq,t);
+  }).then(finish,finish);
   return;
  }
  var base="https://api.geckoterminal.com/api/v2/networks/x-layer/";
@@ -15363,23 +15475,16 @@ function loadDetail(t){
   pools.sort(function(a,b){return (b.isBase-a.isBase)||(b.liq-a.liq)});
   var top=pools[0];
   if(top){detailState.pool=top.addr;detailState.poolName=top.name||"";detailState.flip=!top.isBase}
-  if(!top&&t.kind==="croza"){loadDetailOnchain(seq,t);return}
   var lbl=$("#detailPairLbl");
   if(lbl)lbl.textContent=top?("pool: "+detailState.poolName+" · "+fmtUsd(top.liq)+" liquidity"):"no pool found yet";
   var gl=$("#detailGeckoLink");
   if(gl&&top){gl.href="https://www.geckoterminal.com/x-layer/pools/"+top.addr;gl.hidden=false}
-  loadDetailChart(seq);loadDetailTxs(seq,t);
+  return Promise.all([loadDetailChart(seq),loadDetailTxs(seq,t)]);
  }).catch(function(){
   if(seq!==detailState.seq)return;
-  if(t.kind==="croza"){loadDetailOnchain(seq,t);return}
   var box=$("#detailChart");if(box)box.innerHTML='<div class="chartMsg">couldn\'t reach the live feed for chart data 🌧️</div>';
   var tx=$("#detailTxs");if(tx)tx.innerHTML='<div class="txEmpty">couldn\'t reach the live feed for transactions 🌧️</div>';
- });
- if(detailState.timer)clearInterval(detailState.timer);
- detailState.timer=setInterval(function(){
-  if(!$("#view-coin").classList.contains("on")){clearInterval(detailState.timer);detailState.timer=null;return}
-  loadDetail(t); /* re-discover: on-chain swaps until GeckoTerminal indexes the pool */
- },30000);
+ }).then(finish,finish);
 }
 function coinCaIcons(t,explorer){
  function norm(url,base){url=String(url||"").trim();if(!url)return"";if(/^https?:\/\//i.test(url))return url;return base+url.replace(/^@/,"")}
