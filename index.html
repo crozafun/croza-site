@@ -14570,7 +14570,8 @@ function saveTokenMeta(tokenAddr,meta,statusEl,btn){
    They still exist on-chain; this only keeps them off the public site. */
 var CROZA_HIDDEN_ADDRS={
  "0x8aa51610f93de8fd4f3bab5751ec4b98c8e87732":1, /* Test ($TEST) */
- "0x12110d03e67cba79d4e62dccfc66a7621f1b004d":1  /* Test v2 ($TEST) */
+ "0x12110d03e67cba79d4e62dccfc66a7621f1b004d":1, /* Test v2 ($TEST) */
+ "0xd7f285c18fd4455b15b41f990951559150eff2f0":1  /* Crumble ($CRUMB) — v3 test launch */
 };
 function isHiddenCrozaAddr(addr){return !!CROZA_HIDDEN_ADDRS[String(addr||"").toLowerCase()]}
 function visibleCrozaLaunches(items){return (items||[]).filter(function(it){return !isHiddenCrozaAddr(it.addr)})}
