@@ -15324,7 +15324,7 @@ function openToken(addr,keepHash){
  var explorer="https://www.okx.com/web3/explorer/xlayer";
  var isCreator=walletAddr&&t.creator&&walletAddr.toLowerCase()===String(t.creator).toLowerCase();
  var isFee=walletAddr&&walletAddr.toLowerCase()===CROZA_FEE_WALLET.toLowerCase();
- var feeHtml=t.kind==="croza"
+ var feeHtml=(t.kind==="croza"&&claimAllowed(t))
   ?'<div class="coinCard"><h4>Creator fees</h4><div class="feeBox" style="margin:0"><b>Fee split</b> · base tax 1% = creator <b>0.7%</b> + Croza <b>0.3%</b>'
    +(t.taxPct!=null?' + extra creator tax <b>'+esc(t.taxPct)+'%</b> (100% to creator)':' + any extra creator tax set at launch (100% to creator)')
    +(isNotOfficialCroza(t)?'<br><b>⚠ Not official</b> · this $CROZA is not the official Croza token — no official $CROZA contract has been announced yet.':'')
@@ -15335,7 +15335,7 @@ function openToken(addr,keepHash){
      ?'<button class="smallBtn" id="claimFeesBtn" type="button" disabled>Creator / Croza only</button>'
      :'<button class="smallBtn solid" id="claimFeesBtn" type="button">Claim fees</button>')+'</div>'
    +'<p class="claimStatus" id="claimFeesStatus"></p></div></div>'
-  :'<div class="coinCard"><h4>About</h4><p class="coinDesc">X Layer core token · verified by contract address on the Croza board. Not a Croza launch, so no Croza fee split applies.</p></div>';
+  :(t.kind==="croza"?"":'<div class="coinCard"><h4>About</h4><p class="coinDesc">X Layer core token · verified by contract address on the Croza board. Not a Croza launch, so no Croza fee split applies.</p></div>');
  var metaEdit=(t.kind==="croza"&&(isCreator||isFee))
   ?'<div class="coinCard"><h4>Token image</h4><p class="coinDesc">'+(t.img?"Update the image, description and links shown on the board.":"No image yet — add one so it shows on the board and this page.")+' Saved on-chain, gas only.</p>'
    +'<label class="uploadArea" for="coinImg" style="margin-top:10px"><img class="uploadPrev" id="coinImgPrev" alt=""'+(t.img?' src="'+esc(t.img)+'" style="display:block"':'')+'><span class="uploadCircle"><span id="coinImgTxt">'+(t.img?"Change image":"Add image")+'</span></span></label>'
@@ -15384,6 +15384,7 @@ function openToken(addr,keepHash){
   +'<a id="detailGeckoLink" target="_blank" rel="noopener" href="#" hidden>Pool on GeckoTerminal ↗</a>'
   +'<button class="smallBtn" data-copy="'+esc(t.addr)+'" type="button">Copy contract</button>'
   +'<button class="smallBtn" data-ask="'+esc(t.addr)+'" type="button">Ask croza</button></div></div>'
+  +(isNotOfficialCroza(t)?'<div class="coinCard"><h4>⚠ Not official</h4><p class="coinDesc">This $CROZA is not the official Croza token — no official $CROZA contract has been announced yet.</p></div>':"")
   +feeHtml+metaEdit
   +'</div></div>';
  go("coin");
@@ -15578,6 +15579,7 @@ function afterWalletChange(){
  if(typeof refreshLaunchWalletNote==="function")refreshLaunchWalletNote();
  if(typeof renderDeployPanel==="function"){renderDeployPanel();refreshDeployGas()}
  if(typeof renderStats==="function")renderStats();
+ var cv=$("#view-coin");if(cv&&cv.classList.contains("on")&&detailState.token)openToken(detailState.token.addr,true);
 }
 function renderWallet(){
  syncConnectBtn();
