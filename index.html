@@ -12764,6 +12764,33 @@ footer img{width:88px;height:auto;display:block;flex:none;filter:drop-shadow(4px
 th[data-sort]{cursor:pointer;user-select:none}
 th[data-sort]:hover{color:#fff}
 /* modal */
+
+/* coin page (olabs-style full token page) */
+.coinBack{margin:4px 0 14px}
+.coinHead{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.coinHead .tokImgWrap{width:64px;height:64px}
+.coinHead .tokImg,.coinHead .tokTile{width:64px;height:64px;font-size:22px;border-radius:14px}
+.coinName{font-size:30px;font-weight:900;letter-spacing:-.5px;line-height:1.05}
+.coinSub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-weight:700;font-size:13px}
+.coinGrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.coinMain,.coinSide{display:flex;flex-direction:column;gap:14px;min-width:0}
+.coinCard{background:var(--card,#fff);border:2px solid var(--ink,#101828);border-radius:12px;padding:16px;box-shadow:5px 5px 0 rgba(16,24,40,.9)}
+.coinCard h4{margin:0 0 10px;font-size:15px}
+.coinPrice{font-size:32px;font-weight:900;letter-spacing:-.5px}
+.coinDesc{color:var(--muted);font-weight:600;line-height:1.6;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.coinLinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.coinLinks a{font-weight:800;font-size:13px}
+.tradeTabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.tradeTabs button{padding:11px;border:2px solid var(--ink,#101828);border-radius:9px;background:#fff;font-weight:900;cursor:pointer}
+.tradeTabs button.onBuy{background:#22c55e;color:#fff}
+.tradeTabs button.onSell{background:#e05260;color:#fff}
+.coinAmt{width:100%;box-sizing:border-box;padding:13px;border:2px solid var(--ink,#101828);border-radius:9px;font-size:17px;font-weight:800}
+.quickRow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0}
+.quickRow button{padding:8px 2px;border:2px solid var(--ink,#101828);border-radius:8px;background:#fff;font-weight:800;cursor:pointer;font-size:13px}
+.coinTradeBtn{width:100%;padding:14px;border:2px solid var(--ink,#101828);border-radius:10px;background:#22c55e;color:#fff;font-weight:900;font-size:16px;cursor:pointer}
+.coinTradeBtn.sell{background:#e05260}
+@media(max-width:900px){.coinGrid{grid-template-columns:minmax(0,1fr)}.coinName{font-size:24px}.coinPrice{font-size:26px}}
+
 .modalWrap{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(5,10,20,.62)}
 .modalWrap.on{display:flex}
 .modal{background:#fff;width:min(760px,100%);max-height:92dvh;overflow-y:auto;border:2.5px solid var(--ink);border-top:8px solid var(--orange);border-radius:8px 8px 0 0;padding:24px 24px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));box-shadow:0 -16px 0 rgba(0,0,0,.35)}
@@ -13983,6 +14010,30 @@ main:has(#view-launch.on) footer{display:none}
 </div>
 </div>
 
+
+<!-- Deploy CrozaMeta registry: owner-only, shown until registry is hardcoded -->
+<div class="deployCard" id="metaDeployCard" hidden>
+<div class="deployHead"><h2 class="deployTitle">Deploy token image registry</h2><span class="deployPill" id="metaDeployPill">not deployed yet</span></div>
+<p class="deployDesc">One signature from the owner wallet puts the CrozaMeta registry on X Layer. After that, every creator's launch image, description and links are saved on-chain (one extra sign after launch, gas only) and show automatically on the board and coin page. Only a token's creator — or the Croza fee wallet — can set its image.</p>
+<div id="metaDeployBody">
+<div class="deployRows">
+<div class="deployRow"><span>Chain</span><b>X Layer · 196 (gas OKB)</b></div>
+<div class="deployRow"><span>Deployer</span><b class="mono" id="metaDeployer">connect the owner wallet</b></div>
+<div class="deployRow"><span>Value sent</span><b>0 OKB</b></div>
+<div class="deployRow"><span>Gas estimate</span><b>\u2248 751,157 gas · \u2248 0.000015 OKB</b></div>
+</div>
+<button class="signBtn" id="metaDeployBtn" type="button" disabled>Connect owner wallet to deploy</button>
+<div class="statusLine" id="metaDeployStatus"></div>
+</div>
+<div class="deployDone" id="metaDeployDone" hidden>
+<b class="big">Image registry is live \U0001f389</b>
+<div class="deployAddr" id="metaDeployAddr"></div>
+<button class="smallBtn solid" id="metaCopyBtn" type="button">Copy registry address</button>
+<p>Send this registry address to Muse so it gets hardcoded into the site for everyone. This browser already uses it.</p>
+<div class="statusLine" id="metaDeployDoneStatus"></div>
+</div>
+</div>
+
 <div class="launchCard" id="launchCard">
 
 <!-- Step 1: token basics, Pons-style layout in Croza colours -->
@@ -13995,7 +14046,7 @@ main:has(#view-launch.on) footer{display:none}
 <span class="uploadCap">Square, up to 5 MB</span>
 </label>
 <input id="lnImg" type="file" accept="image/*" class="visuallyHidden">
-<p class="launchHint">Image preview stays on your device for now — it is not stored on-chain.</p>
+<p class="launchHint">After launch you sign once more (gas only) to save this image + description + links on-chain — then it shows automatically on the board and coin page.</p>
 
 <div class="nameTickerRow">
 <div class="field launchField"><label for="lnName">Name</label><input id="lnName" placeholder="Cloud Cat" maxlength="64" autocomplete="off"></div>
@@ -14206,6 +14257,7 @@ main:has(#view-launch.on) footer{display:none}
 </div>
 </div>
 
+<div class="view" id="view-coin"><div id="coinBody"></div></div>
 </main>
 </div>
 
@@ -14241,7 +14293,7 @@ function go(view){
  window.scrollTo({top:0,behavior:"smooth"});
  if(view==="chat")setTimeout(function(){$("#chatInput").focus()},150);
  if(view==="trade"){renderTradeSelect();if(!state.loaded&&!feedLoading)fetchFeed();refreshTradeBalances();scheduleTradeQuote()}
- if(view==="launch"){refreshLaunchWalletNote();if(typeof renderDeployPanel==="function"){renderDeployPanel();refreshDeployGas()}}
+ if(view==="launch"){refreshLaunchWalletNote();if(typeof renderDeployPanel==="function"){renderDeployPanel();refreshDeployGas()}if(typeof renderMetaDeployPanel==="function")renderMetaDeployPanel()}
  if(view==="freshalerts"&&typeof freshAlerts!=="undefined"){freshAlerts.unread=0;faRender()}
  if(view==="metrics"&&typeof loadCrozaStats==="function"){loadCrozaStats(false);renderStats()}
 }
@@ -14396,6 +14448,105 @@ var CROZA_FACTORIES=[CROZA_FACTORY_V1,CROZA_FACTORY_V2_ADDR];
 var CROZA_LOCKER_V1="0xd3fa3830c21c2874e9d8f20c424f7fa57898c581";
 var CROZA_LOCKER_V2="0xdE0992929fa5B6F8e9c4fE68cd25EbCc4afa2F65";
 function crozaLockerFor(factory){return factory&&factory.toLowerCase()===CROZA_FACTORY_V2_ADDR.toLowerCase()?CROZA_LOCKER_V2:CROZA_LOCKER_V1}
+
+/* ---------- CrozaMeta: on-chain launch image / description / links ----------
+   Creators save metadata in the CrozaMeta registry (one sign after launch);
+   the board + coin page read it back automatically. GeckoTerminal image is
+   only a fallback. Registry deploy is owner-only, like the factory. */
+var CROZA_META_HARDCODED="";
+var CROZA_META=CROZA_META_HARDCODED||(function(){try{return localStorage.getItem("crozaMetaRegistry")||""}catch(e){return""}})();
+var CROZA_META_ABI=["function setMeta(address token,string image,string description,string x,string website,string telegram)",
+ "function getMeta(address token) view returns (string image,string description,string x,string website,string telegram,uint64 updatedAt,address setter)"];
+var crozaMetaCache={};
+try{crozaMetaCache=JSON.parse(localStorage.getItem("crozaMetaV1")||"{}")||{}}catch(e){crozaMetaCache={}}
+var crozaMetaChecked={};
+function applyCrozaMeta(t){
+ var m=crozaMetaCache[String(t.addr||"").toLowerCase()];
+ if(!m)return false;
+ var ch=false;
+ if(m.image&&t.img!==m.image){t.img=m.image;ch=true}
+ if(m.description&&t.desc!==m.description){t.desc=m.description;ch=true}
+ if(m.x)t.metaX=m.x; if(m.website)t.metaWeb=m.website; if(m.telegram)t.metaTg=m.telegram;
+ return ch;
+}
+function fetchCrozaMeta(tokens){
+ if(!CROZA_META||!tokens||!tokens.length)return;
+ var targets=tokens.filter(function(t){return t.kind==="croza"&&!crozaMetaChecked[t.addr.toLowerCase()]}).slice(0,40);
+ if(!targets.length)return;
+ targets.forEach(function(t){crozaMetaChecked[t.addr.toLowerCase()]=1});
+ loadEthers().then(function(ethers){
+  var iface=new ethers.Interface(CROZA_META_ABI);
+  return xlRpcBatch(targets.map(function(t){
+   return["eth_call",[{to:CROZA_META,data:iface.encodeFunctionData("getMeta",[t.addr])},"latest"]];
+  })).then(function(out){
+   var changed=false;
+   out.forEach(function(x,i){
+    if(!x||!x.result||x.result==="0x")return;
+    try{
+     var d=iface.decodeFunctionResult("getMeta",x.result);
+     if(!Number(d[5]))return;
+     crozaMetaCache[targets[i].addr.toLowerCase()]={image:d[0],description:d[1],x:d[2],website:d[3],telegram:d[4],updatedAt:Number(d[5])};
+     changed=true;
+    }catch(e){}
+   });
+   if(changed){
+    try{localStorage.setItem("crozaMetaV1",JSON.stringify(crozaMetaCache))}catch(e){}
+    boardTokens().forEach(applyCrozaMeta);
+    renderAll();
+    var cb=$("#coinBody");
+    if(cb&&detailState.token&&applyCrozaMeta(detailState.token))openToken(detailState.token.addr,true);
+   }
+  });
+ }).catch(function(){});
+}
+function compressLaunchImage(file){
+ return new Promise(function(resolve){
+  var url=URL.createObjectURL(file),img=new Image();
+  img.onload=function(){
+   try{
+    var size=256,c=document.createElement("canvas");c.width=size;c.height=size;
+    var ctx=c.getContext("2d"),s=Math.min(img.width,img.height);
+    ctx.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,size,size);
+    var out=c.toDataURL("image/webp",0.82);
+    if(out.length>55000)out=c.toDataURL("image/jpeg",0.72);
+    if(out.length>55000){c.width=160;c.height=160;ctx.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);out=c.toDataURL("image/jpeg",0.7)}
+    resolve(out.length<=58000?out:"");
+   }catch(e){resolve("")}
+   URL.revokeObjectURL(url);
+  };
+  img.onerror=function(){URL.revokeObjectURL(url);resolve("")};
+  img.src=url;
+ });
+}
+var pendingLaunchImage="";
+function saveTokenMeta(tokenAddr,meta,statusEl,btn){
+ if(!CROZA_META){if(statusEl)statusEl.textContent="🌧️ image registry is not deployed yet — your image is saved on this device and can be posted once it is live.";return Promise.resolve(false)}
+ if(!walletAddr){toast("connect the creator wallet first ☁️");openConnect("signin");return Promise.resolve(false)}
+ if(btn){btn.disabled=true;btn.textContent="Saving image…"}
+ var done=function(){if(btn){btn.disabled=false;btn.textContent="Save image on-chain"}};
+ return loadEthers().then(function(ethers){
+  var iface=new ethers.Interface(CROZA_META_ABI);
+  var data=iface.encodeFunctionData("setMeta",[tokenAddr,meta.image||"",meta.description||"",meta.x||"",meta.website||"",meta.telegram||""]);
+  if(statusEl)statusEl.textContent="simulating save-image on X Layer…";
+  return ethCall({from:walletAddr,to:CROZA_META,data:data}).then(function(){
+   return estimateGasTx({from:walletAddr,to:CROZA_META,data:data}).catch(function(){return null});
+  }).then(function(gas){
+   if(statusEl)statusEl.textContent="simulation ok"+(gas?" · est. gas "+gas.toLocaleString():"")+" · value 0 OKB — sign in your wallet to save the image…";
+   return sendAndWait({to:CROZA_META,value:0,data:data},statusEl,"save token image");
+  });
+ }).then(function(res){
+  crozaMetaCache[tokenAddr.toLowerCase()]={image:meta.image||"",description:meta.description||"",x:meta.x||"",website:meta.website||"",telegram:meta.telegram||"",updatedAt:Math.floor(Date.now()/1000)};
+  try{localStorage.setItem("crozaMetaV1",JSON.stringify(crozaMetaCache))}catch(e){}
+  boardTokens().forEach(applyCrozaMeta);renderAll();
+  if(statusEl)statusEl.innerHTML="✅ image saved on-chain — it now shows on the board + coin page.<br><a target=\"_blank\" rel=\"noopener\" href=\""+explorerTx(res.hash)+"\">"+esc(res.hash)+"</a>";
+  toast("token image saved ☁️");
+  done();return true;
+ }).catch(function(e){
+  if(statusEl)statusEl.textContent="🌧️ "+revertReason(e);
+  done();return false;
+ });
+}
+
 /* Owner test launches — hidden from board, stats, alerts and claim lists.
    They still exist on-chain; this only keeps them off the public site. */
 var CROZA_HIDDEN_ADDRS={
@@ -14531,7 +14682,7 @@ function factoryLaunchToken(it,okbPrice){
  return{name:cleanName(it.name,it.sym),sym:cleanSym(it.sym),addr:it.addr,kind:"croza",
   price:price,ch24:0,ch1:0,ch6:0,ch5m:0,vol24:0,liq:0,
   fdv:price>0?price*1e9:0,created:it.ts?new Date(it.ts*1000).toISOString():null,
-  img:null,tx24:0,dex:"uniswap-v4-x-layer",holders:null,
+  img:(crozaMetaCache[it.addr.toLowerCase()]||{}).image||null,desc:(crozaMetaCache[it.addr.toLowerCase()]||{}).description||"",tx24:0,dex:"uniswap-v4-x-layer",holders:null,
   creator:it.creator,feeRecipient:it.creator,taxBps:it.taxBps,
   taxPct:it.taxBps!=null?(it.taxBps/100):null,tokenId:it.tokenId,launchTx:it.tx,launchBlock:it.block||0,factory:it.factory||CROZA_FACTORY_V1,locker:it.locker||crozaLockerFor(it.factory)};
 }
@@ -14614,6 +14765,7 @@ function fetchFeed(){
          function(){if(gen===feedGen)feedLoading=false});
 }
 function enrichImages(){
+ fetchCrozaMeta(state.croza);
  /* core tokens arrive with logos; Croza launches may need a metadata pass */
  var occ=state.croza.concat(Object.keys(state.watchData).map(function(k){return state.watchData[k]}));
  var changed=false;
@@ -15109,7 +15261,7 @@ function loadDetail(t){
   loadDetailOnchain(seq,t);
   if(detailState.timer)clearInterval(detailState.timer);
   detailState.timer=setInterval(function(){
-   if(!$("#modalWrap").classList.contains("on")){clearInterval(detailState.timer);detailState.timer=null;return}
+   if(!$("#view-coin").classList.contains("on")){clearInterval(detailState.timer);detailState.timer=null;return}
    loadDetail(t);
   },30000);
   return;
@@ -15142,38 +15294,84 @@ function loadDetail(t){
  });
  if(detailState.timer)clearInterval(detailState.timer);
  detailState.timer=setInterval(function(){
-  if(!$("#modalWrap").classList.contains("on")){clearInterval(detailState.timer);detailState.timer=null;return}
+  if(!$("#view-coin").classList.contains("on")){clearInterval(detailState.timer);detailState.timer=null;return}
   loadDetail(t); /* re-discover: on-chain swaps until GeckoTerminal indexes the pool */
  },30000);
 }
-function openToken(addr){
+function coinMetaLinks(t){
+ var out=[];
+ function link(url,label){if(url)out.push('<a target="_blank" rel="noopener" href="'+esc(url)+'">'+label+' ↗</a>')}
+ if(t.metaX)link(/^https?:\/\//.test(t.metaX)?t.metaX:"https://x.com/"+t.metaX.replace(/^@/,""),"X");
+ if(t.metaWeb)link(/^https?:\/\//.test(t.metaWeb)?t.metaWeb:"https://"+t.metaWeb,"Website");
+ if(t.metaTg)link(/^https?:\/\//.test(t.metaTg)?t.metaTg:"https://t.me/"+t.metaTg.replace(/^@/,""),"Telegram");
+ return out.length?'<div class="coinLinks">'+out.join("")+'</div>':"";
+}
+var coinTradeSide="buy";
+function openToken(addr,keepHash){
  var t=boardTokens().filter(function(x){return x.addr.toLowerCase()===String(addr).toLowerCase()})[0];
- if(!t)return;
- detailState.tf="hour";detailState.agg=1;
+ if(!t){
+  /* deep link before board loads / unknown yet: build from factory roster */
+  fetchFactoryLaunches().then(function(items){
+   var it=(items||[]).filter(function(x){return x.addr.toLowerCase()===String(addr).toLowerCase()})[0];
+   if(it){var bt=factoryLaunchToken(it,okbUsd);state.croza=dedupe(state.croza.concat([bt]));openToken(addr,keepHash)}
+   else{var ph={name:"Croza token",sym:"—",addr:addr,kind:"croza",price:0,ch24:0,ch1:0,ch6:0,ch5m:0,vol24:0,liq:0,fdv:0,created:null,img:null,tx24:0,dex:"uniswap-v4-x-layer",holders:null,creator:null,feeRecipient:null,taxBps:null,taxPct:null,tokenId:null,factory:CROZA_FACTORY_V2_ADDR,locker:CROZA_LOCKER_V2};
+    state.croza=dedupe(state.croza.concat([ph]));openToken(addr,keepHash)}
+  }).catch(function(){toast("couldn't load that coin just now 🌧️")});
+  return;
+ }
+ applyCrozaMeta(t);fetchCrozaMeta([t]);
+ detailState.tf="hour";detailState.agg=1;coinTradeSide="buy";
  var explorer="https://www.okx.com/web3/explorer/xlayer";
+ var isCreator=walletAddr&&t.creator&&walletAddr.toLowerCase()===String(t.creator).toLowerCase();
+ var isFee=walletAddr&&walletAddr.toLowerCase()===CROZA_FEE_WALLET.toLowerCase();
  var feeHtml=t.kind==="croza"
-  ?'<div class="feeBox"><b>Fee split</b> · base tax 1% = creator <b>0.7%</b> + Croza <b>0.3%</b>'
+  ?'<div class="coinCard"><h4>Creator fees</h4><div class="feeBox" style="margin:0"><b>Fee split</b> · base tax 1% = creator <b>0.7%</b> + Croza <b>0.3%</b>'
    +(t.taxPct!=null?' + extra creator tax <b>'+esc(t.taxPct)+'%</b> (100% to creator)':' + any extra creator tax set at launch (100% to creator)')
-   +(isNotOfficialCroza(t)?'<br><b>\u26a0 Not official</b> · this $CROZA is not the official Croza token — no official $CROZA contract has been announced yet.':'')
+   +(isNotOfficialCroza(t)?'<br><b>⚠ Not official</b> · this $CROZA is not the official Croza token — no official $CROZA contract has been announced yet.':'')
    +'<br><b>Status</b> · live in its OKB pool · LP locked (one-sided, no withdraw)'
-   +'<br><b>Creator fee recipient</b> · '+(t.feeRecipient?esc(shortAddr(t.feeRecipient)):"—")
-   +'<div class="claimRow"><div class="claimMeta"><b>Claim fees</b><br><small>Only the creator wallet or the Croza fee wallet can claim. Collects accrued pool fees from the locker — creator share + Croza 0.3% are sent automatically. You only pay gas.</small></div>'
+   +'<br><b>Creator</b> · '+(t.creator?esc(shortAddr(t.creator)):"—")
+   +'<div class="claimRow"><div class="claimMeta"><b>Claim fees</b><br><small>Only the creator wallet or the Croza fee wallet can claim. '+(t.factory&&t.factory.toLowerCase()===CROZA_FACTORY_V2_ADDR.toLowerCase()?"Claim pays OKB only.":"")+' You only pay gas.</small></div>'
    +(walletAddr&&!claimAllowed(t)
      ?'<button class="smallBtn" id="claimFeesBtn" type="button" disabled>Creator / Croza only</button>'
      :'<button class="smallBtn solid" id="claimFeesBtn" type="button">Claim fees</button>')+'</div>'
-   +'<p class="claimStatus" id="claimFeesStatus"></p></div>'
-  :'<div class="feeBox"><b>X Layer core token</b> · verified by contract address on the Croza board. Not a Croza launch, so no Croza fee split applies.</div>';
- $("#modalBody").innerHTML=
-  '<div class="modalHead">'+avatarHtml(t)
-  +'<div class="tokMain"><div class="tokName" style="font-size:20px" title="'+esc(dispName(t))+'">'+esc(dispName(t))+'</div><div class="tokSym"><span class="symTxt">$'+esc(t.sym)+'</span> '+chainTag(t)+'</div></div>'
-  +starBtn(t)+'<button class="modalClose" id="modalClose" aria-label="close">✕</button></div>'
-  +'<div style="margin-top:16px"><span style="color:var(--muted);font-weight:700;font-size:13px">Price</span><div id="detailPrice" style="font-size:30px;font-weight:800;letter-spacing:-.5px">'+fmtPrice(t.price)+' <span class="'+(t.ch24>=0?"up":"down")+'" style="font-size:16px">'+(t.ch24>=0?"+":"")+t.ch24.toFixed(2)+'% 24h</span></div></div>'
+   +'<p class="claimStatus" id="claimFeesStatus"></p></div></div>'
+  :'<div class="coinCard"><h4>About</h4><p class="coinDesc">X Layer core token · verified by contract address on the Croza board. Not a Croza launch, so no Croza fee split applies.</p></div>';
+ var metaEdit=(t.kind==="croza"&&(isCreator||isFee))
+  ?'<div class="coinCard"><h4>Token image</h4><p class="coinDesc">'+(t.img?"Update the image, description and links shown on the board.":"No image yet — add one so it shows on the board and this page.")+' Saved on-chain, gas only.</p>'
+   +'<label class="uploadArea" for="coinImg" style="margin-top:10px"><img class="uploadPrev" id="coinImgPrev" alt=""'+(t.img?' src="'+esc(t.img)+'" style="display:block"':'')+'><span class="uploadCircle"><span id="coinImgTxt">'+(t.img?"Change image":"Add image")+'</span></span></label>'
+   +'<input id="coinImg" type="file" accept="image/*" class="visuallyHidden">'
+   +'<button class="smallBtn solid" id="coinSaveMeta" type="button" style="margin-top:10px">Save image on-chain</button>'
+   +'<p class="claimStatus" id="coinMetaStatus"></p></div>'
+  :"";
+ $("#coinBody").innerHTML=
+  '<button class="smallBtn coinBack" id="coinBack" type="button">← Back to board</button>'
+  +'<div class="coinHead">'+avatarHtml(t)
+  +'<div style="min-width:0"><div class="coinName">'+esc(dispName(t))+'</div>'
+  +'<div class="coinSub"><span class="symTxt">$'+esc(t.sym)+'</span> '+chainTag(t)
+  +(t.created?'<span>· '+fmtAge(t.created)+'</span>':"")
+  +'<button class="copyIc" data-copy="'+esc(t.addr)+'" aria-label="copy contract">⧉ '+esc(shortAddr(t.addr))+'</button></div></div>'
+  +starBtn(t)+'</div>'
+  +'<div class="coinGrid"><div class="coinMain">'
+  +'<div class="coinCard"><span style="color:var(--muted);font-weight:700;font-size:13px">Price</span>'
+  +'<div class="coinPrice" id="detailPrice">'+fmtPrice(t.price)+' <span class="'+(t.ch24>=0?"up":"down")+'" style="font-size:16px">'+(t.ch24>=0?"+":"")+t.ch24.toFixed(2)+'% 24h</span></div>'
   +'<div class="chartBox"><div class="chartHead"><span class="pairLbl" id="detailPairLbl">finding deepest pool…</span>'
   +'<span class="tabs" id="detailTfTabs">'+TF_OPTS.map(function(o){
      return '<button class="tab'+(o[1]===detailState.tf&&o[2]===detailState.agg?" active":"")+'" data-tf="'+o[1]+'" data-agg="'+o[2]+'" type="button">'+o[0]+'</button>'}).join("")
   +'</span></div><div id="detailChart"><div class="chartMsg">loading candles… ☁️</div></div></div>'
-  +'<div class="chgGrid">'+chgCell("5m",t.ch5m)+chgCell("1h",t.ch1)+chgCell("6h",t.ch6)+chgCell("24h",t.ch24)+'</div>'
-  +'<div class="kvRows">'
+  +'<div class="chgGrid">'+chgCell("5m",t.ch5m)+chgCell("1h",t.ch1)+chgCell("6h",t.ch6)+chgCell("24h",t.ch24)+'</div></div>'
+  +((t.desc||coinMetaLinks(t))?'<div class="coinCard"><h4>About $'+esc(t.sym)+'</h4>'+(t.desc?'<p class="coinDesc">'+esc(t.desc)+'</p>':"")+coinMetaLinks(t)+'</div>':"")
+  +'<div class="coinCard"><div class="txHead"><span class="liveDot" aria-hidden="true"></span><h4 style="margin:0">Recent transactions</h4>'
+  +'<button class="smallBtn" id="detailTxRefresh" type="button">Refresh</button></div>'
+  +'<p class="tableNote" id="detailTxLbl" style="margin:6px 0 8px">live · deepest pool</p>'
+  +'<div class="txList" id="detailTxs"><div class="txEmpty">loading transactions… ☁️</div></div></div>'
+  +'</div><div class="coinSide">'
+  +'<div class="coinCard"><div class="tradeTabs"><button id="coinBuyTab" type="button" class="onBuy">Buy</button><button id="coinSellTab" type="button">Sell</button></div>'
+  +'<label style="font-weight:800;font-size:13px" id="coinAmtLbl">Amount (OKB)</label>'
+  +'<input class="coinAmt" id="coinAmt" type="number" min="0" step="any" value="0.1" inputmode="decimal">'
+  +'<div class="quickRow" id="coinQuick">'+["0.01","0.1","0.5","1"].map(function(v){return '<button type="button" data-q="'+v+'">'+v+' OKB</button>'}).join("")+'</div>'
+  +'<button class="coinTradeBtn" id="coinTradeBtn" type="button">Buy $'+esc(t.sym)+'</button>'
+  +'<p class="coinDesc" style="margin-top:9px;font-size:12.5px">Exact preview first, then you sign in your own wallet. Never buy by ticker — verify the contract.</p></div>'
+  +'<div class="coinCard"><h4>Token info</h4><div class="kvRows" style="margin:0">'
   +'<span>Market cap (FDV)</span><b id="detailFdv">'+fmtUsd(t.fdv)+'</b>'
   +'<span>Liquidity</span><b id="detailLiq">'+fmtUsd(t.liq)+'</b>'
   +'<span>24h volume</span><b id="detailVol">'+fmtUsd(t.vol24)+'</b>'
@@ -15181,29 +15379,48 @@ function openToken(addr){
   +(t.kind==="croza"
     ?'<span>Status</span><b>Live · OKB pair · Uniswap v4</b><span>Launched</span><b>'+fmtAge(t.created)+'</b><span>Holders</span><b>'+(t.holders?t.holders.toLocaleString():"—")+'</b>'
     :'<span>Board</span><b>X Layer core token</b><span>Venue</span><b>'+esc(dexLabel(t))+'</b>')
-  +'</div>'
-  +feeHtml
-  +'<div class="caBox">'+esc(t.addr)+'</div>'
-  +'<div class="ctaRow" style="margin-top:0">'
-  +'<button class="btn btnPrimary" data-buy="'+esc(t.addr)+'" data-amt="50" id="modalBuy">Buy $50 worth</button>'
-  +'<button class="btn btnGhost" data-sell="'+esc(t.addr)+'" id="modalSell">Sell</button>'
-  +'<button class="btn btnGhost" data-copy="'+esc(t.addr)+'">Copy contract</button>'
-  +'<button class="btn btnGhost" data-ask="'+esc(t.addr)+'" id="modalAsk">Ask croza</button>'
-  +'</div>'
-  +'<div class="detailLinks">'
-  +'<a target="_blank" rel="noopener" href="'+explorer+'/address/'+esc(t.addr)+'">Explorer ↗</a>'
+  +'</div><div class="caBox" style="margin-top:12px">'+esc(t.addr)+'</div>'
+  +'<div class="detailLinks"><a target="_blank" rel="noopener" href="'+explorer+'/address/'+esc(t.addr)+'">Explorer ↗</a>'
   +'<a id="detailGeckoLink" target="_blank" rel="noopener" href="#" hidden>Pool on GeckoTerminal ↗</a>'
-  +'</div>'
-  +'<div class="txHead"><span class="liveDot" aria-hidden="true"></span><h4>Recent transactions</h4>'
-  +'<button class="smallBtn" id="detailTxRefresh" type="button">Refresh</button></div>'
-  +'<p class="tableNote" id="detailTxLbl" style="margin:0 0 8px">live · deepest pool</p>'
-  +'<div class="txList" id="detailTxs"><div class="txEmpty">loading transactions… ☁️</div></div>'
-  +'<p style="color:var(--muted);font-weight:600;font-size:13px;line-height:1.6;margin:16px 0 0">Live from GeckoTerminal (deepest pool). Always verify the contract before buying anywhere — copycats reuse names and tickers. Trades sign in your own wallet after an exact preview.</p>';
- $("#modalWrap").classList.add("on");
- $("#modalBody").scrollTop=0;
- $("#modalClose").addEventListener("click",closeToken);
+  +'<button class="smallBtn" data-copy="'+esc(t.addr)+'" type="button">Copy contract</button>'
+  +'<button class="smallBtn" data-ask="'+esc(t.addr)+'" type="button">Ask croza</button></div></div>'
+  +feeHtml+metaEdit
+  +'</div></div>';
+ go("coin");
+ if(!keepHash){try{history.replaceState(null,"","#/coin/"+t.addr)}catch(e){}}
+ $("#coinBack").addEventListener("click",closeToken);
  var cfb=$("#claimFeesBtn");if(cfb)cfb.addEventListener("click",function(){claimFees(t,cfb,$("#claimFeesStatus"))});
- ["modalBuy","modalSell","modalAsk"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",closeToken)});
+ function setSide(side){
+  coinTradeSide=side;
+  $("#coinBuyTab").className=side==="buy"?"onBuy":"";
+  $("#coinSellTab").className=side==="sell"?"onSell":"";
+  var b=$("#coinTradeBtn");b.textContent=(side==="buy"?"Buy $":"Sell $")+t.sym;b.className="coinTradeBtn"+(side==="sell"?" sell":"");
+  $("#coinAmtLbl").textContent=side==="buy"?"Amount (OKB)":"Amount (OKB worth to sell)";
+ }
+ $("#coinBuyTab").addEventListener("click",function(){setSide("buy")});
+ $("#coinSellTab").addEventListener("click",function(){setSide("sell")});
+ $$("#coinQuick [data-q]").forEach(function(b){b.addEventListener("click",function(){$("#coinAmt").value=b.getAttribute("data-q")})});
+ $("#coinTradeBtn").addEventListener("click",function(){
+  tradePinned=t;setTradeSide(coinTradeSide);go("trade");renderTradeSelect();
+  $("#tradeToken").value=t.addr;
+  var amt=num($("#coinAmt").value);if(amt>0)$("#tradeAmt").value=String(amt);
+  scheduleTradeQuote();toast("live quote loading — you preview + sign yourself ☁️");
+ });
+ var coinImgData="";
+ var ci=$("#coinImg");
+ if(ci)ci.addEventListener("change",function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  if(f.size>5*1024*1024){toast("image is over 5 MB — pick a smaller square image 🌧️");return}
+  var prev=$("#coinImgPrev");prev.src=URL.createObjectURL(f);prev.style.display="block";
+  compressLaunchImage(f).then(function(d){coinImgData=d;
+   $("#coinMetaStatus").textContent=d?"image ready — tap Save image on-chain.":"image too detailed to store on-chain — pick a simpler square image 🌧️";});
+ });
+ var csm=$("#coinSaveMeta");
+ if(csm)csm.addEventListener("click",function(){
+  var m=crozaMetaCache[t.addr.toLowerCase()]||{};
+  saveTokenMeta(t.addr,{image:coinImgData||m.image||"",description:t.desc||m.description||"",x:t.metaX||m.x||"",website:t.metaWeb||m.website||"",telegram:t.metaTg||m.telegram||""},$("#coinMetaStatus"),csm)
+   .then(function(ok){if(ok)setTimeout(function(){openToken(t.addr,true)},800)});
+ });
  $$("#detailTfTabs .tab").forEach(function(c){c.addEventListener("click",function(){
   detailState.tf=c.getAttribute("data-tf");detailState.agg=num(c.getAttribute("data-agg"))||1;
   $$("#detailTfTabs .tab").forEach(function(x){x.classList.toggle("active",x===c)});
@@ -15214,10 +15431,15 @@ function openToken(addr){
  loadDetail(t);
 }
 function closeToken(){
- $("#modalWrap").classList.remove("on");
  detailState.seq++;
  if(detailState.timer){clearInterval(detailState.timer);detailState.timer=null}
+ try{history.replaceState(null,"","#")}catch(e){}
+ go("discover");
 }
+window.addEventListener("hashchange",function(){
+ var m=String(location.hash||"").match(/^#\/coin\/(0x[0-9a-fA-F]{40})$/);
+ if(m)openToken(m[1],true);
+});
 
 $("#modalWrap").addEventListener("click",function(e){if(e.target===this)closeToken()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeToken()});
@@ -15256,8 +15478,10 @@ $("#lnTaxRange").addEventListener("input",function(){$("#lnTax").value=$("#lnTax
 $("#lnImg").addEventListener("change",function(){
  var f=this.files&&this.files[0];var img=$("#lnImgPrev");
  if(f&&f.size>5*1024*1024){this.value="";img.style.display="none";$("#lnImgTxt").textContent="Add image";toast("image is over 5 MB — pick a smaller square image 🌧️");return}
- if(f){img.src=URL.createObjectURL(f);img.style.display="block";$("#lnImgTxt").textContent="Change image";toast("image preview set — it stays on your device ☁️")}
- else{img.style.display="none";$("#lnImgTxt").textContent="Add image"}
+ if(f){img.src=URL.createObjectURL(f);img.style.display="block";$("#lnImgTxt").textContent="Change image";
+  compressLaunchImage(f).then(function(d){pendingLaunchImage=d;
+   toast(d?"image ready — saved on-chain right after launch ☁️":"image too detailed to store on-chain — pick a simpler square image 🌧️")});}
+ else{img.style.display="none";$("#lnImgTxt").textContent="Add image";pendingLaunchImage=""}
 });
 launchSummary();
 $("#copyLaunch").addEventListener("click",function(){var t=launchSummary();if(t)copyText(t,"launch summary copied ☁️");else toast("add a name + ticker first ☁️")});
@@ -17222,11 +17446,18 @@ function confirmLaunch(){
      +(exists?" · verified in the Croza factory ✓":" · (factory record check pending — verify on the explorer)")
      +"<br>tx: <a target=\"_blank\" rel=\"noopener\" href=\""+explorerTx(res.hash)+"\">"+esc(res.hash)+"</a>"
      +"<br><button class=\"smallBtn solid\" id=\"copyLaunchedCa\" type=\"button\">Copy contract</button> "
-     +"<button class=\"smallBtn\" id=\"tradeLaunched\" type=\"button\">Trade it</button>";
+     +"<button class=\"smallBtn\" id=\"tradeLaunched\" type=\"button\">Trade it</button> "
+     +"<button class=\"smallBtn\" id=\"coinLaunched\" type=\"button\">Open coin page</button>"
+     +((pendingLaunchImage||plan.values.desc||plan.values.twitter||plan.values.website||plan.values.telegram)
+       ?"<br><br><b>Last step:</b> save your image + description + links on-chain so they show on the board (gas only).<br><button class=\"smallBtn solid\" id=\"saveMetaLaunched\" type=\"button\">Save image on-chain</button><p class=\"claimStatus\" id=\"saveMetaStatus\"></p>":"");
     var cp=$("#copyLaunchedCa");if(cp)cp.addEventListener("click",function(){copyText(predicted,"contract copied ☁️")});
     var tr=$("#tradeLaunched");if(tr)tr.addEventListener("click",function(){
      tradePinned={name:plan.values.name,sym:plan.values.symbol,addr:predicted,price:0,vol24:0,liq:0,fdv:0,ch24:0,dex:"uniswap-v4-x-layer",created:new Date().toISOString(),img:null,tx24:0,ch1:0,ch6:0,ch5m:0};
      setTradeSide("buy");go("trade");renderTradeSelect();$("#tradeToken").value=predicted;scheduleTradeQuote();
+    });
+    var cn=$("#coinLaunched");if(cn)cn.addEventListener("click",function(){fetchFeed();setTimeout(function(){openToken(predicted)},600)});
+    var sm=$("#saveMetaLaunched");if(sm)sm.addEventListener("click",function(){
+     saveTokenMeta(predicted,{image:pendingLaunchImage,description:plan.values.desc||"",x:plan.values.twitter||"",website:plan.values.website||"",telegram:plan.values.telegram||""},$("#saveMetaStatus"),sm);
     });
     launchPlan=null;$("#launchPreview").hidden=true;
     setTimeout(fetchFeed,4000);
@@ -17328,6 +17559,60 @@ $("#deployFactoryBtn").addEventListener("click",deployFactory);
 $("#deployConnectBtn").addEventListener("click",function(){openConnect("signin")});
 $("#deployCopyBtn").addEventListener("click",function(){if(CROZA_FACTORY_V2)copyText(CROZA_FACTORY_V2,"factory v2 address copied \u2601\ufe0f")});
 renderDeployPanel();refreshDeployGas();
+
+/* deploy CrozaMeta registry (owner only, Launch page) */
+var CROZA_META_DEPLOY_DATA="0x60e0346100a957601f610d4a38819003918201601f19168301916001600160401b038311848410176100ad578084926060946040528339810103126100a957610047816100c1565b906100606040610059602084016100c1565b92016100c1565b9160805260a05260c052604051610c7490816100d6823960805181818161083e0152610ba8015260a0518181816107fa0152610b4b015260c05181818161015501526108820152f35b5f80fd5b634e487b7160e01b5f52604160045260245ffd5b51906001600160a01b03821682036100a95756fe60806040526004361015610011575f80fd5b5f3560e01c80630f43d7aa146108b157806321d047571461086d5780633957f4531461082957806368e0d4e1146107e557806390c8be70146100945763dea5c2e01461005b575f80fd5b3461009057602036600319011261009057602061007e6100796109a0565b610b1f565b6040516001600160a01b039091168152f35b5f80fd5b346100905760c0366003190112610090576100ad6109a0565b6024356001600160401b038111610090576100cc9036906004016109da565b6044356001600160401b038111610090576100eb9036906004016109da565b906064356001600160401b0381116100905761010b9036906004016109da565b906084356001600160401b0381116100905761012b9036906004016109da565b92909360a4356001600160401b0381116100905761014d9036906004016109da565b9099909690337f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03161415806107ca575b6107bb5761ea608911610798576101f482116107985760c8841180156107b1575b80156107a7575b6107985760018060a01b031697885f525f60205260405f209981610683575b505060018901916001600160401b0382116104295781906101ed8454610a07565b601f8111610633575b505f90601f83116001146105cc575f926105c1575b50508160011b915f199060031b1c19161790555b60028701916001600160401b03821161042957819061023e8454610a07565b601f8111610571575b505f90601f831160011461050a575f926104ff575b50508160011b915f199060031b1c19161790555b60038501916001600160401b03821161042957819061028f8454610a07565b601f81116104af575b505f90601f8311600114610448575f9261043d575b50508160011b915f199060031b1c19161790555b60048301906001600160401b038111610429576102de8254610a07565b601f81116103e4575b505f601f82116001146103815781929394955f92610376575b50508160011b915f199060031b1c19161790555b60056001600160401b034216920180548368010000000000000000600160e01b033360401b169163ffffffff60e01b16171790556040519182527f5aea0f12096fa0ec2355ca1b2454a5d6d03d1ff95479b204d658352299df799660203393a3005b013590508580610300565b601f19821695835f5260205f20915f5b8881106103cc575083600195969798106103b3575b505050811b019055610314565b01355f19600384901b60f8161c191690558580806103a6565b90926020600181928686013581550194019101610391565b825f5260205f20601f830160051c8101916020841061041f575b601f0160051c01905b81811061041457506102e7565b5f8155600101610407565b90915081906103fe565b634e487b7160e01b5f52604160045260245ffd5b0135905087806102ad565b909150601f19831691845f5260205f20925f5b818110610497575090846001959493921061047e575b505050811b0190556102c1565b01355f19600384901b60f8161c19169055878080610471565b9193602060018192878701358155019501920161045b565b909150835f5260205f20601f840160051c810191602085106104f5575b90601f859493920160051c01905b8181106104e75750610298565b5f81558493506001016104da565b90915081906104cc565b01359050898061025c565b909150601f19831691845f5260205f20925f5b8181106105595750908460019594939210610540575b505050811b019055610270565b01355f19600384901b60f8161c19169055898080610533565b9193602060018192878701358155019501920161051d565b909150835f5260205f20601f840160051c810191602085106105b7575b90601f859493920160051c01905b8181106105a95750610247565b5f815584935060010161059c565b909150819061058e565b013590508b8061020b565b909150601f19831691845f5260205f20925f5b81811061061b5750908460019594939210610602575b505050811b01905561021f565b01355f19600384901b60f8161c191690558b80806105f5565b919360206001819287870135815501950192016105df565b909150835f5260205f20601f840160051c81019160208510610679575b90601f859493920160051c01905b81811061066b57506101f6565b5f815584935060010161065e565b9091508190610650565b6001600160401b03821161042957819061069d8c54610a07565b601f8111610748575b505f90601f83116001146106e1575f926106d6575b50508160011b915f199060031b1c19161789555b8a806101cc565b013590508c806106bb565b909150601f198316918c5f5260205f20925f5b8181106107305750908460019594939210610717575b505050811b0189556106cf565b01355f19600384901b60f8161c191690558c808061070a565b919360206001819287870135815501950192016106f4565b9091508b5f5260205f20601f840160051c8101916020851061078e575b90601f859493920160051c01905b81811061078057506106a6565b5f8155849350600101610773565b9091508190610765565b6327722dab60e11b5f5260045ffd5b5060c888116101ad565b5060c886116101a6565b6393687c0b60e01b5f5260045ffd5b506001600160a01b036107dc82610b1f565b16331415610185565b34610090575f366003190112610090576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b34610090575f366003190112610090576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b34610090575f366003190112610090576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b34610090576020366003190112610090576001600160a01b036108d26109a0565b165f525f60205261094160405f2060058101546109796108f183610a60565b9261096b61090160018301610a60565b9161095d61091160028301610a60565b61094f61092c600461092560038701610a60565b9501610a60565b956040519a8b9a60e08c5260e08c01906109b6565b908a820360208c01526109b6565b9088820360408a01526109b6565b9086820360608801526109b6565b9084820360808601526109b6565b6001600160401b03821660a084015260409190911c6001600160a01b031660c08301520390f35b600435906001600160a01b038216820361009057565b805180835260209291819084018484015e5f828201840152601f01601f1916010190565b9181601f84011215610090578235916001600160401b038311610090576020838186019501011161009057565b90600182811c92168015610a35575b6020831014610a2157565b634e487b7160e01b5f52602260045260245ffd5b91607f1691610a16565b90601f801991011681019081106001600160401b0382111761042957604052565b9060405191825f825492610a7384610a07565b8084529360018116908115610ade5750600114610a9a575b50610a9892500383610a3f565b565b90505f9291925260205f20905f915b818310610ac2575050906020610a98928201015f610a8b565b6020919350806001915483858901015201910190918492610aa9565b905060209250610a9894915060ff191682840152151560051b8201015f610a8b565b9081602091031261009057516001600160a01b03811681036100905790565b6040516306f52e1760e51b81526001600160a01b039182166004820181905291602090829060249082907f0000000000000000000000000000000000000000000000000000000000000000165afa908115610c0f575f91610c1f575b506001600160a01b038116610c1a57506040516306f52e1760e51b815260048101919091526020816024817f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165afa908115610c0f575f91610be3575090565b610c05915060203d602011610c08575b610bfd8183610a3f565b810190610b00565b90565b503d610bf3565b6040513d5f823e3d90fd5b905090565b610c38915060203d602011610c0857610bfd8183610a3f565b5f610b7b56fea2646970667358221220cf3af4db0ade9aaf05d0ea74814ba8fec5cfbe96fa2fe0d6461c93f42201579164736f6c634300081a0033000000000000000000000000052ad9e80b2d3191080598c2b5e047ace82ada6b000000000000000000000000f7ac70d6bb714b887c07b156ee8a7a8390a551a1000000000000000000000000f5aec6c545fbbb2fb45b1954206451c0d4876a82";
+var metaDeployBusy=false;
+function renderMetaDeployPanel(){
+ var card=$("#metaDeployCard");if(!card)return;
+ if(CROZA_META_HARDCODED){card.hidden=true;return}
+ card.hidden=false;
+ var pill=$("#metaDeployPill"),btn=$("#metaDeployBtn");
+ if(CROZA_META){
+  $("#metaDeployBody").hidden=true;$("#metaDeployDone").hidden=false;
+  pill.textContent="Registry live";pill.classList.add("live");
+  $("#metaDeployAddr").textContent=CROZA_META;
+  return;
+ }
+ $("#metaDeployBody").hidden=false;$("#metaDeployDone").hidden=true;
+ pill.textContent="not deployed yet";pill.classList.remove("live");
+ var dep=$("#metaDeployer");
+ if(!walletAddr){dep.textContent="connect the owner wallet";btn.disabled=true;btn.textContent="Connect owner wallet to deploy"}
+ else if(!isDeployOwner(walletAddr)){dep.textContent=walletAddr;btn.disabled=true;btn.textContent="Owner wallet only"}
+ else{dep.textContent=walletAddr;btn.disabled=metaDeployBusy;btn.textContent=metaDeployBusy?"Deploying…":"Deploy image registry · sign in "+signerName()}
+}
+function deployMetaRegistry(){
+ var status=$("#metaDeployStatus");
+ if(metaDeployBusy||CROZA_META)return;
+ if(!walletAddr){openConnect("signin");return}
+ if(!isDeployOwner(walletAddr)){status.textContent="🌧️ owner wallet only — this wallet cannot deploy the image registry.";return}
+ metaDeployBusy=true;renderMetaDeployPanel();
+ status.textContent="simulating the registry deploy on X Layer…";
+ var tx={from:walletAddr,data:CROZA_META_DEPLOY_DATA,value:0};
+ ethCall(tx).then(function(){
+  return estimateGasTx(tx).catch(function(){return null});
+ }).then(function(gas){
+  status.textContent="simulation passed ✓"+(gas?" · gas estimate "+gas.toLocaleString("en-US"):"")+" — opening your wallet to sign the deploy…";
+  return sendAndWait({value:0,data:CROZA_META_DEPLOY_DATA},status,"deploy Croza image registry");
+ }).then(function(res){
+  var addr=res&&res.receipt&&res.receipt.contractAddress;
+  if(!addr)throw new Error("deploy confirmed but the receipt has no contract address — check the explorer link above and send Muse the tx hash");
+  CROZA_META=addr;
+  try{localStorage.setItem("crozaMetaRegistry",addr)}catch(e){}
+  metaDeployBusy=false;renderMetaDeployPanel();
+  var ds=$("#metaDeployDoneStatus");
+  if(ds)ds.innerHTML="tx: <a target=\"_blank\" rel=\"noopener\" href=\""+explorerTx(res.hash)+"\">"+esc(res.hash)+"</a>";
+  toast("token image registry is live 🎉");
+  fetchCrozaMeta(state.croza);
+ }).catch(function(e){
+  metaDeployBusy=false;renderMetaDeployPanel();
+  status.textContent="🌧️ "+revertReason(e)+" — nothing was deployed.";
+ });
+}
+$("#metaDeployBtn").addEventListener("click",deployMetaRegistry);
+$("#metaCopyBtn").addEventListener("click",function(){if(CROZA_META)copyText(CROZA_META,"registry address copied ☁️")});
+renderMetaDeployPanel();
+
 /* A localStorage factory with no code on-chain is stale/wrong: drop it and
    show the deploy panel again instead of enabling launch against nothing. */
 if(CROZA_FACTORY_V2&&!CROZA_FACTORY_V2_HARDCODED){
@@ -17544,6 +17829,7 @@ function renderStatsClaim(){
 loadCrozaStats(false);
 
 fetchFeed();
+(function(){var m=String(location.hash||"").match(/^#\/coin\/(0x[0-9a-fA-F]{40})$/);if(m)setTimeout(function(){openToken(m[1],true)},1200)})();
 setInterval(fetchFeed,90000);
 </script>
 
