@@ -14456,8 +14456,8 @@ var CROZA_FACTORY_V2_ADDR="0xF7aC70d6Bb714b887C07B156ee8a7a8390A551A1"; /* facto
 /* Factory v3: launchWithMeta saves image/description/links in the SAME
    launch transaction (one sign total). Hardcode both addresses here
    after Danz deploys v3 from the Launch panel and sends the receipt. */
-var CROZA_FACTORY_V3_HARDCODED="";
-var CROZA_LOCKER_V3_HARDCODED="";
+var CROZA_FACTORY_V3_HARDCODED="0x7685000a4a6bcB31821bDE55b6554Cd7fF8e7853"; /* factory v3 live, launchWithMeta one-sign image/links, OKB-only claim */
+var CROZA_LOCKER_V3_HARDCODED="0x42F836Da00565d83949D35e4bf9Fcf423E4A899b";
 var CROZA_FACTORY_V3=CROZA_FACTORY_V3_HARDCODED||(function(){try{var v=localStorage.getItem("crozaFactoryV3")||"";return /^0x[a-fA-F0-9]{40}$/.test(v)?v:""}catch(e){return""}})();
 var CROZA_LOCKER_V3=CROZA_LOCKER_V3_HARDCODED||(function(){try{var v=localStorage.getItem("crozaLockerV3")||"";return /^0x[a-fA-F0-9]{40}$/.test(v)?v:""}catch(e){return""}})();
 var CROZA_FACTORIES=[CROZA_FACTORY_V1,CROZA_FACTORY_V2_ADDR].concat(CROZA_FACTORY_V3?[CROZA_FACTORY_V3]:[]);
