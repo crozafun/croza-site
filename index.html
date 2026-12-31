@@ -14584,7 +14584,7 @@ function isHiddenCrozaAddr(addr){return !!CROZA_HIDDEN_ADDRS[String(addr||"").to
 function visibleCrozaLaunches(items){return (items||[]).filter(function(it){return !isHiddenCrozaAddr(it.addr)})}
 var CROZA_LAUNCHED_TOPIC="0x57492103adc2c4c0284c98735623108fd4c52e4e965173ef9270739d6ec44509";
 var CROZA_TOKENMETA_TOPIC="0xb4fc69559e6f5f238af10e630c22c7aff4dbcf3f0ce52b49472874ae3d5b08fd"; /* TokenMeta(address,address,string,string,string,string,string) — factory v3 */
-var CROZA_LAUNCH_SEED={scannedTo:79938378,items:[{"addr":"0x8aa51610f93de8fd4f3bab5751ec4b98c8e87732","creator":"0x892a9a839af10940955402686afc23fa730c5e95","tokenId":"45075","taxBps":0,"name":"Test","sym":"TEST","block":79917153,"ts":1798686189,"tx":"0xbea9571531bb41f7cd09aeb63c65dfc87c8325aee9581540e9d78b33ac9145ab","factory":"0x052ad9e80b2d3191080598c2b5e047ace82ada6b","locker":"0xd3fa3830c21c2874e9d8f20c424f7fa57898c581"},{"addr":"0x1005c547d438ce923dc25e05a65e69fe5a3bdccf","creator":"0x14efe491aeb3c0561d1ede7414eeddec4783248b","tokenId":"45104","taxBps":100,"name":"Sporelink","sym":"SPORE","block":79917488,"ts":1798686524,"tx":"0xc6c8ab41fcea5c82623be10e6daa013101a1de2cacbde176bd7c0b2cf2ba6ffd","factory":"0x052ad9e80b2d3191080598c2b5e047ace82ada6b","locker":"0xd3fa3830c21c2874e9d8f20c424f7fa57898c581"},{"addr":"0x8d84143757e805e5ca8261d785d36629ac2f83b1","creator":"0x19e12fca5df2f7fc2a86d6252790002460b5f449","tokenId":"45303","taxBps":0,"name":"Croza","sym":"CROZA","block":79919580,"ts":1798688616,"tx":"0x1bbd6e12b91385c6eaa18a5c8bd21ac9e3b393cd207ba2e041ce4d020713d3eb","factory":"0x052ad9e80b2d3191080598c2b5e047ace82ada6b","locker":"0xd3fa3830c21c2874e9d8f20c424f7fa57898c581"},{"addr":"0x12110d03e67cba79d4e62dccfc66a7621f1b004d","creator":"0x892a9a839af10940955402686afc23fa730c5e95","tokenId":"45360","taxBps":0,"name":"Test v2","sym":"TEST","block":79919922,"ts":1798688958,"tx":"0x40dd529a456afe1d42a758c4cff5196f6294b8d934c105d283bb7b9945223da3","factory":"0x052ad9e80b2d3191080598c2b5e047ace82ada6b","locker":"0xd3fa3830c21c2874e9d8f20c424f7fa57898c581"},{"addr":"0xd7f285c18fd4455b15b41f990951559150eff2f0","creator":"0x892a9a839af10940955402686afc23fa730c5e95","tokenId":"46013","taxBps":100,"name":"Crumble","sym":"CRUMB","block":79923425,"ts":1798692461,"tx":"0x6475e3c78d2676d6d878dbd196c4b7953f96b795a6f1dc10d88fed5bda5ce0e0","factory":"0x7685000a4a6bcb31821bde55b6554cd7ff8e7853","locker":"0x42F836Da00565d83949D35e4bf9Fcf423E4A899b"},{"addr":"0x1d1f6ce078cb7c740381ab61966a385e3334c4c3","creator":"0xf5aec6c545fbbb2fb45b1954206451c0d4876a82","tokenId":"46210","taxBps":50,"name":"Croza","sym":"CROZA","block":79924588,"ts":1798693624,"tx":"0xbe016ddc2f7f85003ebb0a50e4a998dd94225f050603a15fb1cdd33c984f656d","factory":"0x7685000a4a6bcb31821bde55b6554cd7ff8e7853","locker":"0x42F836Da00565d83949D35e4bf9Fcf423E4A899b"},{"addr":"0x0596a72fb3ee697a6f8eee59625657ae5662aa21","creator":"0x37827ba9cf856cdf1417faa2b4499b26c538e586","tokenId":"46301","taxBps":200,"name":"Croza Cat","sym":"CCAT","block":79924961,"ts":1798693997,"tx":"0xbf36ac0b4757e8eca3e95d4c41c9a4489d850962a5a2eb205e10926bf59ef53d","factory":"0x7685000a4a6bcb31821bde55b6554cd7ff8e7853","locker":"0x42F836Da00565d83949D35e4bf9Fcf423E4A899b"},{"addr":"0x2a06aa6119de20a360613120eb99ac2a4c21ae78","creator":"0x37827ba9cf856cdf1417faa2b4499b26c538e586","tokenId":"46374","taxBps":100,"name":"Cloud Cat","sym":"CLOUDCAT","block":79925324,"ts":1798694360,"tx":"0xe96ef5a1aab20df8a08b17e3088715df8ec914e4a3b23dd6daa81a1f54857a58","factory":"0x7685000a4a6bcb31821bde55b6554cd7ff8e7853","locker":"0x42F836Da00565d83949D35e4bf9Fcf423E4A899b"}]};
+var CROZA_LAUNCH_SEED={"scannedTo":79961025,"items":[{"addr":"0x8aa51610f93de8fd4f3bab5751ec4b98c8e87732","creator":"0x892a9a839af10940955402686afc23fa730c5e95","tokenId":"45075","taxBps":0,"name":"Test","sym":"TEST","block":79917153,"ts":1798686189,"tx":"0xbea9571531bb41f7cd09aeb63c65dfc87c8325aee9581540e9d78b33ac9145ab","factory":"0x052ad9e80b2d3191080598c2b5e047ace82ada6b","locker":"0xd3fa3830c21c2874e9d8f20c424f7fa57898c581"},{"addr":"0x1005c547d438ce923dc25e05a65e69fe5a3bdccf","creator":"0x14efe491aeb3c0561d1ede7414eeddec4783248b","tokenId":"45104","taxBps":100,"name":"Sporelink","sym":"SPORE","block":79917488,"ts":1798686524,"tx":"0xc6c8ab41fcea5c82623be10e6daa013101a1de2cacbde176bd7c0b2cf2ba6ffd","factory":"0x052ad9e80b2d3191080598c2b5e047ace82ada6b","locker":"0xd3fa3830c21c2874e9d8f20c424f7fa57898c581"},{"addr":"0x8d84143757e805e5ca8261d785d36629ac2f83b1","creator":"0x19e12fca5df2f7fc2a86d6252790002460b5f449","tokenId":"45303","taxBps":0,"name":"Croza","sym":"CROZA","block":79919580,"ts":1798688616,"tx":"0x1bbd6e12b91385c6eaa18a5c8bd21ac9e3b393cd207ba2e041ce4d020713d3eb","factory":"0x052ad9e80b2d3191080598c2b5e047ace82ada6b","locker":"0xd3fa3830c21c2874e9d8f20c424f7fa57898c581"},{"addr":"0x12110d03e67cba79d4e62dccfc66a7621f1b004d","creator":"0x892a9a839af10940955402686afc23fa730c5e95","tokenId":"45360","taxBps":0,"name":"Test v2","sym":"TEST","block":79919922,"ts":1798688958,"tx":"0x40dd529a456afe1d42a758c4cff5196f6294b8d934c105d283bb7b9945223da3","factory":"0x052ad9e80b2d3191080598c2b5e047ace82ada6b","locker":"0xd3fa3830c21c2874e9d8f20c424f7fa57898c581"},{"addr":"0xd7f285c18fd4455b15b41f990951559150eff2f0","creator":"0x892a9a839af10940955402686afc23fa730c5e95","tokenId":"46013","taxBps":100,"name":"Crumble","sym":"CRUMB","block":79923425,"ts":1798692461,"tx":"0x6475e3c78d2676d6d878dbd196c4b7953f96b795a6f1dc10d88fed5bda5ce0e0","factory":"0x7685000a4a6bcb31821bde55b6554cd7ff8e7853","locker":"0x42F836Da00565d83949D35e4bf9Fcf423E4A899b"},{"addr":"0x1d1f6ce078cb7c740381ab61966a385e3334c4c3","creator":"0xf5aec6c545fbbb2fb45b1954206451c0d4876a82","tokenId":"46210","taxBps":50,"name":"Croza","sym":"CROZA","block":79924588,"ts":1798693624,"tx":"0xbe016ddc2f7f85003ebb0a50e4a998dd94225f050603a15fb1cdd33c984f656d","factory":"0x7685000a4a6bcb31821bde55b6554cd7ff8e7853","locker":"0x42F836Da00565d83949D35e4bf9Fcf423E4A899b"},{"addr":"0x0596a72fb3ee697a6f8eee59625657ae5662aa21","creator":"0x37827ba9cf856cdf1417faa2b4499b26c538e586","tokenId":"46301","taxBps":200,"name":"Croza Cat","sym":"CCAT","block":79924961,"ts":1798693997,"tx":"0xbf36ac0b4757e8eca3e95d4c41c9a4489d850962a5a2eb205e10926bf59ef53d","factory":"0x7685000a4a6bcb31821bde55b6554cd7ff8e7853","locker":"0x42F836Da00565d83949D35e4bf9Fcf423E4A899b"},{"addr":"0x2a06aa6119de20a360613120eb99ac2a4c21ae78","creator":"0x37827ba9cf856cdf1417faa2b4499b26c538e586","tokenId":"46374","taxBps":100,"name":"Cloud Cat","sym":"CLOUDCAT","block":79925324,"ts":1798694360,"tx":"0xe96ef5a1aab20df8a08b17e3088715df8ec914e4a3b23dd6daa81a1f54857a58","factory":"0x7685000a4a6bcb31821bde55b6554cd7ff8e7853","locker":"0x42F836Da00565d83949D35e4bf9Fcf423E4A899b"}]};
 var CROZA_META_SEED={"0x1d1f6ce078cb7c740381ab61966a385e3334c4c3":{"image":"data:image/webp;base64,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","description":"Croza is the cloud terminal and launchpad built for X Layer and Uniswap v4. One place to chat with your agent, discover what is moving, trade with clear numbers, and launch your own token in a single sign.","x":"@usecroza","website":"https://croza.fun","telegram":"","updatedAt":0,"metaBlock":79924588},"0x0596a72fb3ee697a6f8eee59625657ae5662aa21":{"image":"","description":"","x":"","website":"","telegram":"","updatedAt":0,"metaBlock":79924961},"0x2a06aa6119de20a360613120eb99ac2a4c21ae78":{"image":"data:image/webp;base64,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","description":"","x":"","website":"","telegram":"","updatedAt":0,"metaBlock":79925324}};
 var CROZA_START_PRICE_OKB=5.060780335729542e-8; /* pool init tick: ~1.98e7 token/OKB */
 function xlRpcBatch(reqs){
@@ -14724,7 +14724,7 @@ function fetchFactoryLaunches(){
   var found=[],metaLogs=[],failed=[];
   function runBatch(i){
    if(i>=chunks.length)return Promise.resolve();
-   var slice=chunks.slice(i,i+4);
+   var slice=chunks.slice(i,i+2);
    return xlRpcBatch(slice.map(function(c){
     return["eth_getLogs",[{address:CROZA_FACTORIES,topics:[[CROZA_LAUNCHED_TOPIC,CROZA_TOKENMETA_TOPIC]],
      fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]];
@@ -14735,7 +14735,7 @@ function fetchFactoryLaunches(){
     });
    }).catch(function(){slice.forEach(function(c){failed.push(c)})})
    .then(function(){
-    return new Promise(function(r){setTimeout(r,350)}).then(function(){return runBatch(i+4)});
+    return new Promise(function(r){setTimeout(r,350)}).then(function(){return runBatch(i+2)});
    });
   }
   return runBatch(0).then(function(){
@@ -17178,36 +17178,45 @@ function claimFees(t,btn,statusEl){
   if(statusEl)statusEl.textContent="🌧️ "+revertReason(e);
  }).then(done,done);
 }
+function renderClaimItems(items,updating){
+ var box=$("#claimFeesBox");if(!box||!walletAddr)return;
+ var me=walletAddr.toLowerCase(),isFeeWallet=me===CROZA_FEE_WALLET.toLowerCase();
+ var mine=(items||[]).filter(function(it){return isFeeWallet||String(it.creator||"").toLowerCase()===me});
+ mine.sort(function(a,b){return (b.block||0)-(a.block||0)});
+ var head='<b>Claim creator fees</b> · '+(isFeeWallet
+   ?"Croza fee wallet — collect any launch; Croza 0.3% lands here, creator share goes to each creator."
+   :"your launches — collect accrued pool fees; you keep 0.7% + 100% of extra tax, Croza 0.3% is sent automatically. You only pay gas.")
+  +(updating?' <small style="color:var(--muted)">· checking for new launches…</small>':"");
+ if(!mine.length){
+  box.innerHTML=head+'<p class="claimStatus">No Croza launches for this wallet yet. Launch a token first — its Claim fees button will appear here and on the token page.</p>';
+  return;
+ }
+ box.innerHTML=head+mine.map(function(it,i){
+  var extra=it.taxBps?(" · extra tax "+(it.taxBps/100)+"%"):"";
+  return '<div class="claimRow"><div class="claimMeta"><b>$'+esc(it.sym||"?")+'</b> '+esc(it.name||"")
+   +'<br><small>'+esc(shortAddr(it.addr))+' · creator '+esc(shortAddr(it.creator))+extra+'</small></div>'
+   +'<button class="smallBtn solid" type="button" data-claim="'+i+'">Claim fees</button></div>'
+   +'<p class="claimStatus" data-claim-status="'+i+'"></p>';
+ }).join("");
+ $$("#claimFeesBox [data-claim]").forEach(function(b){
+  b.addEventListener("click",function(){
+   var it=mine[num(b.getAttribute("data-claim"))];
+   claimFees({addr:it.addr,sym:it.sym,tokenId:it.tokenId,creator:it.creator,factory:it.factory,locker:it.locker},b,
+     $("#claimFeesBox [data-claim-status='"+b.getAttribute("data-claim")+"']"));
+  });
+ });
+}
 function renderClaimSection(){
  var box=$("#claimFeesBox");if(!box||!walletAddr)return;
- var listEl=$("#claimFeesList");
+ /* instant paint from the verified seed/cache — the factory scan only
+    checks blocks newer than the seed and updates the list behind it,
+    so this box never sits on "loading…" while RPC crawls */
+ try{renderClaimItems(visibleCrozaLaunches(crozaLaunchCache().items),true)}catch(e){}
  fetchFactoryLaunches().then(function(items){
   if(!$("#claimFeesBox")||!walletAddr)return;
-  var me=walletAddr.toLowerCase(),isFeeWallet=me===CROZA_FEE_WALLET.toLowerCase();
-  var mine=(items||[]).filter(function(it){return isFeeWallet||String(it.creator||"").toLowerCase()===me});
-  mine.sort(function(a,b){return (b.block||0)-(a.block||0)});
-  var head='<b>Claim creator fees</b> · '+(isFeeWallet
-    ?"Croza fee wallet — collect any launch; Croza 0.3% lands here, creator share goes to each creator."
-    :"your launches — collect accrued pool fees; you keep 0.7% + 100% of extra tax, Croza 0.3% is sent automatically. You only pay gas.");
-  if(!mine.length){
-   box.innerHTML=head+'<p class="claimStatus">No Croza launches for this wallet yet. Launch a token first — its Claim fees button will appear here and on the token page.</p>';
-   return;
-  }
-  box.innerHTML=head+mine.map(function(it,i){
-   var extra=it.taxBps?(" · extra tax "+(it.taxBps/100)+"%"):"";
-   return '<div class="claimRow"><div class="claimMeta"><b>$'+esc(it.sym||"?")+'</b> '+esc(it.name||"")
-    +'<br><small>'+esc(shortAddr(it.addr))+' · creator '+esc(shortAddr(it.creator))+extra+'</small></div>'
-    +'<button class="smallBtn solid" type="button" data-claim="'+i+'">Claim fees</button></div>'
-    +'<p class="claimStatus" data-claim-status="'+i+'"></p>';
-  }).join("");
-  $$("#claimFeesBox [data-claim]").forEach(function(b){
-   b.addEventListener("click",function(){
-    var it=mine[num(b.getAttribute("data-claim"))];
-    claimFees({addr:it.addr,sym:it.sym,tokenId:it.tokenId,creator:it.creator,factory:it.factory,locker:it.locker},b,
-      $("#claimFeesBox [data-claim-status='"+b.getAttribute("data-claim")+"']"));
-   });
-  });
+  renderClaimItems(items,false);
  }).catch(function(){
+  var listEl=$("#claimFeesList");
   if(listEl)listEl.textContent="couldn't load your launches just now 🌧️ — reopen Wallet to retry. You can also claim from the token page.";
  });
 }
@@ -18017,12 +18026,17 @@ refreshLaunchWalletNote();
    locker track what was already claimed. Aggregates cache in localStorage
    and only new blocks are scanned (RPC caps eth_getLogs at 100 blocks). */
 var CROZA_COLLECTED_TOPIC="0xa6058cf42e083ccff63920edc5d0c029caddc99bd6988fbe58cb8d1a52f4d097";
-var crozaStats=null,crozaStatsP=null,crozaStatsAt=0,crozaStatsErr=false;
+var crozaStats=null,crozaStatsP=null,crozaStatsAt=0,crozaStatsErr=false,crozaStatsUpdating=false;
 function fmtStatUsd(v){var n=num(v);if(n>=1e9)return"$"+(n/1e9).toFixed(2)+"B";if(n>=1e6)return"$"+(n/1e6).toFixed(2)+"M";if(n>=1e3)return"$"+(n/1e3).toFixed(2)+"K";return"$"+n.toFixed(2)}
+var CROZA_STATS_SEED={"scannedTo":79961025,"per":{"0x1005c547d438ce923dc25e05a65e69fe5a3bdccf":{"trades":20,"volOkb":25.872955372300776,"creatorOkb":0.43984024132911304,"crozaOkb":0.07761886611690233,"claimedCreatorOkb":0.22244189550042995,"claimedCrozaOkb":0.039254452147134695,"claims":2},"0x8d84143757e805e5ca8261d785d36629ac2f83b1":{"trades":2,"volOkb":1.9793094100898005,"creatorOkb":0.013855165870628603,"crozaOkb":0.005937928230269401,"claimedCreatorOkb":0,"claimedCrozaOkb":0,"claims":0},"0x1d1f6ce078cb7c740381ab61966a385e3334c4c3":{"trades":91,"volOkb":46.16804122111755,"creatorOkb":0.5540164946534102,"crozaOkb":0.13850412366335255,"claimedCreatorOkb":0,"claimedCrozaOkb":0,"claims":0},"0x8aa51610f93de8fd4f3bab5751ec4b98c8e87732":{"trades":0,"volOkb":0,"creatorOkb":0,"crozaOkb":0,"claimedCreatorOkb":0,"claimedCrozaOkb":0,"claims":0},"0x12110d03e67cba79d4e62dccfc66a7621f1b004d":{"trades":0,"volOkb":0,"creatorOkb":0,"crozaOkb":0,"claimedCreatorOkb":0,"claimedCrozaOkb":0,"claims":0},"0xd7f285c18fd4455b15b41f990951559150eff2f0":{"trades":0,"volOkb":0,"creatorOkb":0,"crozaOkb":0,"claimedCreatorOkb":0,"claimedCrozaOkb":0,"claims":0},"0x0596a72fb3ee697a6f8eee59625657ae5662aa21":{"trades":0,"volOkb":0,"creatorOkb":0,"crozaOkb":0,"claimedCreatorOkb":0,"claimedCrozaOkb":0,"claims":0},"0x2a06aa6119de20a360613120eb99ac2a4c21ae78":{"trades":0,"volOkb":0,"creatorOkb":0,"crozaOkb":0,"claimedCreatorOkb":0,"claimedCrozaOkb":0,"claims":0}},"known":{"0xcecced213112e8ffed8cb539ed35f1c6109482aa00c055588ee6a4e6ceebb1db":1,"0x39eda2c0dc8979f30a7438e5c90bfcf854f05913280e10cf7210a67856d9e7ee":1,"0xcb75046a67c9bf0412c0a114368c090a25e0ed67772a83e549f5fc4f70ab2bc3":1,"0x16fc82caf3bc7c7153ddce41e03155843986dc00a93457482324b813d66b2e0e":1,"0xb57658eed4c2cb7579e299f3503d1798d828d8055a4978c6154dd9e418bc88fd":1,"0x0e69ce33822a6b200b930e4fbdca9f25bc76877b7db1ddde512fd03ea6817140":1,"0xe31e3d4f8666a7a58b7e1993c527305d1bba587cfb8a47725a69a702c2015f88":1,"0x7fcaf47db7384e7c79c2a068975b5e1ab2bf36750dce3640db413b6027711eee":1}};
 function statsCacheLoad(){
+ var seed={factory:CROZA_FACTORY,scannedTo:CROZA_STATS_SEED.scannedTo,
+  known:JSON.parse(JSON.stringify(CROZA_STATS_SEED.known)),
+  per:JSON.parse(JSON.stringify(CROZA_STATS_SEED.per))};
  try{var c=JSON.parse(localStorage.getItem("crozaStatsV2")||"null");
-  if(c&&c.factory&&CROZA_FACTORY&&c.factory.toLowerCase()===CROZA_FACTORY.toLowerCase()&&c.per&&c.known)return c;}catch(e){}
- return{factory:CROZA_FACTORY,scannedTo:CROZA_FACTORY_DEPLOY_BLOCK-1,known:{},per:{}};
+  if(c&&c.factory&&CROZA_FACTORY&&c.factory.toLowerCase()===CROZA_FACTORY.toLowerCase()&&c.per&&c.known
+     &&c.scannedTo>=seed.scannedTo)return c;}catch(e){}
+ return seed;
 }
 function statsPer(cache,addr){
  var k=addr.toLowerCase();
@@ -18035,7 +18049,7 @@ function scanLogsRange(address,topics,from,to){
  var logs=[],failed=0;
  function run(i){
   if(i>=chunks.length)return Promise.resolve();
-  var slice=chunks.slice(i,i+4);
+  var slice=chunks.slice(i,i+2);
   return xlRpcBatch(slice.map(function(c){
    return["eth_getLogs",[{address:address,topics:topics,fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]];
   })).then(function(out){
@@ -18049,7 +18063,7 @@ function scanLogsRange(address,topics,from,to){
     });
    },Promise.resolve());
   }).catch(function(){failed+=slice.length})
-  .then(function(){return new Promise(function(r){setTimeout(r,300)}).then(function(){return run(i+4)})});
+  .then(function(){return new Promise(function(r){setTimeout(r,300)}).then(function(){return run(i+2)})});
  }
  return run(0).then(function(){return{logs:logs,failed:failed}});
 }
@@ -18058,6 +18072,15 @@ function loadCrozaStats(force){
  if(crozaStatsP)return crozaStatsP;
  if(!force&&crozaStats&&Date.now()-crozaStatsAt<60000)return Promise.resolve(crozaStats);
  fetchOkbUsd();
+ if(!crozaStats){var _c0=statsCacheLoad();
+  crozaStats={launches:visibleCrozaLaunches(crozaLaunchCache().items),per:_c0.per,
+   tot:{trades:0,volOkb:0,creatorOkb:0,crozaOkb:0,claimedCreatorOkb:0},block:_c0.scannedTo};
+  Object.keys(_c0.per).forEach(function(k){var p0=_c0.per[k];
+   crozaStats.tot.trades+=p0.trades;crozaStats.tot.volOkb+=p0.volOkb;
+   crozaStats.tot.creatorOkb+=p0.creatorOkb;crozaStats.tot.crozaOkb+=p0.crozaOkb;
+   crozaStats.tot.claimedCreatorOkb+=p0.claimedCreatorOkb;});
+  crozaStatsUpdating=true;renderStats();
+ }
  crozaStatsP=Promise.all([fetchFactoryLaunches(),loadEthers()]).then(function(res){
   var items=res[0]||[],ethers=res[1];
   var cache=statsCacheLoad();
@@ -18114,13 +18137,13 @@ function loadCrozaStats(force){
      tot.trades+=per.trades;tot.volOkb+=per.volOkb;tot.creatorOkb+=per.creatorOkb;
      tot.crozaOkb+=per.crozaOkb;tot.claimedCreatorOkb+=per.claimedCreatorOkb;});
     crozaStats={launches:items,per:cache.per,tot:tot,block:bn};
-    crozaStatsAt=Date.now();crozaStatsErr=false;
+    crozaStatsAt=Date.now();crozaStatsErr=false;crozaStatsUpdating=false;
     renderStats();
     return crozaStats;
    });
   });
  }).catch(function(){
-  crozaStatsErr=true;
+  crozaStatsErr=true;crozaStatsUpdating=false;
   if(!crozaStats){var cache=statsCacheLoad();
    crozaStats={launches:crozaLaunches().map(function(t){return{addr:t.addr,name:t.name,sym:t.sym,creator:t.creator,tokenId:t.tokenId,taxBps:t.taxBps,block:t.launchBlock}}),
     per:cache.per,tot:{trades:0,volOkb:0,creatorOkb:0,crozaOkb:0,claimedCreatorOkb:0},block:cache.scannedTo};
@@ -18149,6 +18172,7 @@ function renderStats(){
  ["#statGrid","#statGridHome"].forEach(function(sel){var el=$(sel);if(el)el.innerHTML=html});
  var note=$("#statNote");
  if(note&&crozaStats)note.textContent="All-time to X Layer block "+crozaStats.block.toLocaleString()
+  +(crozaStatsUpdating?" · updating from chain…":"")
   +(crozaStatsErr?" · live scan hiccuped, showing last cached totals":"")
   +". Volume and trades come from pool Swap events. Creator earnings are estimated from that volume at each token's creator rate (0.7% + extra tax; Croza keeps 0.3%). The exact claimable amount is whatever the locker has accrued when you claim.";
  renderStatsClaim();
@@ -18163,7 +18187,7 @@ function renderStatsClaim(){
   if(cb)cb.addEventListener("click",function(){openConnect("signin")});
   return;
  }
- if(!crozaStats){card.innerHTML='<p class="claimStatus">loading your Croza launches…</p>';loadCrozaStats(false);return}
+ if(!crozaStats){card.innerHTML='<p class="claimStatus">reading your Croza launches… if this stays, tap Stats again to retry.</p>';loadCrozaStats(false);return}
  var me=walletAddr.toLowerCase(),isFeeWallet=me===CROZA_FEE_WALLET.toLowerCase();
  var mine=crozaStats.launches.filter(function(it){return isFeeWallet||String(it.creator||"").toLowerCase()===me});
  mine.sort(function(a,b){return (b.block||0)-(a.block||0)});
