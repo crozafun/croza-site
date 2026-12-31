@@ -14062,7 +14062,7 @@ main:has(#view-launch.on) footer{display:none}
 <button class="continueBtn" id="launchSimBtn" type="button">Preview launch</button>
 </div>
 <button class="signBtn" id="launchConfirmBtn" type="button" disabled>Preview first to sign</button>
-<p class="launchHint" style="margin-top:14px">How it works: the Croza factory deploys your token (1B supply, no owner/mint/blacklist), inits an OKB/token Uniswap v4 pool (fee = 1% base tax + your extra creator tax, tickSpacing 200, no hook) and mints one-sided LP — token only, 0 OKB — into a locker with no withdraw. Every buy adds OKB to the LP. Fees split from the locked LP: the 1% base tax is creator 0.7% + Croza 0.3%, and 100% of any extra tax goes to you — Croza stays 0.3%. Launch fee 0 OKB — launching costs only gas. The factory is live on X Layer mainnet (0x052ad9e80b2d3191080598c2b5E047ace82Ada6B) — preview, then sign.</p>
+<p class="launchHint" style="margin-top:14px">How it works: the Croza factory deploys your token (1B supply, no owner/mint/blacklist), inits an OKB/token Uniswap v4 pool (fee = 1% base tax + your extra creator tax, tickSpacing 200, no hook) and mints one-sided LP — token only, 0 OKB — into a locker with no withdraw. Every buy adds OKB to the LP. Fees split from the locked LP: the 1% base tax is creator 0.7% + Croza 0.3%, and 100% of any extra tax goes to you — Croza stays 0.3%. Launch fee 0 OKB — launching costs only gas. The factory is live on X Layer mainnet (0xF7aC70d6Bb714b887C07B156ee8a7a8390A551A1, factory v2) — preview, then sign.</p>
 </div>
 
 </div>
@@ -14125,7 +14125,7 @@ main:has(#view-launch.on) footer{display:none}
 <tr><td>🧾 Fee maths</td><td data-l="Status"><span class="statusPill">Live</span></td><td data-l="How to use it"><code>fee volume 10000 tax 2</code> (tax = extra on top of 1% base), or the calculator on Skills.</td></tr>
 <tr><td>★ Watchlist</td><td data-l="Status"><span class="statusPill">Live</span></td><td data-l="How to use it">☆ on any token card, then Discover → ★ Watchlist.</td></tr>
 <tr><td>💱 Trade</td><td data-l="Status"><span class="statusPill">Live</span></td><td data-l="How to use it">Live on-chain quotes + swaps signed by your wallet. Hookless Uniswap v4 OKB pools on X Layer via the Universal Router, quoted with the v4 Quoter. Exact approvals, slippage floor, simulation before signing.</td></tr>
-<tr><td>🚀 Launch with Croza</td><td data-l="Status"><span class="statusPill live">Live</span></td><td data-l="How to use it">Launch page: exact preview, then sign. The Croza factory is live on X Layer mainnet at 0x052ad9e80b2d3191080598c2b5E047ace82Ada6B.</td></tr>
+<tr><td>🚀 Launch with Croza</td><td data-l="Status"><span class="statusPill live">Live</span></td><td data-l="How to use it">Launch page: exact preview, then sign. The Croza factory is live on X Layer mainnet at 0xF7aC70d6Bb714b887C07B156ee8a7a8390A551A1 (factory v2, OKB-only fee claim).</td></tr>
 <tr><td>🔔 Automations</td><td data-l="Status"><span class="statusPill">Live · local</span></td><td data-l="How to use it">Routines watch the live feed in this tab and alert in-page. Close the tab and they pause; recipes export/import as JSON.</td></tr>
 <tr><td>🏪 Marketplace</td><td data-l="Status"><span class="statusPill">Live · local</span></td><td data-l="How to use it">Listings save in this tab and export as JSON; built-in services run free. Paid per-call checkout waits for a real payment contract — no fake checkout.</td></tr>
 <tr><td>🔒 Stake $CROZA</td><td data-l="Status"><span class="statusPill soon">Plan</span></td><td data-l="How to use it">What-if calculator, saved plans, wallet-readiness + $CROZA status checks. No token, no staking contract, no invented APY.</td></tr>
@@ -14152,7 +14152,7 @@ main:has(#view-launch.on) footer{display:none}
 <div class="docMini"><b>Step 2 · Fees &amp; launch</b><p>Set your extra creator tax (0–10%, default 0%), optional dev buy and fee recipient, then read the exact preview: pool, fee split, total OKB and gas. You sign it in your wallet.</p></div>
 </div>
 <p style="margin-top:16px">One transaction deploys your token, inits an OKB/token Uniswap v4 pool and mints <b>one-sided LP — your whole 1B supply, 0 OKB</b> — into a locker with no withdraw. You put up no LP capital; every buy adds OKB to the pool. There is <b>no launch fee</b> — launching costs only gas.</p>
-<div class="docNote"><b>Factory live:</b> the Croza factory is deployed on X Layer mainnet at <code>0x052ad9e80b2d3191080598c2b5E047ace82Ada6B</code>. Preview your launch exactly, then sign it in your own wallet.</div>
+<div class="docNote"><b>Factory live:</b> the Croza factory is deployed on X Layer mainnet at <code>0xF7aC70d6Bb714b887C07B156ee8a7a8390A551A1</code> (factory v2 — new launches claim fees in OKB only). Preview your launch exactly, then sign it in your own wallet.</div>
 <div class="docLinks"><button data-go="launch">Open Launch</button><button data-doc="doc-fees">See fee maths</button></div>
 </div>
 
@@ -14363,18 +14363,15 @@ function verifyCrozaLaunches(candidates){
  if(!unknown.length)return Promise.resolve(done());
  return loadEthers().then(function(ethers){
  var sel=ethers.id("tokenIdOf(address)").slice(0,10);
- var batch=unknown.slice(0,40).map(function(t,i){
-  return{jsonrpc:"2.0",id:i,method:"eth_call",
-   params:[{to:CROZA_FACTORY,data:sel+t.addr.toLowerCase().replace(/^0x/,"").padStart(64,"0")},"latest"]};
- });
+ var batch=[];unknown.slice(0,20).forEach(function(t){CROZA_FACTORIES.forEach(function(f){batch.push({jsonrpc:"2.0",id:batch.length,method:"eth_call",params:[{to:f,data:sel+t.addr.toLowerCase().replace(/^0x/,"").padStart(64,"0")},"latest"]});})});
  function attempt(rpcIdx){
   if(rpcIdx>=XL_RPCS.length)return Promise.resolve(done());
   return fetch(XL_RPCS[rpcIdx],{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(batch)})
    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
    .then(function(res){
     (Array.isArray(res)?res:[]).forEach(function(r){
-     var t=unknown[r.id];if(!t||!r.result)return;
-     crozaVerified[t.addr.toLowerCase()]=!/^0x0*$/.test(r.result);
+     var t=unknown[Math.floor(r.id/2)];if(!t||!r.result)return;
+     if(!/^0x0*$/.test(r.result))crozaVerified[t.addr.toLowerCase()]=true;else if(crozaVerified[t.addr.toLowerCase()]!==true)crozaVerified[t.addr.toLowerCase()]=false;
     });
     return done();
    }).catch(function(){return attempt(rpcIdx+1)});
@@ -14392,11 +14389,17 @@ function verifyCrozaLaunches(candidates){
    seed below is the verified event history up to the seed block, so a first
    visit does not rescan from the factory deploy block. */
 var CROZA_FACTORY_DEPLOY_BLOCK=79917104;
+var CROZA_FACTORY_V1="0x052ad9e80b2d3191080598c2b5E047ace82Ada6B";
+var CROZA_FACTORY_V2_ADDR="0xF7aC70d6Bb714b887C07B156ee8a7a8390A551A1"; /* factory v2 live block 79919865, OKB-only claim */
+var CROZA_FACTORIES=[CROZA_FACTORY_V1,CROZA_FACTORY_V2_ADDR];
+var CROZA_LOCKER_V1="0xd3fa3830c21c2874e9d8f20c424f7fa57898c581";
+var CROZA_LOCKER_V2="0xdE0992929fa5B6F8e9c4fE68cd25EbCc4afa2F65";
+function crozaLockerFor(factory){return factory&&factory.toLowerCase()===CROZA_FACTORY_V2_ADDR.toLowerCase()?CROZA_LOCKER_V2:CROZA_LOCKER_V1}
 var CROZA_LAUNCHED_TOPIC="0x57492103adc2c4c0284c98735623108fd4c52e4e965173ef9270739d6ec44509";
 var CROZA_LAUNCH_SEED={scannedTo:79917381,items:[
  {addr:"0x8aA51610F93DE8Fd4F3bab5751Ec4B98c8e87732",name:"Test",sym:"TEST",
   creator:"0x892a9A839Af10940955402686aFc23fA730c5E95",tokenId:"45075",taxBps:0,
-  block:79917153,ts:1798686189,tx:"0xbea9571531bb41f7cd09aeb63c65dfc87c8325aee9581540e9d78b33ac9145ab"}
+  block:79917153,ts:1798686189,tx:"0xbea9571531bb41f7cd09aeb63c65dfc87c8325aee9581540e9d78b33ac9145ab",factory:CROZA_FACTORY_V1,locker:CROZA_LOCKER_V1}
 ]};
 var CROZA_START_PRICE_OKB=5.060780335729542e-8; /* pool init tick: ~1.98e7 token/OKB */
 function xlRpcBatch(reqs){
@@ -14434,13 +14437,13 @@ function parseLaunchedLog(l){
    taxBps:parseInt(word(1),16),
    name:decodeAbiString(l.data,parseInt(word(3),16)),
    sym:decodeAbiString(l.data,parseInt(word(4),16)),
-   block:parseInt(l.blockNumber,16),ts:0,tx:l.transactionHash
+   block:parseInt(l.blockNumber,16),ts:0,tx:l.transactionHash,factory:l.address,locker:crozaLockerFor(l.address)
   };
  }catch(e){return null}
 }
 function crozaLaunchCache(){
  try{
-  var c=JSON.parse(localStorage.getItem("crozaLaunchesV1")||"null");
+  var c=JSON.parse(localStorage.getItem("crozaLaunchesV2")||"null");
   if(c&&c.factory&&CROZA_FACTORY&&c.factory.toLowerCase()===CROZA_FACTORY.toLowerCase()
      &&Array.isArray(c.items)&&c.scannedTo>=CROZA_LAUNCH_SEED.scannedTo)return c;
  }catch(e){}
@@ -14462,7 +14465,7 @@ function fetchFactoryLaunches(){
    if(i>=chunks.length)return Promise.resolve();
    var slice=chunks.slice(i,i+4);
    return xlRpcBatch(slice.map(function(c){
-    return["eth_getLogs",[{address:CROZA_FACTORY,topics:[CROZA_LAUNCHED_TOPIC],
+    return["eth_getLogs",[{address:CROZA_FACTORIES,topics:[CROZA_LAUNCHED_TOPIC],
      fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]];
    })).then(function(out){
     out.forEach(function(x,idx){
@@ -14482,7 +14485,7 @@ function fetchFactoryLaunches(){
    function runRetry(i){
     if(i>=retry.length)return Promise.resolve();
     var c=retry[i];
-    return xlRpcBatch([["eth_getLogs",[{address:CROZA_FACTORY,topics:[CROZA_LAUNCHED_TOPIC],
+    return xlRpcBatch([["eth_getLogs",[{address:CROZA_FACTORIES,topics:[CROZA_LAUNCHED_TOPIC],
       fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]]])
      .then(function(out){
       if(out[0]&&Array.isArray(out[0].result))out[0].result.forEach(function(l){
@@ -14500,7 +14503,7 @@ function fetchFactoryLaunches(){
    var stamp=function(){
     cache.items=cache.items.concat(fresh);
     if(!failed.length)cache.scannedTo=bn;
-    try{localStorage.setItem("crozaLaunchesV1",JSON.stringify(cache))}catch(e){}
+    try{localStorage.setItem("crozaLaunchesV2",JSON.stringify(cache))}catch(e){}
     return cache.items;
    };
    if(!fresh.length)return stamp();
@@ -14525,7 +14528,7 @@ function factoryLaunchToken(it,okbPrice){
   fdv:price>0?price*1e9:0,created:it.ts?new Date(it.ts*1000).toISOString():null,
   img:null,tx24:0,dex:"uniswap-v4-x-layer",holders:null,
   creator:it.creator,feeRecipient:it.creator,taxBps:it.taxBps,
-  taxPct:it.taxBps!=null?(it.taxBps/100):null,tokenId:it.tokenId,launchTx:it.tx};
+  taxPct:it.taxBps!=null?(it.taxBps/100):null,tokenId:it.tokenId,launchTx:it.tx,launchBlock:it.block||0,factory:it.factory||CROZA_FACTORY_V1,locker:it.locker||crozaLockerFor(it.factory)};
 }
 function fetchFeed(){
  var gen=++feedGen;feedLoading=true;renderTradeSelect();fetchOkbUsd();
@@ -16446,8 +16449,9 @@ var XL={
    same browser can launch right away. */
 var CROZA_FACTORY_HARDCODED="0x052ad9e80b2d3191080598c2b5E047ace82Ada6B";
 var CROZA_FACTORY=CROZA_FACTORY_HARDCODED;
-var CROZA_FACTORY_V2_HARDCODED="";
+var CROZA_FACTORY_V2_HARDCODED="0xF7aC70d6Bb714b887C07B156ee8a7a8390A551A1";
 var CROZA_FACTORY_V2=CROZA_FACTORY_V2_HARDCODED;
+var CROZA_LAUNCH_FACTORY=CROZA_FACTORY_V2; /* new launches go to v2 */
 try{var _lf2=localStorage.getItem("crozaFactoryV2");if(!CROZA_FACTORY_V2&&_lf2&&/^0x[a-fA-F0-9]{40}$/.test(_lf2))CROZA_FACTORY_V2=_lf2}catch(e){}
 try{var _lf=localStorage.getItem("crozaFactory");if(!CROZA_FACTORY&&_lf&&/^0x[a-fA-F0-9]{40}$/.test(_lf))CROZA_FACTORY=_lf}catch(e){}
 var CROZA_FEE_WALLET="0xf5aec6c545fbbb2fb45b1954206451c0d4876a82";
@@ -16610,19 +16614,19 @@ function claimFees(t,btn,statusEl){
  var done=function(){if(btn){btn.disabled=false;btn.textContent="Claim fees"}};
  var resolveId=(t.tokenId!=null&&String(t.tokenId)!=="0")
   ?Promise.resolve(t.tokenId)
-  :readContract(CROZA_FACTORY,["function tokenIdOf(address) view returns (uint256)"],"tokenIdOf",[t.addr])
+  :readContract(t.factory||CROZA_FACTORY,["function tokenIdOf(address) view returns (uint256)"],"tokenIdOf",[t.addr])
     .then(function(id){return id.toString()});
  resolveId.then(function(tokenId){
   if(!tokenId||String(tokenId)==="0")throw new Error("this token is not registered in the Croza locker");
-  var data=collectData(tokenId);
+  var data=collectData(tokenId);var locker=t.locker||crozaLockerFor(t.factory);
   if(statusEl)statusEl.textContent="simulating collect() on X Layer…";
   /* simulate first — revert stops here, nothing is sent */
-  return ethCall({from:walletAddr,to:CROZA_LOCKER,data:data}).then(function(){
-   return estimateGasTx({from:walletAddr,to:CROZA_LOCKER,data:data}).catch(function(){return null});
+  return ethCall({from:walletAddr,to:locker,data:data}).then(function(){
+   return estimateGasTx({from:walletAddr,to:locker,data:data}).catch(function(){return null});
   }).then(function(gas){
-   if(statusEl)statusEl.innerHTML="simulation ok · locker <b>"+esc(shortAddr(CROZA_LOCKER))+"</b> · collect(tokenId "+esc(String(tokenId))+")"
+   if(statusEl)statusEl.innerHTML="simulation ok · locker <b>"+esc(shortAddr(locker))+"</b> · collect(tokenId "+esc(String(tokenId))+")"
     +(gas?" · est. gas "+gas.toString():"")+" · value 0 OKB — review and sign in your wallet…";
-   return sendAndWait({to:CROZA_LOCKER,value:0,data:data},statusEl,"claim $"+(t.sym||"")+" fees");
+   return sendAndWait({to:locker,value:0,data:data},statusEl,"claim $"+(t.sym||"")+" fees");
   });
  }).then(function(res){
   if(statusEl)statusEl.innerHTML="✅ fees collected — creator share + Croza 0.3% sent automatically.<br><a target=\"_blank\" rel=\"noopener\" href=\""+explorerTx(res.hash)+"\">"+esc(res.hash)+"</a>";
@@ -16657,7 +16661,7 @@ function renderClaimSection(){
   $$("#claimFeesBox [data-claim]").forEach(function(b){
    b.addEventListener("click",function(){
     var it=mine[num(b.getAttribute("data-claim"))];
-    claimFees({addr:it.addr,sym:it.sym,tokenId:it.tokenId,creator:it.creator},b,
+    claimFees({addr:it.addr,sym:it.sym,tokenId:it.tokenId,creator:it.creator,factory:it.factory,locker:it.locker},b,
       $("#claimFeesBox [data-claim-status='"+b.getAttribute("data-claim")+"']"));
    });
   });
@@ -17142,21 +17146,21 @@ function simulateLaunch(noScroll){
    "function launch(string name,string symbol,uint16 taxBps,address creatorFeeRecipient,bytes32 salt) payable returns (address token,uint256 tokenId)"
   ];
   return Promise.all([
-   readContract(CROZA_FACTORY,factoryAbi,"launchFee",[]),
-   readContract(CROZA_FACTORY,factoryAbi,"predictToken",[walletAddr,salt,v.name,v.symbol]),
+   readContract(CROZA_LAUNCH_FACTORY,factoryAbi,"launchFee",[]),
+   readContract(CROZA_LAUNCH_FACTORY,factoryAbi,"predictToken",[walletAddr,salt,v.name,v.symbol]),
    getOkbBalance(walletAddr).catch(function(){return null}),
    getGasPriceWei()
   ]).then(function(res){
    var launchFee=res[0],predicted=res[1],bal=res[2],gasPrice=res[3];
    var iface=new ethers.Interface(factoryAbi);
    var data=iface.encodeFunctionData("launch",[v.name,v.symbol,taxBps,recipient||walletAddr,salt]);
-   var tx={from:walletAddr,to:CROZA_FACTORY,data:data,value:launchFee+1000n};
+   var tx={from:walletAddr,to:CROZA_LAUNCH_FACTORY,data:data,value:launchFee+1000n};
    return ethCall(tx).then(function(){
     return estimateGasTx(tx).catch(function(){return null}).then(function(gas){
      var gasCost=gas?gas*gasPrice:null;
      launchPlan={values:v,recipient:recipient||walletAddr,taxBps:taxBps,launchFee:launchFee,
       value:launchFee+1000n,data:data,predicted:predicted,gas:gas,gasCostWei:gasCost,salt:salt,at:Date.now()};
-     lines.splice(1,0,"from: "+walletAddr+" ("+signerName()+")","factory: "+CROZA_FACTORY+" · launch(name, symbol, taxBps, creatorFeeRecipient, salt)");
+     lines.splice(1,0,"from: "+walletAddr+" ("+signerName()+")","factory: "+CROZA_LAUNCH_FACTORY+" · launch(name, symbol, taxBps, creatorFeeRecipient, salt)");
      lines.push("predicted contract: "+predicted);
      lines.push("value sent with transaction: "+fmtOkb(launchFee));
      lines.push("gas estimate: "+(gas?gas.toLocaleString()+" gas ≈ "+fmtOkb(gasCost):"unavailable — your wallet will show it at signing"));
@@ -17190,10 +17194,10 @@ function confirmLaunch(){
   launchPlan=null;$("#launchPreview").hidden=true;simulateLaunch();return;
  }
  btn.disabled=true;
- sendAndWait({to:CROZA_FACTORY,value:plan.value,data:plan.data},status,"launch $"+plan.values.symbol)
+ sendAndWait({to:CROZA_LAUNCH_FACTORY,value:plan.value,data:plan.data},status,"launch $"+plan.values.symbol)
  .then(function(res){
   var predicted=plan.predicted;
-  return readContract(CROZA_FACTORY,["function tokenIdOf(address) view returns (uint256)"],"tokenIdOf",[predicted])
+  return readContract(CROZA_LAUNCH_FACTORY,["function tokenIdOf(address) view returns (uint256)"],"tokenIdOf",[predicted])
    .then(function(id){return id>0n}).catch(function(){return false})
    .then(function(exists){
     status.innerHTML="🚀 <b>$"+esc(plan.values.symbol)+" is live on X Layer!</b><br>"
@@ -17403,12 +17407,12 @@ function loadCrozaStats(force){
    if(poolIds.length&&bn>=mainFrom)
     jobs.push(scanLogsRange(V4_POOL_MANAGER,[V4_SWAP_TOPIC,poolIds],mainFrom,bn));
    if(bn>=mainFrom)
-    jobs.push(scanLogsRange(CROZA_LOCKER,[CROZA_COLLECTED_TOPIC],mainFrom,bn));
+    jobs.push(scanLogsRange([CROZA_LOCKER_V1,CROZA_LOCKER_V2],[CROZA_COLLECTED_TOPIC],mainFrom,bn));
    return jobs.reduce(function(pr,j){return pr.then(function(acc){return j.then(function(p){acc.push(p);return acc})})},Promise.resolve([])).then(function(parts){
     var failed=parts.reduce(function(s,p){return s+p.failed},0);
     if(failed)throw new Error("log scan incomplete");
     parts.forEach(function(p){p.logs.forEach(function(l){
-     if(l.address&&l.address.toLowerCase()===CROZA_LOCKER.toLowerCase()){
+     if(l.address&&(l.address.toLowerCase()===CROZA_LOCKER_V1.toLowerCase()||l.address.toLowerCase()===CROZA_LOCKER_V2.toLowerCase())){
       var tid=BigInt(l.topics[1]).toString(),it2=byTokenId[tid];if(!it2)return;
       var h=(l.data||"").replace(/^0x/,""),w=function(i){return h.substr(i*64,64)};
       var per2=statsPer(cache,it2.addr);
@@ -17515,7 +17519,7 @@ function renderStatsClaim(){
   b.addEventListener("click",function(){
    var it=mine[num(b.getAttribute("data-stats-claim"))];
    var st=$("#statsClaimCard [data-stats-claim-status='"+b.getAttribute("data-stats-claim")+"']");
-   claimFees({addr:it.addr,sym:it.sym,tokenId:it.tokenId,creator:it.creator},b,st);
+   claimFees({addr:it.addr,sym:it.sym,tokenId:it.tokenId,creator:it.creator,factory:it.factory,locker:it.locker},b,st);
    setTimeout(function(){loadCrozaStats(true)},20000);
   });
  });
