@@ -13990,10 +13990,10 @@ main:has(#view-launch.on) footer{display:none}
 <!-- ============ LAUNCH ============ -->
 <div class="view" id="view-launch">
 <p class="launchCtx"><span>X Layer · 196</span><span>Uniswap v4</span><span>One-sided LP · 0 OKB</span><span>Factory live</span></p>
-<!-- Deploy factory v2: owner-only, shown until factory v2 is hardcoded in the site -->
+<!-- Deploy factory v3: owner-only, shown until factory v3 is hardcoded in the site -->
 <div class="deployCard" id="deployCard">
-<div class="deployHead"><h2 class="deployTitle">Deploy Croza factory v2</h2><span class="deployPill" id="deployPill">v2 not deployed yet</span></div>
-<p class="deployDesc">One signature from the owner wallet puts factory v2 on X Layer. In v2, claim fees are OKB only: token-side fees are swapped to OKB by the locker at collect, then split creator 0.7% + extra tax / Croza 0.3%. Launches below keep using factory v1 until v2 is hardcoded. You sign in your own wallet — Croza never holds keys.</p>
+<div class="deployHead"><h2 class="deployTitle">Deploy Croza factory v3</h2><span class="deployPill" id="deployPill">v3 not deployed yet</span></div>
+<p class="deployDesc">One signature from the owner wallet puts factory v3 on X Layer. In v3 the launch image, description and X/website/Telegram links are saved on-chain in the same launch transaction — creators sign once total and the logo shows automatically on the board and coin page. Claim fees stay OKB only (creator 0.7% + extra tax / Croza 0.3%). Launches below keep using factory v2 until v3 is deployed and hardcoded. You sign in your own wallet — Croza never holds keys.</p>
 <div id="deployBody">
 <div class="deployRows">
 <div class="deployRow"><span>Chain</span><b>X Layer · 196 (gas OKB)</b></div>
@@ -14001,19 +14001,20 @@ main:has(#view-launch.on) footer{display:none}
 <div class="deployRow"><span>Fee wallet (locked in)</span><b class="mono">0xf5aec6c545fbbb2fb45b1954206451c0d4876a82</b></div>
 <div class="deployRow"><span>Launch fee (locked in)</span><b>0 OKB — gas only</b></div>
 <div class="deployRow"><span>Claim fees</span><b>OKB only</b></div>
+<div class="deployRow"><span>Image + links</span><b>Saved in the launch tx · one sign</b></div>
 <div class="deployRow"><span>Value sent</span><b>0 OKB</b></div>
-<div class="deployRow"><span>Gas estimate</span><b id="deployGas">≈ 3,202,261 gas · ≈ 0.000064 OKB (estimate)</b></div>
+<div class="deployRow"><span>Gas estimate</span><b id="deployGas">≈ 3,454,885 gas · ≈ 0.000069 OKB (estimate)</b></div>
 </div>
-<p class="deployNote" id="deployOwnerNote">Owner only: this button only works for the Croza owner wallet. Everyone else can keep launching below on factory v1.</p>
+<p class="deployNote" id="deployOwnerNote">Owner only: this button only works for the Croza owner wallet. Everyone else can keep launching below on factory v2.</p>
 <button class="signBtn" id="deployFactoryBtn" type="button" disabled>Connect owner wallet to deploy</button>
 <button class="continueBtn" id="deployConnectBtn" type="button">Connect wallet</button>
 <div class="statusLine" id="deployStatus"></div>
 </div>
 <div class="deployDone" id="deployDone" hidden>
-<b class="big">Factory v2 is live 🎉</b>
+<b class="big">Factory v3 is live 🎉</b>
 <div class="deployAddr" id="deployFactoryAddr"></div>
 <button class="smallBtn solid" id="deployCopyBtn" type="button">Copy factory address</button>
-<p>Send this factory v2 address to Muse so it gets hardcoded into the site: new launches then go to v2 (OKB-only claim), while v1 tokens keep claiming from the v1 locker.</p>
+<p>Send this factory v3 address to Muse so it gets hardcoded into the site for everyone. This browser already launches on v3 (image + links in the launch tx, OKB-only claim); older tokens keep claiming from their own locker.</p>
 <div class="statusLine" id="deployDoneStatus"></div>
 </div>
 </div>
@@ -14054,7 +14055,7 @@ main:has(#view-launch.on) footer{display:none}
 <span class="uploadCap">Square, up to 5 MB</span>
 </label>
 <input id="lnImg" type="file" accept="image/*" class="visuallyHidden">
-<p class="launchHint">After launch you sign once more (gas only) to save this image + description + links on-chain — then it shows automatically on the board and coin page.</p>
+<p class="launchHint" id="lnImgHint">Your image + description + links save on-chain with your launch and show automatically on the board and coin page.</p>
 
 <div class="nameTickerRow">
 <div class="field launchField"><label for="lnName">Name</label><input id="lnName" placeholder="Cloud Cat" maxlength="64" autocomplete="off"></div>
@@ -14212,7 +14213,7 @@ main:has(#view-launch.on) footer{display:none}
 <div class="docMini"><b>Step 2 · Fees &amp; launch</b><p>Set your extra creator tax (0–10%, default 0%), optional dev buy and fee recipient, then read the exact preview: pool, fee split, total OKB and gas. You sign it in your wallet.</p></div>
 </div>
 <p style="margin-top:16px">One transaction deploys your token, inits an OKB/token Uniswap v4 pool and mints <b>one-sided LP — your whole 1B supply, 0 OKB</b> — into a locker with no withdraw. You put up no LP capital; every buy adds OKB to the pool. There is <b>no launch fee</b> — launching costs only gas.</p>
-<div class="docNote"><b>Factory live:</b> the Croza factory is deployed on X Layer mainnet at <code>0xF7aC70d6Bb714b887C07B156ee8a7a8390A551A1</code> (factory v2 — new launches claim fees in OKB only). Preview your launch exactly, then sign it in your own wallet.</div>
+<div class="docNote"><b>Factory live:</b> the Croza factory is deployed on X Layer mainnet at <code>0xF7aC70d6Bb714b887C07B156ee8a7a8390A551A1</code> (factory v2 — new launches claim fees in OKB only). Factory v3 saves the launch image, description and links in the same launch transaction (one signature total); it deploys from the Launch page panel and takes over once hardcoded. Preview your launch exactly, then sign it in your own wallet.</div>
 <div class="docLinks"><button data-go="launch">Open Launch</button><button data-doc="doc-fees">See fee maths</button></div>
 </div>
 
@@ -14431,7 +14432,7 @@ function verifyCrozaLaunches(candidates){
    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
    .then(function(res){
     (Array.isArray(res)?res:[]).forEach(function(r){
-     var t=unknown[Math.floor(r.id/2)];if(!t||!r.result)return;
+     var t=unknown[Math.floor(r.id/CROZA_FACTORIES.length)];if(!t||!r.result)return;
      if(!/^0x0*$/.test(r.result))crozaVerified[t.addr.toLowerCase()]=true;else if(crozaVerified[t.addr.toLowerCase()]!==true)crozaVerified[t.addr.toLowerCase()]=false;
     });
     return done();
@@ -14452,10 +14453,19 @@ function verifyCrozaLaunches(candidates){
 var CROZA_FACTORY_DEPLOY_BLOCK=79917104;
 var CROZA_FACTORY_V1="0x052ad9e80b2d3191080598c2b5E047ace82Ada6B";
 var CROZA_FACTORY_V2_ADDR="0xF7aC70d6Bb714b887C07B156ee8a7a8390A551A1"; /* factory v2 live block 79919865, OKB-only claim */
-var CROZA_FACTORIES=[CROZA_FACTORY_V1,CROZA_FACTORY_V2_ADDR];
+/* Factory v3: launchWithMeta saves image/description/links in the SAME
+   launch transaction (one sign total). Hardcode both addresses here
+   after Danz deploys v3 from the Launch panel and sends the receipt. */
+var CROZA_FACTORY_V3_HARDCODED="";
+var CROZA_LOCKER_V3_HARDCODED="";
+var CROZA_FACTORY_V3=CROZA_FACTORY_V3_HARDCODED||(function(){try{var v=localStorage.getItem("crozaFactoryV3")||"";return /^0x[a-fA-F0-9]{40}$/.test(v)?v:""}catch(e){return""}})();
+var CROZA_LOCKER_V3=CROZA_LOCKER_V3_HARDCODED||(function(){try{var v=localStorage.getItem("crozaLockerV3")||"";return /^0x[a-fA-F0-9]{40}$/.test(v)?v:""}catch(e){return""}})();
+var CROZA_FACTORIES=[CROZA_FACTORY_V1,CROZA_FACTORY_V2_ADDR].concat(CROZA_FACTORY_V3?[CROZA_FACTORY_V3]:[]);
 var CROZA_LOCKER_V1="0xd3fa3830c21c2874e9d8f20c424f7fa57898c581";
 var CROZA_LOCKER_V2="0xdE0992929fa5B6F8e9c4fE68cd25EbCc4afa2F65";
-function crozaLockerFor(factory){return factory&&factory.toLowerCase()===CROZA_FACTORY_V2_ADDR.toLowerCase()?CROZA_LOCKER_V2:CROZA_LOCKER_V1}
+function crozaIsV3(factory){return !!factory&&!!CROZA_FACTORY_V3&&String(factory).toLowerCase()===CROZA_FACTORY_V3.toLowerCase()}
+function crozaLockerFor(factory){if(crozaIsV3(factory))return CROZA_LOCKER_V3;return factory&&factory.toLowerCase()===CROZA_FACTORY_V2_ADDR.toLowerCase()?CROZA_LOCKER_V2:CROZA_LOCKER_V1}
+function crozaLockers(){return [CROZA_LOCKER_V1,CROZA_LOCKER_V2].concat(CROZA_LOCKER_V3?[CROZA_LOCKER_V3]:[])}
 
 /* ---------- CrozaMeta: on-chain launch image / description / links ----------
    Creators save metadata in the CrozaMeta registry (one sign after launch);
@@ -14528,7 +14538,8 @@ function compressLaunchImage(file){
 }
 var pendingLaunchImage="";
 function saveTokenMeta(tokenAddr,meta,statusEl,btn){
- if(!CROZA_META){if(statusEl)statusEl.textContent="🌧️ image registry is not deployed yet — your image is saved on this device and can be posted once it is live.";return Promise.resolve(false)}
+ var metaTarget=(meta.factory&&crozaIsV3(meta.factory))?CROZA_FACTORY_V3:CROZA_META; /* v3 tokens edit via factory setMeta */
+ if(!metaTarget){if(statusEl)statusEl.textContent="🌧️ image registry is not deployed yet — your image is saved on this device and can be posted once it is live.";return Promise.resolve(false)}
  if(!walletAddr){toast("connect the creator wallet first ☁️");openConnect("signin");return Promise.resolve(false)}
  if(btn){btn.disabled=true;btn.textContent="Saving image…"}
  var done=function(){if(btn){btn.disabled=false;btn.textContent="Save image on-chain"}};
@@ -14536,11 +14547,11 @@ function saveTokenMeta(tokenAddr,meta,statusEl,btn){
   var iface=new ethers.Interface(CROZA_META_ABI);
   var data=iface.encodeFunctionData("setMeta",[tokenAddr,meta.image||"",meta.description||"",meta.x||"",meta.website||"",meta.telegram||""]);
   if(statusEl)statusEl.textContent="simulating save-image on X Layer…";
-  return ethCall({from:walletAddr,to:CROZA_META,data:data}).then(function(){
-   return estimateGasTx({from:walletAddr,to:CROZA_META,data:data}).catch(function(){return null});
+  return ethCall({from:walletAddr,to:metaTarget,data:data}).then(function(){
+   return estimateGasTx({from:walletAddr,to:metaTarget,data:data}).catch(function(){return null});
   }).then(function(gas){
    if(statusEl)statusEl.textContent="simulation ok"+(gas?" · est. gas "+gas.toLocaleString():"")+" · value 0 OKB — sign in your wallet to save the image…";
-   return sendAndWait({to:CROZA_META,value:0,data:data},statusEl,"save token image");
+   return sendAndWait({to:metaTarget,value:0,data:data},statusEl,"save token image");
   });
  }).then(function(res){
   crozaMetaCache[tokenAddr.toLowerCase()]={image:meta.image||"",description:meta.description||"",x:meta.x||"",website:meta.website||"",telegram:meta.telegram||"",updatedAt:Math.floor(Date.now()/1000)};
@@ -14564,6 +14575,7 @@ var CROZA_HIDDEN_ADDRS={
 function isHiddenCrozaAddr(addr){return !!CROZA_HIDDEN_ADDRS[String(addr||"").toLowerCase()]}
 function visibleCrozaLaunches(items){return (items||[]).filter(function(it){return !isHiddenCrozaAddr(it.addr)})}
 var CROZA_LAUNCHED_TOPIC="0x57492103adc2c4c0284c98735623108fd4c52e4e965173ef9270739d6ec44509";
+var CROZA_TOKENMETA_TOPIC="0xb4fc69559e6f5f238af10e630c22c7aff4dbcf3f0ce52b49472874ae3d5b08fd"; /* TokenMeta(address,address,string,string,string,string,string) — factory v3 */
 var CROZA_LAUNCH_SEED={scannedTo:79917381,items:[]};
 var CROZA_START_PRICE_OKB=5.060780335729542e-8; /* pool init tick: ~1.98e7 token/OKB */
 function xlRpcBatch(reqs){
@@ -14589,6 +14601,53 @@ function decodeAbiString(data,byteOff){
  var bytes=hex.substr((w+1)*64,len*2),out="";
  for(var i=0;i<bytes.length;i+=2)out+=String.fromCharCode(parseInt(bytes.substr(i,2),16));
  try{return decodeURIComponent(escape(out))}catch(e){return out}
+}
+function decodeAbiStringLong(data,byteOff){
+ /* like decodeAbiString but for the up-to-60KB image data URI in TokenMeta */
+ try{
+  var hex=data.replace(/^0x/,"");
+  var w=byteOff/32;
+  var len=parseInt(hex.substr(w*64,64),16);
+  if(!len||len>70000)return"";
+  var bytes=hex.substr((w+1)*64,len*2),arr=new Uint8Array(len);
+  for(var i=0;i<len;i++)arr[i]=parseInt(bytes.substr(i*2,2),16);
+  return new TextDecoder().decode(arr);
+ }catch(e){return""}
+}
+function parseTokenMetaLog(l){
+ try{
+  var hex=(l.data||"").replace(/^0x/,"");
+  var word=function(i){return hex.substr(i*64,64)};
+  return{
+   addr:"0x"+l.topics[1].slice(-40),
+   image:decodeAbiStringLong(l.data,parseInt(word(0),16)),
+   description:decodeAbiStringLong(l.data,parseInt(word(1),16)),
+   x:decodeAbiStringLong(l.data,parseInt(word(2),16)),
+   website:decodeAbiStringLong(l.data,parseInt(word(3),16)),
+   telegram:decodeAbiStringLong(l.data,parseInt(word(4),16)),
+   block:parseInt(l.blockNumber,16),logIndex:parseInt(l.logIndex||"0x0",16)
+  };
+ }catch(e){return null}
+}
+function applyTokenMetaLogs(logs){
+ if(!logs||!logs.length)return false;
+ logs.sort(function(a,b){return (a.block-b.block)||(a.logIndex-b.logIndex)});
+ var changed=false;
+ logs.forEach(function(m){
+  var k=m.addr.toLowerCase(),cur=crozaMetaCache[k];
+  if(cur&&cur.metaBlock&&cur.metaBlock>m.block)return; /* keep the newest edit */
+  crozaMetaCache[k]={image:m.image||"",description:m.description||"",x:m.x||"",website:m.website||"",telegram:m.telegram||"",updatedAt:(cur&&cur.updatedAt)||0,metaBlock:m.block};
+  changed=true;
+ });
+ if(changed){
+  try{localStorage.setItem("crozaMetaV1",JSON.stringify(crozaMetaCache))}catch(e){}
+  boardTokens().forEach(applyCrozaMeta);
+ }
+ return changed;
+}
+function routeFactoryLog(l,found,meta){
+ if(l.topics&&l.topics[0]===CROZA_TOKENMETA_TOPIC){var m=parseTokenMetaLog(l);if(m)meta.push(m)}
+ else{var it=parseLaunchedLog(l);if(it)found.push(it)}
 }
 function parseLaunchedLog(l){
  try{
@@ -14624,18 +14683,16 @@ function fetchFactoryLaunches(){
   if(!bn||bn<=cache.scannedTo)return cache.items;
   var chunks=[];
   for(var b=cache.scannedTo+1;b<=bn;b+=100)chunks.push([b,Math.min(b+99,bn)]);
-  var found=[],failed=[];
+  var found=[],metaLogs=[],failed=[];
   function runBatch(i){
    if(i>=chunks.length)return Promise.resolve();
    var slice=chunks.slice(i,i+4);
    return xlRpcBatch(slice.map(function(c){
-    return["eth_getLogs",[{address:CROZA_FACTORIES,topics:[CROZA_LAUNCHED_TOPIC],
+    return["eth_getLogs",[{address:CROZA_FACTORIES,topics:[[CROZA_LAUNCHED_TOPIC,CROZA_TOKENMETA_TOPIC]],
      fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]];
    })).then(function(out){
     out.forEach(function(x,idx){
-     if(x&&Array.isArray(x.result))x.result.forEach(function(l){
-      var it=parseLaunchedLog(l);if(it)found.push(it);
-     });
+     if(x&&Array.isArray(x.result))x.result.forEach(function(l){routeFactoryLog(l,found,metaLogs)});
      else failed.push(slice[idx]);
     });
    }).catch(function(){slice.forEach(function(c){failed.push(c)})})
@@ -14649,12 +14706,10 @@ function fetchFactoryLaunches(){
    function runRetry(i){
     if(i>=retry.length)return Promise.resolve();
     var c=retry[i];
-    return xlRpcBatch([["eth_getLogs",[{address:CROZA_FACTORIES,topics:[CROZA_LAUNCHED_TOPIC],
+    return xlRpcBatch([["eth_getLogs",[{address:CROZA_FACTORIES,topics:[[CROZA_LAUNCHED_TOPIC,CROZA_TOKENMETA_TOPIC]],
       fromBlock:"0x"+c[0].toString(16),toBlock:"0x"+c[1].toString(16)}]]])
      .then(function(out){
-      if(out[0]&&Array.isArray(out[0].result))out[0].result.forEach(function(l){
-       var it=parseLaunchedLog(l);if(it)found.push(it);
-      });else failed.push(c);
+      if(out[0]&&Array.isArray(out[0].result))out[0].result.forEach(function(l){routeFactoryLog(l,found,metaLogs)});else failed.push(c);
      }).catch(function(){failed.push(c)})
      .then(function(){
       return new Promise(function(r){setTimeout(r,800)}).then(function(){return runRetry(i+1)});
@@ -14662,6 +14717,7 @@ function fetchFactoryLaunches(){
    }
    return runRetry(0);
   }).then(function(){
+   applyTokenMetaLogs(metaLogs); /* v3 image/desc/links land before tokens render */
    var seen={};cache.items.forEach(function(it){seen[it.addr.toLowerCase()]=1});
    var fresh=found.filter(function(it){return !seen[it.addr.toLowerCase()]});
    var stamp=function(){
@@ -14690,9 +14746,9 @@ function factoryLaunchToken(it,okbPrice){
  return{name:cleanName(it.name,it.sym),sym:cleanSym(it.sym),addr:it.addr,kind:"croza",
   price:price,ch24:0,ch1:0,ch6:0,ch5m:0,vol24:0,liq:0,
   fdv:price>0?price*1e9:0,created:it.ts?new Date(it.ts*1000).toISOString():null,
-  img:(crozaMetaCache[it.addr.toLowerCase()]||{}).image||null,desc:(crozaMetaCache[it.addr.toLowerCase()]||{}).description||"",tx24:0,dex:"uniswap-v4-x-layer",holders:null,
+  img:(crozaMetaCache[it.addr.toLowerCase()]||{}).image||null,desc:(crozaMetaCache[it.addr.toLowerCase()]||{}).description||"",metaX:(crozaMetaCache[it.addr.toLowerCase()]||{}).x||"",metaWeb:(crozaMetaCache[it.addr.toLowerCase()]||{}).website||"",metaTg:(crozaMetaCache[it.addr.toLowerCase()]||{}).telegram||"",tx24:0,dex:"uniswap-v4-x-layer",holders:null,
   creator:it.creator,feeRecipient:it.creator,taxBps:it.taxBps,
-  taxPct:it.taxBps!=null?(it.taxBps/100):null,tokenId:it.tokenId,launchTx:it.tx,launchBlock:it.block||0,factory:it.factory||CROZA_FACTORY_V1,locker:it.locker||crozaLockerFor(it.factory)};
+  taxPct:it.taxBps!=null?(it.taxBps/100):null,tokenId:it.tokenId,launchTx:it.tx,launchBlock:it.block||0,factory:it.factory||CROZA_FACTORY_V1,locker:(crozaIsV3(it.factory)&&CROZA_LOCKER_V3)?CROZA_LOCKER_V3:(it.locker||crozaLockerFor(it.factory))};
 }
 function fetchFeed(){
  var gen=++feedGen;feedLoading=true;renderTradeSelect();fetchOkbUsd();
@@ -15352,7 +15408,7 @@ function openToken(addr,keepHash){
    +(isNotOfficialCroza(t)?'<br><b>⚠ Not official</b> · this $CROZA is not the official Croza token — no official $CROZA contract has been announced yet.':'')
    +'<br><b>Status</b> · live in its OKB pool · LP locked (one-sided, no withdraw)'
    +'<br><b>Creator</b> · '+(t.creator?esc(shortAddr(t.creator)):"—")
-   +'<div class="claimRow"><div class="claimMeta"><b>Claim fees</b><br><small>Only the creator wallet or the Croza fee wallet can claim. '+(t.factory&&t.factory.toLowerCase()===CROZA_FACTORY_V2_ADDR.toLowerCase()?"Claim pays OKB only.":"")+' You only pay gas.</small></div>'
+   +'<div class="claimRow"><div class="claimMeta"><b>Claim fees</b><br><small>Only the creator wallet or the Croza fee wallet can claim. '+((crozaIsV3(t.factory)||(t.factory&&t.factory.toLowerCase()===CROZA_FACTORY_V2_ADDR.toLowerCase()))?"Claim pays OKB only.":"")+' You only pay gas.</small></div>'
    +(walletAddr&&!claimAllowed(t)
      ?'<button class="smallBtn" id="claimFeesBtn" type="button" disabled>Creator / Croza only</button>'
      :'<button class="smallBtn solid" id="claimFeesBtn" type="button">Claim fees</button>')+'</div>'
@@ -15463,7 +15519,7 @@ function openToken(addr,keepHash){
  var csm=$("#coinSaveMeta");
  if(csm)csm.addEventListener("click",function(){
   var m=crozaMetaCache[t.addr.toLowerCase()]||{};
-  saveTokenMeta(t.addr,{image:coinImgData||m.image||"",description:t.desc||m.description||"",x:t.metaX||m.x||"",website:t.metaWeb||m.website||"",telegram:t.metaTg||m.telegram||""},$("#coinMetaStatus"),csm)
+  saveTokenMeta(t.addr,{image:coinImgData||m.image||"",description:t.desc||m.description||"",x:t.metaX||m.x||"",website:t.metaWeb||m.website||"",telegram:t.metaTg||m.telegram||"",factory:t.factory},$("#coinMetaStatus"),csm)
    .then(function(ok){if(ok)setTimeout(function(){openToken(t.addr,true)},800)});
  });
  $$("#detailTfTabs .tab").forEach(function(c){c.addEventListener("click",function(){
@@ -15525,7 +15581,7 @@ $("#lnImg").addEventListener("change",function(){
  if(f&&f.size>5*1024*1024){this.value="";img.style.display="none";$("#lnImgTxt").textContent="Add image";toast("image is over 5 MB — pick a smaller square image 🌧️");return}
  if(f){img.src=URL.createObjectURL(f);img.style.display="block";$("#lnImgTxt").textContent="Change image";
   compressLaunchImage(f).then(function(d){pendingLaunchImage=d;
-   toast(d?"image ready — saved on-chain right after launch ☁️":"image too detailed to store on-chain — pick a simpler square image 🌧️")});}
+   toast(d?"image ready — saved on-chain with your launch ☁️":"image too detailed to store on-chain — pick a simpler square image 🌧️")});}
  else{img.style.display="none";$("#lnImgTxt").textContent="Add image";pendingLaunchImage=""}
 });
 launchSummary();
@@ -16738,14 +16794,15 @@ var CROZA_FACTORY_HARDCODED="0x052ad9e80b2d3191080598c2b5E047ace82Ada6B";
 var CROZA_FACTORY=CROZA_FACTORY_HARDCODED;
 var CROZA_FACTORY_V2_HARDCODED="0xF7aC70d6Bb714b887C07B156ee8a7a8390A551A1";
 var CROZA_FACTORY_V2=CROZA_FACTORY_V2_HARDCODED;
-var CROZA_LAUNCH_FACTORY=CROZA_FACTORY_V2; /* new launches go to v2 */
-try{var _lf2=localStorage.getItem("crozaFactoryV2");if(!CROZA_FACTORY_V2&&_lf2&&/^0x[a-fA-F0-9]{40}$/.test(_lf2))CROZA_FACTORY_V2=_lf2}catch(e){}
+var CROZA_LAUNCH_FACTORY=CROZA_FACTORY_V3||CROZA_FACTORY_V2; /* v3 once deployed: image+links in the launch tx, one sign */
+function crozaLaunchIsV3(){return !!CROZA_FACTORY_V3&&CROZA_LAUNCH_FACTORY.toLowerCase()===CROZA_FACTORY_V3.toLowerCase()}
 try{var _lf=localStorage.getItem("crozaFactory");if(!CROZA_FACTORY&&_lf&&/^0x[a-fA-F0-9]{40}$/.test(_lf))CROZA_FACTORY=_lf}catch(e){}
 var CROZA_FEE_WALLET="0xf5aec6c545fbbb2fb45b1954206451c0d4876a82";
 var CROZA_DEPLOY_OWNERS=["0x892a9a839af10940955402686afc23fa730c5e95","0xf5aec6c545fbbb2fb45b1954206451c0d4876a82"];
-/* Factory+Locker creation bytecode + constructor args (fee wallet above,
-   launchFee locked at 0), exactly as previewed 31 Dec 2026. Value sent: 0 OKB. */
-var CROZA_FACTORY_DEPLOY_DATA="0x60c080604052346101135760208161398d803803809161001f828561015d565b83398101031261011357516001600160a01b0381169081810361011357811561012b5760a05260405190611cfc8083016001600160401b03811184821017610117576040928492611c91843973cf1eafc6928dc385a342e7c6491d371d2871458b825260208201520301905ff080156101085760808190526001600160a01b0316803b15610113575f8091602460405180948193630b768f0160e31b83523060048401525af18015610108576100f8575b604051611b10908161018182396080518181816101c801526107c9015260a05181610e7c0152f35b5f6101029161015d565b5f6100d0565b6040513d5f823e3d90fd5b5f80fd5b634e487b7160e01b5f52604160045260245ffd5b60405162461bcd60e51b815260206004820152600a602482015269199959481dd85b1b195d60b21b6044820152606490fd5b601f909101601f19168101906001600160401b038211908210176101175760405256fe60a0806040526004361015610012575f80fd5b5f905f3560e01c9081630c480b3f14610ed9575080631bea83fe14610eab57806321d0475714610e67578063239f3af714610e4a578063255b192314610e135780632861c7d114610def5780633260f6ad146104a757806340765d651461023a57806346ca626b1461048b57806347377d921461046d57806362308e851461043e5780636afdd850146104145780636c46c5b8146103f8578063773c02d4146103c0578063a3d69c9514610257578063b6a488731461023a578063c50497ae14610213578063cf3cf573146101f7578063d7b96d4e146101b2578063dea5c2e014610171578063e88791db14610155578063f4116796146101395763ffa1ad741461011b575f80fd5b34610136578060031936011261013657602060405160028152f35b80fd5b50346101365780600319360112610136576020604051601e8152f35b5034610136578060031936011261013657602060405160648152f35b5034610136576020366003190112610136576020906001600160a01b03610196610f2d565b16815260018252604060018060a01b0391205416604051908152f35b50346101365780600319360112610136576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b5034610136578060031936011261013657602090604051908152f35b503461013657806003193601126101365760206040516b033b2e3c9fd0803ce80000008152f35b503461013657806003193601126101365760206040516103e88152f35b503461013657608036600319011261013657610271610f2d565b60443567ffffffffffffffff81116103bc57610291903690600401610eff565b9260643567ffffffffffffffff81116103b85760209485926102ba610334933690600401610eff565b949092610303610a44946102f5604051996102d78689018c610f6f565b878b52858b01976110978939604051998a9387850196309388610fb1565b03601f198101885287610f6f565b604051958694838601985180918a5e85019083820190858252519283915e010190815203601f198101835282610f6f565b519020604080516001600160a01b03909316848401908152602435602082015291929061036e90829084015b03601f198101835282610f6f565b519020604051918383019160ff60f81b83523060601b602185015260358401526055830152605582526103a2607583610f6f565b905190206040516001600160a01b039091168152f35b5080fd5b8280fd5b5034610136576020366003190112610136576020906040906001600160a01b036103e8610f2d565b1681528083522054604051908152f35b5034610136578060031936011261013657602060405160468152f35b503461013657806003193601126101365760206040516e22d473030f116ddee9f6b43ac78ba38152f35b5034610136578060031936011261013657602060405173360e68faccca8ca495c1b759fd9eee466db9fb328152f35b503461013657806003193601126101365760206040516201ce808152f35b5034610136578060031936011261013657602060405160c88152f35b5060a0366003190112610c715760043567ffffffffffffffff8111610c71576104d4903690600401610eff565b9060243567ffffffffffffffff8111610c71576104f5903690600401610eff565b604435939161ffff851691828603610c71576064356001600160a01b038116808203610c71576103e88511610db1576103e83410610d7c57610d76575033945b604080513360208201908152608435928201929092526105588160608101610360565b519020604051610a448082019082821067ffffffffffffffff831117610d3457829161058e91611097843986888b883094610fb1565b03905ff58015610c665760018060a01b031696875f525f60205260405f2054610d48576105ba90610f43565b946040519560a087019087821067ffffffffffffffff831117610d345762ffffff916040525f885289602089015216604087015260c860608701525f608087015260405163313b65df60e11b81526106156004820188610ffe565b6d115d3312307d86f899dc488db7f960a482015260208160c4815f73360e68faccca8ca495c1b759fd9eee466db9fb325af18015610c6657610cfb575b5060405163095ea7b360e01b81526e22d473030f116ddee9f6b43ac78ba360048201526b033b2e3c9fd0803ce800000060248201526020816044815f8d5af1908115610c66575f91610cc0575b5015610c8957610258420195864211610c75576e22d473030f116ddee9f6b43ac78ba33b15610c71576040516387517c4560e01b8152600481018a905273cf1eafc6928dc385a342e7c6491d371d2871458b60248201526b033b2e3c9fd0803ce8000000604482015265ffffffffffff881660648201525f81608481836e22d473030f116ddee9f6b43ac78ba35af18015610c6657610c51575b50604051631d5e528f60e21b81529960208b60048173cf1eafc6928dc385a342e7c6491d371d2871458b5afa9a8b15610c4457819b610c0c575b50604051600160f91b6020820152600d60f81b60218201526002815261079a602282610f6f565b606098604051916107ab8b84610f6f565b60028352835b601f198c018110610bfc5750602060808190526040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316949161036091610874916108059082610f6f565b87815260405192839161081c60805184018c610ffe565b6201ce8060c08401526202904060e08401526933fdf5b6a00fbd8fbd7e6101008401526103e86101208401526b033b2e3c9fd0803ce800000061014084015288610160840152610180808401526101a0830190611041565b61087d82611065565b5261088781611065565b508d60405190866080518301526040820152604081526108a78d82610f6f565b6108b082611086565b526108ba81611086565b508b6108d56040519384926040608051850152830190611041565b818103601f19016040830152825180825260805193840193600582901b830181019289918101905b838310610bc8575050505061091b925003601f198101835282610f6f565b73cf1eafc6928dc385a342e7c6491d371d2871458b3b15610bc45761095e8491604051938492839263dd46508f60e01b8452604060048501526044840190611041565b90602483015203816103e873cf1eafc6928dc385a342e7c6491d371d2871458b5af18015610bb957908391610ba4575b508b90526080805183905260408084208e90558c8452905160019052822080546001600160a01b0319166001600160a01b03909b169a8b179055803b156103b857818b60848e838e9560405196879586946306122f7b60e11b86526004860152602485015260448401528d60648401525af18015610b9957918b98979593918d979593610b70575b506103e83411610aa8575b5091610a7b9160a07f57492103adc2c4c0284c98735623108fd4c52e4e965173ef9270739d6ec44509999a62ffffff6040610a899998970151166040519a8b9a8b526080518b015260408a015288015260a0870191610f91565b918483036080860152610f91565b0390a3604080516001600160a01b039290921682526020820192909252f35b91955093929196506103e7193401348111610b5c578180808093335af1903d15610b56573d9067ffffffffffffffff8211610b4257608051601f19601f8401160191610af76040519384610f6f565b82523d91608051013e5b15610b1357909194899389965f610a21565b60405162461bcd60e51b8152608051600482015260066024820152651c99599d5b9960d21b6044820152606490fd5b634e487b7160e01b81526041600452602490fd5b50610b01565b634e487b7160e01b82526011600452602482fd5b81939597508192949698995090610b8691610f6f565b610136579189969593918b95935f610a16565b6040513d84823e3d90fd5b81610bae91610f6f565b6103b857815f61098e565b6040513d85823e3d90fd5b8380fd5b9193600191939550610be490601f198482030185528751611041565b956080510192608051019301909286949295936108fd565b808c6020809387010152016107b1565b909a506020813d602011610c3c575b81610c2860209383610f6f565b81010312610c385751995f610773565b8a80fd5b3d9150610c1b565b50604051903d90823e3d90fd5b610c5e919a505f90610f6f565b5f985f610739565b6040513d5f823e3d90fd5b5f80fd5b634e487b7160e01b5f52601160045260245ffd5b60405162461bcd60e51b815260206004820152600f60248201526e30b8383937bb32903832b936b4ba1960891b6044820152606490fd5b90506020813d602011610cf3575b81610cdb60209383610f6f565b81010312610c7157518015158103610c71575f61069f565b3d9150610cce565b6020813d602011610d2c575b81610d1460209383610f6f565b81010312610c7157518060020b810315610652575f80fd5b3d9150610d07565b634e487b7160e01b5f52604160045260245ffd5b60405162461bcd60e51b815260206004820152600660248201526565786973747360d01b6044820152606490fd5b94610535565b60405162461bcd60e51b815260206004820152600d60248201526c3730ba34bb3290313ab33332b960991b6044820152606490fd5b60405162461bcd60e51b81526020600482015260166024820152756164646974696f6e616c20746178206d61782031302560501b6044820152606490fd5b34610c71575f366003190112610c715760206040516933fdf5b6a00fbd8fbd7e8152f35b34610c71576020366003190112610c715760043561ffff81168103610c7157610e3d602091610f43565b62ffffff60405191168152f35b34610c71575f366003190112610c71576020604051620290408152f35b34610c71575f366003190112610c71576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b34610c71575f366003190112610c7157602060405173cf1eafc6928dc385a342e7c6491d371d2871458b8152f35b34610c71575f366003190112610c7157806d115d3312307d86f899dc488db7f960209252f35b9181601f84011215610c715782359167ffffffffffffffff8311610c715760208381860195010111610c7157565b600435906001600160a01b0382168203610c7157565b61ffff16606481029080820460641490151715610c7557612710018061271011610c755762ffffff1690565b90601f8019910116810190811067ffffffffffffffff821117610d3457604052565b908060209392818452848401375f828201840152601f01601f1916010190565b93610fce60609492610fdc94989798608088526080880191610f91565b918583036020870152610f91565b6b033b2e3c9fd0803ce800000060408401526001600160a01b03909416910152565b80516001600160a01b03908116835260208083015182169084015260408083015162ffffff169084015260608083015160020b9084015260809182015116910152565b805180835260209291819084018484015e5f828201840152601f01601f1916010190565b8051156110725760200190565b634e487b7160e01b5f52603260045260245ffd5b805160011015611072576040019056fe60806040523461037157610a448038038061001981610375565b9283398101906080818303126103715780516001600160401b038111610371578261004591830161039a565b602082015190926001600160401b0382116103715761006591830161039a565b60408201516060909201516001600160a01b0381169291908390036103715783516001600160401b038111610285575f54600181811c91168015610367575b602082101461026757601f8111610305575b50602094601f82116001146102a4579481929394955f92610299575b50508160011b915f199060031b1c1916175f555b8051906001600160401b03821161028557600154600181811c9116801561027b575b602082101461026757601f8111610204575b50602090601f831160011461018d5792825f80516020610a24833981519152936020935f968792610182575b50508160011b9186199060031b1c1916176001555b8060025584845260038252806040852055604051908152a360405161063890816103ec8239f35b015190505f80610146565b90601f1983169160015f52815f20925f5b8181106101ec5750936020935f9693600193835f80516020610a2483398151915298106101d4575b505050811b0160015561015b565b0151871960f88460031b161c191690555f80806101c6565b9293602060018192878601518155019501930161019e565b60015f527fb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf6601f840160051c8101916020851061025d575b601f0160051c01905b818110610252575061011a565b5f8155600101610245565b909150819061023c565b634e487b7160e01b5f52602260045260245ffd5b90607f1690610108565b634e487b7160e01b5f52604160045260245ffd5b015190505f806100d2565b601f198216955f8052805f20915f5b8881106102ed575083600195969798106102d5575b505050811b015f556100e6565b01515f1960f88460031b161c191690555f80806102c8565b919260206001819286850151815501940192016102b3565b5f80527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563601f830160051c8101916020841061035d575b601f0160051c01905b81811061035257506100b6565b5f8155600101610345565b909150819061033c565b90607f16906100a4565b5f80fd5b6040519190601f01601f191682016001600160401b0381118382101761028557604052565b81601f82011215610371578051906001600160401b038211610285576103c9601f8301601f1916602001610375565b928284526020838301011161037157815f9260208093018386015e830101529056fe60806040526004361015610011575f80fd5b5f3560e01c806306fdde03146103cb578063095ea7b31461035257806318160ddd1461033557806323b872dd14610272578063313ce5671461025757806370a082311461021f57806395d89b4114610101578063a9059cbb146100d05763dd62ed3e1461007c575f80fd5b346100cc5760403660031901126100cc576100956104c7565b61009d6104dd565b6001600160a01b039182165f908152600460209081526040808320949093168252928352819020549051908152f35b5f80fd5b346100cc5760403660031901126100cc576100f66100ec6104c7565b6024359033610514565b602060405160018152f35b346100cc575f3660031901126100cc576040515f6001548060011c90600181168015610215575b602083108114610201578285529081156101e5575060011461018f575b50819003601f01601f191681019067ffffffffffffffff82118183101761017b5760408290528190610177908261049d565b0390f35b634e487b7160e01b5f52604160045260245ffd5b60015f9081529091507fb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf65b8282106101cf57506020915082010182610145565b60018160209254838588010152019101906101ba565b90506020925060ff191682840152151560051b82010182610145565b634e487b7160e01b5f52602260045260245ffd5b91607f1691610128565b346100cc5760203660031901126100cc576001600160a01b036102406104c7565b165f526003602052602060405f2054604051908152f35b346100cc575f3660031901126100cc57602060405160128152f35b346100cc5760603660031901126100cc5761028b6104c7565b6102936104dd565b6001600160a01b0382165f818152600460209081526040808320338452909152902054926044359291600185016102d0575b506100f69350610514565b838510610304576102e4846100f6966104f3565b5f91825260046020908152604080842033855290915290912055846102c5565b60405162461bcd60e51b8152602060048201526009602482015268616c6c6f77616e636560b81b6044820152606490fd5b346100cc575f3660031901126100cc576020600254604051908152f35b346100cc5760403660031901126100cc5761036b6104c7565b335f8181526004602090815260408083206001600160a01b03909516808452948252918290206024359081905591519182527f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b92591a3602060405160018152f35b346100cc575f3660031901126100cc576040515f80548060011c90600181168015610493575b602083108114610201578285529081156101e5575060011461043f5750819003601f01601f191681019067ffffffffffffffff82118183101761017b5760408290528190610177908261049d565b5f8080529091507f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5635b82821061047d57506020915082010182610145565b6001816020925483858801015201910190610468565b91607f16916103f1565b602060409281835280519182918282860152018484015e5f828201840152601f01601f1916010190565b600435906001600160a01b03821682036100cc57565b602435906001600160a01b03821682036100cc57565b9190820391821161050057565b634e487b7160e01b5f52601160045260245ffd5b6001600160a01b03909116919082156105d35760018060a01b031690815f5260036020528060405f2054106105a457815f52600360205260405f2061055a8282546104f3565b9055825f52600360205260405f20805491808301809311610500577fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef9260209255604051908152a3565b60405162461bcd60e51b815260206004820152600760248201526662616c616e636560c81b6044820152606490fd5b60405162461bcd60e51b81526020600482015260076024820152667a65726f20746f60c81b6044820152606490fdfea264697066735822122027ac859691ae6a78b15d3b985433d30b839dbd0f65c2ef72224d42a7e53b79e064736f6c634300081a0033ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3efa26469706673582212206a8f3b69bfb6b617d8fc6c24853fb20ea5f8dce216332cdb3c0710a30f90038b64736f6c634300081a003360c034609957601f611cfc38819003918201601f19168301916001600160401b03831184841017609d578084926040948552833981010312609957604b602060458360b1565b920160b1565b6001600160a01b0390911660805260a052604051611c3790816100c5823960805181818161027201528181610b4f01526111eb015260a0518181816103c8015281816110f001526113350152f35b5f80fd5b634e487b7160e01b5f52604160045260245ffd5b51906001600160a01b038216820360995756fe608080604052600436101561001c575b50361561001a575f80fd5b005b5f905f3560e01c9081630c245ef6146113d557508063150b7a021461136457806321d0475714611320578063302cdc4a1461130457806346ca626b146112e95780635bb478081461127157806362308e85146112435780636afdd8501461121a578063791b98bc146111d65780637b443a761461117757806385cf13de14611145578063c45a01551461111e578063cb8ea28414610993578063ce3f865f14610121578063e8dd7fc3146100f25763f5a1487a0361000f57346100ef57806003193601126100ef57602060405160018152f35b80fd5b50346100ef57806003193601126100ef576020604051731cd182c94fcf42277b80dbb9060f88024809e61e8152f35b50346100ef5760203660031901126100ef5760043580825260016020526040822060016040519161015183611592565b818060a01b0381541683520154906020810160018060a01b038316815261019360ff604084019461ffff8160a01c16865260b01c16151580606085015261168a565b604051600160f81b6020820152601160f81b60218201526002815291476101bb6022856115fa565b6101c36116c8565b9360209461020a6102186040516101da89826115fa565b8b81526040519283918c8b8401528d60408401528d60608401528d608084015260a08084015260c0830190611776565b03601f1981018352826115fa565b6102218261179a565b5261022b8161179a565b5060018060a01b03845116604051908a888301526040820152306060820152606081526102596080826115fa565b610262826117bb565b5261026c816117bb565b506040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03169290916102af91839161020a918a8401611833565b61025842019182421161097f5790818a923b15610813576102f2839291839260405194858094819363dd46508f60e01b8352604060048401526044830190611776565b89602483015203925af180156109745761095f575b505082516040516370a0823160e01b815230600482015293908690859060249082906001600160a01b03165afa938415610954578994610921575b50838061040d575b505050916080939161271061038561037f61ffff6103775f80516020611be28339815191529a9847611858565b97511661164d565b8661161c565b049182806103f1575b905084116103b9575b6103a18285611858565b9260405194855284015260408301526060820152a280f35b6103ec6103c68386611858565b7f0000000000000000000000000000000000000000000000000000000000000000611a14565b610397565b905161040691906001600160a01b0316611a14565b5f8261038e565b61041790826118a8565b801580159061091a575b156108eb5747916001600160801b03861115806108da575b156108a2578a8860018060a01b0383511660446040518094819363095ea7b360e01b83526e22d473030f116ddee9f6b43ac78ba360048401528c60248401525af1908115610897578c9161085d575b50156108265780518b9291906001600160a01b03166e22d473030f116ddee9f6b43ac78ba33b15610822576040516387517c4560e01b81526004810191909152731cd182c94fcf42277b80dbb9060f88024809e61e60248201526001600160a01b038816604482015265ffffffffffff861660648201528381608481836e22d473030f116ddee9f6b43ac78ba35af19081156108175784916107fe575b5050604051600360f91b8a820152600360fa1b6021820152600f60f81b602282015260038152916105576023846115fa565b61055f611702565b9161056981611a90565b61060f8c61020a8c896001600160801b036040519261058886856115fa565b82845260405197610598896115c2565b885281868901918483528160408b019116815260608a0192828d16845260808b0195865260a08b019687526105db6040519b8a8d9b8c015260408b019051611865565b51151560e0890152511661010087015251166101208501525161014084015251610140610160840152610180830190611776565b6106188461179a565b526106228361179a565b5051604080516001600160a01b039092168c8301908152602081018b905261064c9183910161020a565b610655836117bb565b5261065f826117bb565b5061068560405180928c8201908d60408301925f8152015203601f1981018352826115fa565b61068e826117cb565b52610698816117cb565b506106b66106a461173c565b9261020a6040519384928d8401611833565b6106bf8261179a565b526106c98161179a565b50731cd182c94fcf42277b80dbb9060f88024809e61e3b156107fa57604051630d64d59360e21b81526060600482015260016064820152600160fc1b608482015260a06024820152938291859182916107269060a48401906117db565b906044830152038183731cd182c94fcf42277b80dbb9060f88024809e61e5af19283156107ed5789936107c4575b505061038561037f61ffff6103775f80516020611be28339815191529a989660809a98967ff8cfc1c15ead481ffc3a2df6126e88c84a6730799e332fcfe2dbc386373d517160406107a86127109947611858565b8151908b82528d820152a25b96989a505050508294965061034a565b819298969497959350906107d7916115fa565b6107e95791939092948690885f610754565b8780fd5b50604051903d90823e3d90fd5b5080fd5b81610808916115fa565b61081357825f610525565b8280fd5b6040513d86823e3d90fd5b8380fd5b60405162461bcd60e51b815260048101899052600f60248201526e30b8383937bb32903832b936b4ba1960891b6044820152606490fd5b90508881813d8311610890575b61087481836115fa565b8101031261088c5751801515810361088c575f610488565b8b80fd5b503d61086a565b6040513d8e823e3d90fd5b60405162461bcd60e51b815260048101899052601060248201526f616d6f756e7420746f6f206c6172676560801b6044820152606490fd5b506001600160801b03821115610439565b5050506080939150915f80516020611be2833981519152949261271061038561037f61ffff6103778c956107b4565b5089610421565b9093508581813d831161094d575b61093981836115fa565b810103126109495751925f610342565b8880fd5b503d61092f565b6040513d8b823e3d90fd5b81610969916115fa565b6107e957875f610307565b6040513d84823e3d90fd5b634e487b7160e01b8a52601160045260248afd5b503461109a57604036600319011261109a57600435602435815f52600160205260405f20610a0860606001604051936109cb85611592565b818060a01b03815416855201549260ff602082019460018060a01b038116865261ffff8160a01c16604084015260b01c161515918291015261168a565b516001600160a01b0316331480156110ec575b156110b257815f52600160205260405f20600160405191610a3b83611592565b818060a01b038154168352015491602082019060018060a01b0384168252610a7e60ff604085019561ffff8160a01c16875260b01c16151580606086015261168a565b604051600160f81b6020820152601160f81b6021820152600281524790610aa66022826115fa565b610aae6116c8565b9460209561020a610af5604051610ac58a826115fa565b5f81526040519283918d8c8401525f60408401525f60608401525f608084015260a08084015260c0830190611776565b610afe8261179a565b52610b088161179a565b5060018060a01b03825116604051905f89830152604082015230606082015260608152610b366080826115fa565b610b3f826117bb565b52610b49816117bb565b506040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316939091610b8c91839161020a918b8401611833565b61025842019283421161109e57803b1561109a57610bcc5f9291839260405194858094819363dd46508f60e01b8352604060048401526044830190611776565b89602483015203925af1801561108f5761107a575b5080516040516370a0823160e01b8152306004820152908790829060249082906001600160a01b03165afa90811561106f578a9161103e575b50809481610c51575b50505050916080939161271061038561037f61ffff6103775f80516020611be28339815191529a9847611858565b5f19811491821561103757610c679150836118a8565b905b81159081159161102e575b5015610fff5747916001600160801b0386111580610fee575b156108a2578a8860018060a01b0383511660446040518094819363095ea7b360e01b83526e22d473030f116ddee9f6b43ac78ba360048401528c60248401525af1908115610897578c91610fb8575b50156108265780518b9291906001600160a01b03166e22d473030f116ddee9f6b43ac78ba33b15610822576040516387517c4560e01b81526004810191909152731cd182c94fcf42277b80dbb9060f88024809e61e60248201526001600160a01b038816604482015265ffffffffffff861660648201528381608481836e22d473030f116ddee9f6b43ac78ba35af1908115610817578491610fa3575b5050604051600360f91b8a820152600360fa1b6021820152600f60f81b60228201526003815291610dab6023846115fa565b610db3611702565b91610dbd81611a90565b610ddc8c61020a8c896001600160801b036040519261058886856115fa565b610de58461179a565b52610def8361179a565b5051604080516001600160a01b039092168c8301908152602081018b9052610e199183910161020a565b610e22836117bb565b52610e2c826117bb565b50610e5260405180928c8201908d60408301925f8152015203601f1981018352826115fa565b610e5b826117cb565b52610e65816117cb565b50610e716106a461173c565b610e7a8261179a565b52610e848161179a565b50731cd182c94fcf42277b80dbb9060f88024809e61e3b156107fa57604051630d64d59360e21b81526060600482015260016064820152600160fc1b608482015260a0602482015293829185918291610ee19060a48401906117db565b906044830152038183731cd182c94fcf42277b80dbb9060f88024809e61e5af19283156107ed578993610f7e575b505061038561037f61ffff6103775f80516020611be28339815191529a989660809a98967ff8cfc1c15ead481ffc3a2df6126e88c84a6730799e332fcfe2dbc386373d51716040610f636127109947611858565b8151908b82528d820152a25b96989a50505083959750610c23565b81929896949795935090610f91916115fa565b6107e95791939092948690885f610f0f565b81610fad916115fa565b61081357825f610d79565b90508881813d8311610fe7575b610fcf81836115fa565b8101031261088c5751801515810361088c575f610cdc565b503d610fc5565b506001600160801b03821115610c8d565b5050506080939150915f80516020611be2833981519152949261271061038561037f61ffff6103778c95610f6f565b9050155f610c74565b5090610c69565b90508681813d8311611068575b61105581836115fa565b8101031261106457515f610c1a565b8980fd5b503d61104b565b6040513d8c823e3d90fd5b6110879199505f906115fa565b5f975f610be1565b6040513d5f823e3d90fd5b5f80fd5b634e487b7160e01b5f52601160045260245ffd5b60405162461bcd60e51b815260206004820152601260248201527163726561746f722f63726f7a61206f6e6c7960701b6044820152606490fd5b50337f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031614610a1b565b3461109a575f36600319011261109a575f546040516001600160a01b039091168152602090f35b3461109a57602036600319011261109a5760043561ffff8116810361109a5761116f60209161164d565b604051908152f35b3461109a57602036600319011261109a576004355f526001602052608060405f2060ff6001808060a01b0383541692015460405192835260018060a01b038116602084015261ffff8160a01c16604084015260b01c1615156060820152f35b3461109a575f36600319011261109a576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b3461109a575f36600319011261109a5760206040516e22d473030f116ddee9f6b43ac78ba38152f35b3461109a575f36600319011261109a57602060405173360e68faccca8ca495c1b759fd9eee466db9fb328152f35b3461109a57602036600319011261109a5761128a61157c565b5f54906001600160a01b0382166112b6576001600160a01b03166001600160a01b031991909116175f55005b60405162461bcd60e51b815260206004820152600b60248201526a199858dd1bdc9e481cd95d60aa1b6044820152606490fd5b3461109a575f36600319011261109a57602060405160c88152f35b3461109a575f36600319011261109a5760206040516123288152f35b3461109a575f36600319011261109a576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b3461109a57608036600319011261109a5761137d61157c565b50611386611566565b5060643567ffffffffffffffff811161109a573660238201121561109a57806004013567ffffffffffffffff811161109a573691016024011161109a57604051630a85bd0160e11b8152602090f35b3461109a57608036600319011261109a576004356113f1611566565b916044356001600160a01b038116919082900361109a576064359061ffff821680920361109a575f546001600160a01b031633036115355750825f52600160205260ff600160405f20015460b01c16611503577ff00eb898eeafc70388ca5f548ead959835fc681a30ae580f65d7e10d81df50189160409182519561147587611592565b6001600160a01b039081168088526020808901858152868a01858152600160608c018181525f8c81528286528a90209c518d546001600160a01b031916908816178d5592519b018054915192516001600160b81b03199092169b9095169a909a1760a09190911b61ffff60a01b161798151560b01b60ff60b01b1698909817909155835192835295820152a3005b60405162461bcd60e51b815260206004820152600a6024820152691c9959da5cdd195c995960b21b6044820152606490fd5b62461bcd60e51b815260206004820152600c60248201526b6f6e6c7920666163746f727960a01b6044820152606490fd5b602435906001600160a01b038216820361109a57565b600435906001600160a01b038216820361109a57565b6080810190811067ffffffffffffffff8211176115ae57604052565b634e487b7160e01b5f52604160045260245ffd5b60c0810190811067ffffffffffffffff8211176115ae57604052565b60a0810190811067ffffffffffffffff8211176115ae57604052565b90601f8019910116810190811067ffffffffffffffff8211176115ae57604052565b8181029291811591840414171561109e57565b8115611639570490565b634e487b7160e01b5f52601260045260245ffd5b61ffff1680604601908160461161109e57612710820291808304612710149015171561109e576064018060641161109e576116879161162f565b90565b1561169157565b60405162461bcd60e51b815260206004820152600f60248201526e1d5b9adb9bdddb881d1bdad95b9259608a1b6044820152606490fd5b604051606091906116d983826115fa565b6002815291601f1901825f5b8281106116f157505050565b8060606020809385010152016116e5565b6040516080919061171383826115fa565b6003815291601f1901825f5b82811061172b57505050565b80606060208093850101520161171f565b6040805190919061174d83826115fa565b6001815291601f1901825f5b82811061176557505050565b806060602080938501015201611759565b805180835260209291819084018484015e5f828201840152601f01601f1916010190565b8051156117a75760200190565b634e487b7160e01b5f52603260045260245ffd5b8051600110156117a75760400190565b8051600210156117a75760600190565b9080602083519182815201916020808360051b8301019401925f915b83831061180657505050505090565b9091929394602080611824600193601f198682030187528951611776565b970193019301919392906117f7565b909161184a61168793604084526040840190611776565b9160208184039101526117db565b9190820391821161109e57565b80516001600160a01b03908116835260208083015182169084015260408083015162ffffff169084015260608083015160020b9084015260809182015116910152565b906118b282611a90565b6040516118c3602082018093611865565b60a081526118d260c0826115fa565b5190206040516020810191825260066040820152604081526118f56060826115fa565b51902060405190631e2eaeaf60e01b8252600482015260208160248173360e68faccca8ca495c1b759fd9eee466db9fb325afa90811561108f575f916119e2575b506001600160a01b031690811580156119d4575b6119cd576119676040916119618461ffff9561161c565b90611b19565b9201511660648102908082046064149015171561109e5780612710016127101161109e5761270f1990620f4240030190620f4240821161109e57620f4240916119af9161161c565b04612328810290808204612328149015171561109e57612710900490565b5050505f90565b50600160781b82101561194a565b90506020813d602011611a0c575b816119fd602093836115fa565b8101031261109a57515f611936565b3d91506119f0565b5f80809381935af13d15611a8b573d67ffffffffffffffff81116115ae5760405190611a4a601f8201601f1916602001836115fa565b81525f60203d92013e5b15611a5b57565b60405162461bcd60e51b81526020600482015260086024820152671bdad8881cd95b9960c21b6044820152606490fd5b611a54565b5f6080604051611a9f816115de565b828152826020820152826040820152826060820152015261ffff604060018060a01b038351169201511660648102908082046064149015171561109e5761271001806127101161109e5762ffffff9060405192611afb846115de565b5f8452602084015216604082015260c860608201525f608082015290565b9060c082901b905f19600160c01b840992828085109403938085039414611bd55783821115611b9e578190600160c01b9009600182190182168092046002816003021880820260020302808202600203028082026002030280820260020302808202600203028091026002030293600183805f03040190848311900302920304170290565b60405162461bcd60e51b815260206004820152600f60248201526e6d756c446976206f766572666c6f7760881b6044820152606490fd5b5090611687925061162f56fea6058cf42e083ccff63920edc5d0c029caddc99bd6988fbe58cb8d1a52f4d097a2646970667358221220984f67df5d23ba4d7125c9d1621d568e207139bcec14c9817841d4cc55b4a1be64736f6c634300081a0033000000000000000000000000f5aec6c545fbbb2fb45b1954206451c0d4876a82";
+/* Factory v3 + Locker v3 creation bytecode + constructor args (fee wallet
+   above, launchFee locked at 0), exactly as previewed 31 Dec 2026
+   (deploy-preview-v3.json). Value sent: 0 OKB. */
+var CROZA_FACTORY_DEPLOY_DATA="0x60c0806040523461012857602081613e2d803803809161001f8285610172565b83398101031261012857516001600160a01b038116908181036101285781156101405760a05260405190611cfc8083016001600160401b0381118482101761012c576040928492612131843973cf1eafc6928dc385a342e7c6491d371d2871458b825260208201520301905ff0801561011d5760808190526001600160a01b0316803b15610128575f8091602460405180948193630b768f0160e31b83523060048401525af1801561011d5761010d575b604051611f9b908161019682396080518181816101da01528181610f730152818161111b015261117a015260a05181818161048601526107440152f35b5f61011791610172565b5f6100d0565b6040513d5f823e3d90fd5b5f80fd5b634e487b7160e01b5f52604160045260245ffd5b60405162461bcd60e51b815260206004820152600a602482015269199959481dd85b1b195d60b21b6044820152606490fd5b601f909101601f19168101906001600160401b0382119082101761012c5760405256fe610160806040526004361015610013575f80fd5b5f3560e01c9081630c480b3f14610947575080631297df24146107a15780631bea83fe1461077357806321d047571461072f578063239f3af714610712578063255b1923146106db5780632861c7d1146106b75780633260f6ad1461062a57806340765d651461024957806346ca626b1461060f57806347377d92146105f257806362308e85146105c45780636afdd8501461059b5780636c46c5b814610580578063773c02d41461054957806390c8be70146103c5578063a3d69c9514610265578063b6a4887314610249578063c50497ae14610223578063cf3cf57314610209578063d7b96d4e146101c5578063dea5c2e014610185578063e88791db1461016a578063f41167961461014f5763ffa1ad7414610130575f80fd5b3461014b575f36600319011261014b57602060405160038152f35b5f80fd5b3461014b575f36600319011261014b576020604051601e8152f35b3461014b575f36600319011261014b57602060405160648152f35b3461014b57602036600319011261014b576001600160a01b036101a66109c1565b165f526001602052602060018060a01b0360405f205416604051908152f35b3461014b575f36600319011261014b576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b3461014b575f36600319011261014b5760206040515f8152f35b3461014b575f36600319011261014b5760206040516b033b2e3c9fd0803ce80000008152f35b3461014b575f36600319011261014b5760206040516103e88152f35b3461014b57608036600319011261014b5761027e6109c1565b6044356001600160401b03811161014b5761029d90369060040161096d565b9190606435926001600160401b03841161014b57610341602094916102c78693369060040161096d565b939091610310610a4493610302604051986102e48688018b610a99565b868a52858a0196611522883960405198899387850196309388610ace565b03601f198101875286610a99565b60405194859383850197518091895e840190838201905f8252519283915e01015f815203601f198101835282610a99565b519020604080516001600160a01b03909316848401908152602435602082015291929061037b90829084015b03601f198101835282610a99565b519020604051918383019160ff60f81b83523060601b602185015260358401526055830152605582526103af607583610a99565b905190206040516001600160a01b039091168152f35b3461014b5760c036600319011261014b576103de6109c1565b6024356001600160401b03811161014b576103fd90369060040161096d565b6044356001600160401b03811161014b5761041c90369060040161096d565b916064356001600160401b03811161014b5761043c90369060040161096d565b6084949194356001600160401b03811161014b5761045e90369060040161096d565b60a4929192356001600160401b03811161014b5761048090369060040161096d565b939092337f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316141580610526575b6105175788866104f78787878f7fb4fc69559e6f5f238af10e630c22c7aff4dbcf3f0ce52b49472874ae3d5b08fd9f8f908f9e6105129f928b938d95610b1b565b604051339d6001600160a01b03169c909a8b9a90918b6109f7565b0390a3005b6393687c0b60e01b5f5260045ffd5b506001600160a01b038b81165f90815260016020526040902054163314156104b6565b3461014b57602036600319011261014b576001600160a01b0361056a6109c1565b165f525f602052602060405f2054604051908152f35b3461014b575f36600319011261014b57602060405160468152f35b3461014b575f36600319011261014b5760206040516e22d473030f116ddee9f6b43ac78ba38152f35b3461014b575f36600319011261014b57602060405173360e68faccca8ca495c1b759fd9eee466db9fb328152f35b3461014b575f36600319011261014b5760206040516201ce808152f35b3461014b575f36600319011261014b57602060405160c88152f35b60a036600319011261014b576004356001600160401b03811161014b5761065590369060040161096d565b90602435916001600160401b03831161014b5761067961069493369060040161096d565b61068161099a565b9161068a6109ab565b9360843595610c0d565b6101005161012051604080516001600160a01b0390921682526020820192909252f35b3461014b575f36600319011261014b5760206040516933fdf5b6a00fbd8fbd7e8152f35b3461014b57602036600319011261014b5760043561ffff8116810361014b57610705602091610a59565b62ffffff60405191168152f35b3461014b575f36600319011261014b576020604051620290408152f35b3461014b575f36600319011261014b576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b3461014b575f36600319011261014b57602060405173cf1eafc6928dc385a342e7c6491d371d2871458b8152f35b61014036600319011261014b576004356001600160401b03811161014b576107cd90369060040161096d565b6024356001600160401b03811161014b576107ec90369060040161096d565b6107f461099a565b906107fd6109ab565b9360a4356001600160401b03811161014b5761081d90369060040161096d565b6080529260c4356001600160401b03811161014b5761084090369060040161096d565b95909460e4356001600160401b03811161014b5761086290369060040161096d565b949093610104356001600160401b03811161014b5761088590369060040161096d565b9b909a61012435926001600160401b03841161014b577fb4fc69559e6f5f238af10e630c22c7aff4dbcf3f0ce52b49472874ae3d5b08fd99610928978f968f8f988f8b918f938f946108f5956108e26108fe9e369060040161096d565b60a0529e8f9560a0519760805190610b1b565b60843595610c0d565b61010051996101205199604051968796339b8d60018060a01b03169b60a05197608051908b6109f7565b0390a3604080516001600160a01b039290921682526020820192909252f35b3461014b575f36600319011261014b57806d115d3312307d86f899dc488db7f960209252f35b9181601f8401121561014b578235916001600160401b03831161014b576020838186019501011161014b57565b6044359061ffff8216820361014b57565b606435906001600160a01b038216820361014b57565b600435906001600160a01b038216820361014b57565b908060209392818452848401375f828201840152601f01601f1916010190565b98969491610a3a93610a569b9995610a1e610a489994610a2c9460a08f81815201916109d7565b8c810360208e0152916109d7565b9189830360408b01526109d7565b9186830360608801526109d7565b9260808185039101526109d7565b90565b61ffff16606481029080820460641490151715610a8557612710018061271011610a855762ffffff1690565b634e487b7160e01b5f52601160045260245ffd5b90601f801991011681019081106001600160401b03821117610aba57604052565b634e487b7160e01b5f52604160045260245ffd5b93610aeb60609492610af9949897986080885260808801916109d7565b9185830360208701526109d7565b6b033b2e3c9fd0803ce800000060408401526001600160a01b03909416910152565b50925050925061ea60919395945011610b50576101f410610b505760c810918215610b6a575b508115610b5f575b50610b5057565b6369ed1ea560e01b5f5260045ffd5b60c89150115f610b49565b60c81091505f610b41565b80516001600160a01b03908116835260208083015182169084015260408083015162ffffff169084015260608083015160020b9084015260809182015116910152565b805180835260209291819084018484015e5f828201840152601f01601f1916010190565b805115610be95760200190565b634e487b7160e01b5f52603260045260245ffd5b805160011015610be95760400190565b959194909260c0525f610120525f610100526103e861ffff8516116114e3576103e834106114ae575f61014081905260e0526001600160a01b0381166114a657503360e0525b6040805133602082019081529181019290925290610c74816060810161036d565b519020604051610a44808201908282106001600160401b03831117610aba578291610cac916115228439309088878b60c05193610ace565b03905ff580156113c2576001600160a01b03166101208190525f9081526020819052604090205461147857610ce082610a59565b936040519460a08601908682106001600160401b03831117610aba5762ffffff916040525f875261012051602088015216604086015260c860608601525f608086015260405163313b65df60e11b8152610d3d6004820187610b75565b6d115d3312307d86f899dc488db7f960a482015260208160c4815f73360e68faccca8ca495c1b759fd9eee466db9fb325af180156113c25761143f575b5060405163095ea7b360e01b81526e22d473030f116ddee9f6b43ac78ba360048201526b033b2e3c9fd0803ce800000060248201526020816044815f610120515af19081156113c2575f91611404575b50156113cd5761025842014211610a85576e22d473030f116ddee9f6b43ac78ba33b1561014b576040516387517c4560e01b815261012051600482015273cf1eafc6928dc385a342e7c6491d371d2871458b60248201526b033b2e3c9fd0803ce80000006044820152426102580165ffffffffffff1660648201525f81608481836e22d473030f116ddee9f6b43ac78ba35af180156113c2576113ad575b50604051631d5e528f60e21b81529160208360048173cf1eafc6928dc385a342e7c6491d371d2871458b5afa928315611311576101405193611379575b50610100839052604051600160f91b6020820152600d60f81b602182015260028152610ed2602282610a99565b604051606091610ee28383610a99565b60028252601f198301610140515b818110611369575050604051602092611012929091610f3290610fb3908d9061036d90610f1d8982610a99565b6101405181526040519485938a850190610b75565b6201ce8060c08401526202904060e08401526933fdf5b6a00fbd8fbd7e6101008401526103e86101208401526b033b2e3c9fd0803ce80000006101408401527f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316610160840152610180808401526101a0830190610bb8565b610fbc83610bdc565b52610fc682610bdc565b50604051610140518582015261012051604082015260408152610fe98682610a99565b610ff283610bfd565b52610ffc82610bfd565b5060405192839160408684015286830190610bb8565b818103601f1901604083015282518082526101405193860193600582901b8301870192878101905b8884841061133a57505050505061105a925003601f198101835282610a99565b73cf1eafc6928dc385a342e7c6491d371d2871458b3b1561130a576110976040519163dd46508f60e01b8352604060048401526044830190610bb8565b610258420160248301528180610140519203816103e873cf1eafc6928dc385a342e7c6491d371d2871458b5af180156113115761131f575b50610120805161014080519190915280518352805160408082208990559251905260018352512060e05181546001600160a01b0319166001600160a01b039182169081179092559098907f0000000000000000000000000000000000000000000000000000000000000000163b1561130a576040516306122f7b60e11b815260048101879052610120516024820152604481018a905261ffff881660648201526101405181608481837f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03165af18015611311576112ef575b506103e83411611231575b9260a0611216937f57492103adc2c4c0284c98735623108fd4c52e4e965173ef9270739d6ec445099897969362ffffff604061122c980151169061ffff6040519a8b9a8b521690890152604088015286015260a08501916109d7565b8281036080840152610120519560c051906109d7565b0390a3565b6103e71934013481116112d5576101405190819081908190335af13d156112d0573d6001600160401b0381116112b65760405190611278601f8201601f1916860183610a99565b8152610140513d9185013e5b6111ba5760405162461bcd60e51b81526004810183905260066024820152651c99599d5b9960d21b6044820152606490fd5b634e487b7160e01b61014051526041600452602461014051fd5b611284565b634e487b7160e01b61014051526011600452602461014051fd5b610140516112fc91610a99565b6101405161130a575f6111af565b6101405180fd5b6040513d61014051823e3d90fd5b6101405161132c91610a99565b6101405161130a575f6110cf565b60019294965061135781929496601f198682030187528951610bb8565b9701930193019092869492959361103a565b8085602080938701015201610ef0565b9092506020813d6020116113a5575b8161139560209383610a99565b8101031261130a5751915f610ea5565b3d9150611388565b5f6113b791610a99565b5f610140525f610e68565b6040513d5f823e3d90fd5b60405162461bcd60e51b815260206004820152600f60248201526e30b8383937bb32903832b936b4ba1960891b6044820152606490fd5b90506020813d602011611437575b8161141f60209383610a99565b8101031261014b5751801515810361014b575f610dca565b3d9150611412565b6020813d602011611470575b8161145860209383610a99565b8101031261014b57518060020b810315610d7a575f80fd5b3d915061144b565b60405162461bcd60e51b815260206004820152600660248201526565786973747360d01b6044820152606490fd5b60e052610c53565b60405162461bcd60e51b815260206004820152600d60248201526c3730ba34bb3290313ab33332b960991b6044820152606490fd5b60405162461bcd60e51b81526020600482015260166024820152756164646974696f6e616c20746178206d61782031302560501b6044820152606490fdfe60806040523461037157610a448038038061001981610375565b9283398101906080818303126103715780516001600160401b038111610371578261004591830161039a565b602082015190926001600160401b0382116103715761006591830161039a565b60408201516060909201516001600160a01b0381169291908390036103715783516001600160401b038111610285575f54600181811c91168015610367575b602082101461026757601f8111610305575b50602094601f82116001146102a4579481929394955f92610299575b50508160011b915f199060031b1c1916175f555b8051906001600160401b03821161028557600154600181811c9116801561027b575b602082101461026757601f8111610204575b50602090601f831160011461018d5792825f80516020610a24833981519152936020935f968792610182575b50508160011b9186199060031b1c1916176001555b8060025584845260038252806040852055604051908152a360405161063890816103ec8239f35b015190505f80610146565b90601f1983169160015f52815f20925f5b8181106101ec5750936020935f9693600193835f80516020610a2483398151915298106101d4575b505050811b0160015561015b565b0151871960f88460031b161c191690555f80806101c6565b9293602060018192878601518155019501930161019e565b60015f527fb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf6601f840160051c8101916020851061025d575b601f0160051c01905b818110610252575061011a565b5f8155600101610245565b909150819061023c565b634e487b7160e01b5f52602260045260245ffd5b90607f1690610108565b634e487b7160e01b5f52604160045260245ffd5b015190505f806100d2565b601f198216955f8052805f20915f5b8881106102ed575083600195969798106102d5575b505050811b015f556100e6565b01515f1960f88460031b161c191690555f80806102c8565b919260206001819286850151815501940192016102b3565b5f80527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563601f830160051c8101916020841061035d575b601f0160051c01905b81811061035257506100b6565b5f8155600101610345565b909150819061033c565b90607f16906100a4565b5f80fd5b6040519190601f01601f191682016001600160401b0381118382101761028557604052565b81601f82011215610371578051906001600160401b038211610285576103c9601f8301601f1916602001610375565b928284526020838301011161037157815f9260208093018386015e830101529056fe60806040526004361015610011575f80fd5b5f3560e01c806306fdde03146103cb578063095ea7b31461035257806318160ddd1461033557806323b872dd14610272578063313ce5671461025757806370a082311461021f57806395d89b4114610101578063a9059cbb146100d05763dd62ed3e1461007c575f80fd5b346100cc5760403660031901126100cc576100956104c7565b61009d6104dd565b6001600160a01b039182165f908152600460209081526040808320949093168252928352819020549051908152f35b5f80fd5b346100cc5760403660031901126100cc576100f66100ec6104c7565b6024359033610514565b602060405160018152f35b346100cc575f3660031901126100cc576040515f6001548060011c90600181168015610215575b602083108114610201578285529081156101e5575060011461018f575b50819003601f01601f191681019067ffffffffffffffff82118183101761017b5760408290528190610177908261049d565b0390f35b634e487b7160e01b5f52604160045260245ffd5b60015f9081529091507fb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf65b8282106101cf57506020915082010182610145565b60018160209254838588010152019101906101ba565b90506020925060ff191682840152151560051b82010182610145565b634e487b7160e01b5f52602260045260245ffd5b91607f1691610128565b346100cc5760203660031901126100cc576001600160a01b036102406104c7565b165f526003602052602060405f2054604051908152f35b346100cc575f3660031901126100cc57602060405160128152f35b346100cc5760603660031901126100cc5761028b6104c7565b6102936104dd565b6001600160a01b0382165f818152600460209081526040808320338452909152902054926044359291600185016102d0575b506100f69350610514565b838510610304576102e4846100f6966104f3565b5f91825260046020908152604080842033855290915290912055846102c5565b60405162461bcd60e51b8152602060048201526009602482015268616c6c6f77616e636560b81b6044820152606490fd5b346100cc575f3660031901126100cc576020600254604051908152f35b346100cc5760403660031901126100cc5761036b6104c7565b335f8181526004602090815260408083206001600160a01b03909516808452948252918290206024359081905591519182527f8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b92591a3602060405160018152f35b346100cc575f3660031901126100cc576040515f80548060011c90600181168015610493575b602083108114610201578285529081156101e5575060011461043f5750819003601f01601f191681019067ffffffffffffffff82118183101761017b5760408290528190610177908261049d565b5f8080529091507f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e5635b82821061047d57506020915082010182610145565b6001816020925483858801015201910190610468565b91607f16916103f1565b602060409281835280519182918282860152018484015e5f828201840152601f01601f1916010190565b600435906001600160a01b03821682036100cc57565b602435906001600160a01b03821682036100cc57565b9190820391821161050057565b634e487b7160e01b5f52601160045260245ffd5b6001600160a01b03909116919082156105d35760018060a01b031690815f5260036020528060405f2054106105a457815f52600360205260405f2061055a8282546104f3565b9055825f52600360205260405f20805491808301809311610500577fddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef9260209255604051908152a3565b60405162461bcd60e51b815260206004820152600760248201526662616c616e636560c81b6044820152606490fd5b60405162461bcd60e51b81526020600482015260076024820152667a65726f20746f60c81b6044820152606490fdfea2646970667358221220eb28aa6cb130a191324abf4ca9e659f5b91cad9ed5516c09df7b331154131c5864736f6c634300081a0033ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3efa26469706673582212201eb9fad45f339ea5276a39aa833ae4722c95a4b800de933890af4f200aca7b6a64736f6c634300081a003360c034609957601f611cfc38819003918201601f19168301916001600160401b03831184841017609d578084926040948552833981010312609957604b602060458360b1565b920160b1565b6001600160a01b0390911660805260a052604051611c3790816100c5823960805181818161027201528181610b4f01526111eb015260a0518181816103c8015281816110f001526113350152f35b5f80fd5b634e487b7160e01b5f52604160045260245ffd5b51906001600160a01b038216820360995756fe608080604052600436101561001c575b50361561001a575f80fd5b005b5f905f3560e01c9081630c245ef6146113d557508063150b7a021461136457806321d0475714611320578063302cdc4a1461130457806346ca626b146112e95780635bb478081461127157806362308e85146112435780636afdd8501461121a578063791b98bc146111d65780637b443a761461117757806385cf13de14611145578063c45a01551461111e578063cb8ea28414610993578063ce3f865f14610121578063e8dd7fc3146100f25763f5a1487a0361000f57346100ef57806003193601126100ef57602060405160018152f35b80fd5b50346100ef57806003193601126100ef576020604051731cd182c94fcf42277b80dbb9060f88024809e61e8152f35b50346100ef5760203660031901126100ef5760043580825260016020526040822060016040519161015183611592565b818060a01b0381541683520154906020810160018060a01b038316815261019360ff604084019461ffff8160a01c16865260b01c16151580606085015261168a565b604051600160f81b6020820152601160f81b60218201526002815291476101bb6022856115fa565b6101c36116c8565b9360209461020a6102186040516101da89826115fa565b8b81526040519283918c8b8401528d60408401528d60608401528d608084015260a08084015260c0830190611776565b03601f1981018352826115fa565b6102218261179a565b5261022b8161179a565b5060018060a01b03845116604051908a888301526040820152306060820152606081526102596080826115fa565b610262826117bb565b5261026c816117bb565b506040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03169290916102af91839161020a918a8401611833565b61025842019182421161097f5790818a923b15610813576102f2839291839260405194858094819363dd46508f60e01b8352604060048401526044830190611776565b89602483015203925af180156109745761095f575b505082516040516370a0823160e01b815230600482015293908690859060249082906001600160a01b03165afa938415610954578994610921575b50838061040d575b505050916080939161271061038561037f61ffff6103775f80516020611be28339815191529a9847611858565b97511661164d565b8661161c565b049182806103f1575b905084116103b9575b6103a18285611858565b9260405194855284015260408301526060820152a280f35b6103ec6103c68386611858565b7f0000000000000000000000000000000000000000000000000000000000000000611a14565b610397565b905161040691906001600160a01b0316611a14565b5f8261038e565b61041790826118a8565b801580159061091a575b156108eb5747916001600160801b03861115806108da575b156108a2578a8860018060a01b0383511660446040518094819363095ea7b360e01b83526e22d473030f116ddee9f6b43ac78ba360048401528c60248401525af1908115610897578c9161085d575b50156108265780518b9291906001600160a01b03166e22d473030f116ddee9f6b43ac78ba33b15610822576040516387517c4560e01b81526004810191909152731cd182c94fcf42277b80dbb9060f88024809e61e60248201526001600160a01b038816604482015265ffffffffffff861660648201528381608481836e22d473030f116ddee9f6b43ac78ba35af19081156108175784916107fe575b5050604051600360f91b8a820152600360fa1b6021820152600f60f81b602282015260038152916105576023846115fa565b61055f611702565b9161056981611a90565b61060f8c61020a8c896001600160801b036040519261058886856115fa565b82845260405197610598896115c2565b885281868901918483528160408b019116815260608a0192828d16845260808b0195865260a08b019687526105db6040519b8a8d9b8c015260408b019051611865565b51151560e0890152511661010087015251166101208501525161014084015251610140610160840152610180830190611776565b6106188461179a565b526106228361179a565b5051604080516001600160a01b039092168c8301908152602081018b905261064c9183910161020a565b610655836117bb565b5261065f826117bb565b5061068560405180928c8201908d60408301925f8152015203601f1981018352826115fa565b61068e826117cb565b52610698816117cb565b506106b66106a461173c565b9261020a6040519384928d8401611833565b6106bf8261179a565b526106c98161179a565b50731cd182c94fcf42277b80dbb9060f88024809e61e3b156107fa57604051630d64d59360e21b81526060600482015260016064820152600160fc1b608482015260a06024820152938291859182916107269060a48401906117db565b906044830152038183731cd182c94fcf42277b80dbb9060f88024809e61e5af19283156107ed5789936107c4575b505061038561037f61ffff6103775f80516020611be28339815191529a989660809a98967ff8cfc1c15ead481ffc3a2df6126e88c84a6730799e332fcfe2dbc386373d517160406107a86127109947611858565b8151908b82528d820152a25b96989a505050508294965061034a565b819298969497959350906107d7916115fa565b6107e95791939092948690885f610754565b8780fd5b50604051903d90823e3d90fd5b5080fd5b81610808916115fa565b61081357825f610525565b8280fd5b6040513d86823e3d90fd5b8380fd5b60405162461bcd60e51b815260048101899052600f60248201526e30b8383937bb32903832b936b4ba1960891b6044820152606490fd5b90508881813d8311610890575b61087481836115fa565b8101031261088c5751801515810361088c575f610488565b8b80fd5b503d61086a565b6040513d8e823e3d90fd5b60405162461bcd60e51b815260048101899052601060248201526f616d6f756e7420746f6f206c6172676560801b6044820152606490fd5b506001600160801b03821115610439565b5050506080939150915f80516020611be2833981519152949261271061038561037f61ffff6103778c956107b4565b5089610421565b9093508581813d831161094d575b61093981836115fa565b810103126109495751925f610342565b8880fd5b503d61092f565b6040513d8b823e3d90fd5b81610969916115fa565b6107e957875f610307565b6040513d84823e3d90fd5b634e487b7160e01b8a52601160045260248afd5b503461109a57604036600319011261109a57600435602435815f52600160205260405f20610a0860606001604051936109cb85611592565b818060a01b03815416855201549260ff602082019460018060a01b038116865261ffff8160a01c16604084015260b01c161515918291015261168a565b516001600160a01b0316331480156110ec575b156110b257815f52600160205260405f20600160405191610a3b83611592565b818060a01b038154168352015491602082019060018060a01b0384168252610a7e60ff604085019561ffff8160a01c16875260b01c16151580606086015261168a565b604051600160f81b6020820152601160f81b6021820152600281524790610aa66022826115fa565b610aae6116c8565b9460209561020a610af5604051610ac58a826115fa565b5f81526040519283918d8c8401525f60408401525f60608401525f608084015260a08084015260c0830190611776565b610afe8261179a565b52610b088161179a565b5060018060a01b03825116604051905f89830152604082015230606082015260608152610b366080826115fa565b610b3f826117bb565b52610b49816117bb565b506040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b0316939091610b8c91839161020a918b8401611833565b61025842019283421161109e57803b1561109a57610bcc5f9291839260405194858094819363dd46508f60e01b8352604060048401526044830190611776565b89602483015203925af1801561108f5761107a575b5080516040516370a0823160e01b8152306004820152908790829060249082906001600160a01b03165afa90811561106f578a9161103e575b50809481610c51575b50505050916080939161271061038561037f61ffff6103775f80516020611be28339815191529a9847611858565b5f19811491821561103757610c679150836118a8565b905b81159081159161102e575b5015610fff5747916001600160801b0386111580610fee575b156108a2578a8860018060a01b0383511660446040518094819363095ea7b360e01b83526e22d473030f116ddee9f6b43ac78ba360048401528c60248401525af1908115610897578c91610fb8575b50156108265780518b9291906001600160a01b03166e22d473030f116ddee9f6b43ac78ba33b15610822576040516387517c4560e01b81526004810191909152731cd182c94fcf42277b80dbb9060f88024809e61e60248201526001600160a01b038816604482015265ffffffffffff861660648201528381608481836e22d473030f116ddee9f6b43ac78ba35af1908115610817578491610fa3575b5050604051600360f91b8a820152600360fa1b6021820152600f60f81b60228201526003815291610dab6023846115fa565b610db3611702565b91610dbd81611a90565b610ddc8c61020a8c896001600160801b036040519261058886856115fa565b610de58461179a565b52610def8361179a565b5051604080516001600160a01b039092168c8301908152602081018b9052610e199183910161020a565b610e22836117bb565b52610e2c826117bb565b50610e5260405180928c8201908d60408301925f8152015203601f1981018352826115fa565b610e5b826117cb565b52610e65816117cb565b50610e716106a461173c565b610e7a8261179a565b52610e848161179a565b50731cd182c94fcf42277b80dbb9060f88024809e61e3b156107fa57604051630d64d59360e21b81526060600482015260016064820152600160fc1b608482015260a0602482015293829185918291610ee19060a48401906117db565b906044830152038183731cd182c94fcf42277b80dbb9060f88024809e61e5af19283156107ed578993610f7e575b505061038561037f61ffff6103775f80516020611be28339815191529a989660809a98967ff8cfc1c15ead481ffc3a2df6126e88c84a6730799e332fcfe2dbc386373d51716040610f636127109947611858565b8151908b82528d820152a25b96989a50505083959750610c23565b81929896949795935090610f91916115fa565b6107e95791939092948690885f610f0f565b81610fad916115fa565b61081357825f610d79565b90508881813d8311610fe7575b610fcf81836115fa565b8101031261088c5751801515810361088c575f610cdc565b503d610fc5565b506001600160801b03821115610c8d565b5050506080939150915f80516020611be2833981519152949261271061038561037f61ffff6103778c95610f6f565b9050155f610c74565b5090610c69565b90508681813d8311611068575b61105581836115fa565b8101031261106457515f610c1a565b8980fd5b503d61104b565b6040513d8c823e3d90fd5b6110879199505f906115fa565b5f975f610be1565b6040513d5f823e3d90fd5b5f80fd5b634e487b7160e01b5f52601160045260245ffd5b60405162461bcd60e51b815260206004820152601260248201527163726561746f722f63726f7a61206f6e6c7960701b6044820152606490fd5b50337f00000000000000000000000000000000000000000000000000000000000000006001600160a01b031614610a1b565b3461109a575f36600319011261109a575f546040516001600160a01b039091168152602090f35b3461109a57602036600319011261109a5760043561ffff8116810361109a5761116f60209161164d565b604051908152f35b3461109a57602036600319011261109a576004355f526001602052608060405f2060ff6001808060a01b0383541692015460405192835260018060a01b038116602084015261ffff8160a01c16604084015260b01c1615156060820152f35b3461109a575f36600319011261109a576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b3461109a575f36600319011261109a5760206040516e22d473030f116ddee9f6b43ac78ba38152f35b3461109a575f36600319011261109a57602060405173360e68faccca8ca495c1b759fd9eee466db9fb328152f35b3461109a57602036600319011261109a5761128a61157c565b5f54906001600160a01b0382166112b6576001600160a01b03166001600160a01b031991909116175f55005b60405162461bcd60e51b815260206004820152600b60248201526a199858dd1bdc9e481cd95d60aa1b6044820152606490fd5b3461109a575f36600319011261109a57602060405160c88152f35b3461109a575f36600319011261109a5760206040516123288152f35b3461109a575f36600319011261109a576040517f00000000000000000000000000000000000000000000000000000000000000006001600160a01b03168152602090f35b3461109a57608036600319011261109a5761137d61157c565b50611386611566565b5060643567ffffffffffffffff811161109a573660238201121561109a57806004013567ffffffffffffffff811161109a573691016024011161109a57604051630a85bd0160e11b8152602090f35b3461109a57608036600319011261109a576004356113f1611566565b916044356001600160a01b038116919082900361109a576064359061ffff821680920361109a575f546001600160a01b031633036115355750825f52600160205260ff600160405f20015460b01c16611503577ff00eb898eeafc70388ca5f548ead959835fc681a30ae580f65d7e10d81df50189160409182519561147587611592565b6001600160a01b039081168088526020808901858152868a01858152600160608c018181525f8c81528286528a90209c518d546001600160a01b031916908816178d5592519b018054915192516001600160b81b03199092169b9095169a909a1760a09190911b61ffff60a01b161798151560b01b60ff60b01b1698909817909155835192835295820152a3005b60405162461bcd60e51b815260206004820152600a6024820152691c9959da5cdd195c995960b21b6044820152606490fd5b62461bcd60e51b815260206004820152600c60248201526b6f6e6c7920666163746f727960a01b6044820152606490fd5b602435906001600160a01b038216820361109a57565b600435906001600160a01b038216820361109a57565b6080810190811067ffffffffffffffff8211176115ae57604052565b634e487b7160e01b5f52604160045260245ffd5b60c0810190811067ffffffffffffffff8211176115ae57604052565b60a0810190811067ffffffffffffffff8211176115ae57604052565b90601f8019910116810190811067ffffffffffffffff8211176115ae57604052565b8181029291811591840414171561109e57565b8115611639570490565b634e487b7160e01b5f52601260045260245ffd5b61ffff1680604601908160461161109e57612710820291808304612710149015171561109e576064018060641161109e576116879161162f565b90565b1561169157565b60405162461bcd60e51b815260206004820152600f60248201526e1d5b9adb9bdddb881d1bdad95b9259608a1b6044820152606490fd5b604051606091906116d983826115fa565b6002815291601f1901825f5b8281106116f157505050565b8060606020809385010152016116e5565b6040516080919061171383826115fa565b6003815291601f1901825f5b82811061172b57505050565b80606060208093850101520161171f565b6040805190919061174d83826115fa565b6001815291601f1901825f5b82811061176557505050565b806060602080938501015201611759565b805180835260209291819084018484015e5f828201840152601f01601f1916010190565b8051156117a75760200190565b634e487b7160e01b5f52603260045260245ffd5b8051600110156117a75760400190565b8051600210156117a75760600190565b9080602083519182815201916020808360051b8301019401925f915b83831061180657505050505090565b9091929394602080611824600193601f198682030187528951611776565b970193019301919392906117f7565b909161184a61168793604084526040840190611776565b9160208184039101526117db565b9190820391821161109e57565b80516001600160a01b03908116835260208083015182169084015260408083015162ffffff169084015260608083015160020b9084015260809182015116910152565b906118b282611a90565b6040516118c3602082018093611865565b60a081526118d260c0826115fa565b5190206040516020810191825260066040820152604081526118f56060826115fa565b51902060405190631e2eaeaf60e01b8252600482015260208160248173360e68faccca8ca495c1b759fd9eee466db9fb325afa90811561108f575f916119e2575b506001600160a01b031690811580156119d4575b6119cd576119676040916119618461ffff9561161c565b90611b19565b9201511660648102908082046064149015171561109e5780612710016127101161109e5761270f1990620f4240030190620f4240821161109e57620f4240916119af9161161c565b04612328810290808204612328149015171561109e57612710900490565b5050505f90565b50600160781b82101561194a565b90506020813d602011611a0c575b816119fd602093836115fa565b8101031261109a57515f611936565b3d91506119f0565b5f80809381935af13d15611a8b573d67ffffffffffffffff81116115ae5760405190611a4a601f8201601f1916602001836115fa565b81525f60203d92013e5b15611a5b57565b60405162461bcd60e51b81526020600482015260086024820152671bdad8881cd95b9960c21b6044820152606490fd5b611a54565b5f6080604051611a9f816115de565b828152826020820152826040820152826060820152015261ffff604060018060a01b038351169201511660648102908082046064149015171561109e5761271001806127101161109e5762ffffff9060405192611afb846115de565b5f8452602084015216604082015260c860608201525f608082015290565b9060c082901b905f19600160c01b840992828085109403938085039414611bd55783821115611b9e578190600160c01b9009600182190182168092046002816003021880820260020302808202600203028082026002030280820260020302808202600203028091026002030293600183805f03040190848311900302920304170290565b60405162461bcd60e51b815260206004820152600f60248201526e6d756c446976206f766572666c6f7760881b6044820152606490fd5b5090611687925061162f56fea6058cf42e083ccff63920edc5d0c029caddc99bd6988fbe58cb8d1a52f4d097a26469706673582212203fb0be01c21ddfa9d1a095949f97db880f8f6ea8be3f20d2b63e79eb6657b52c64736f6c634300081a0033000000000000000000000000f5aec6c545fbbb2fb45b1954206451c0d4876a82";
 var CROZA_LAUNCH_FEE_OKB=0;
 var ERC20_ABI=["function decimals() view returns (uint8)","function balanceOf(address) view returns (uint256)","function allowance(address,address) view returns (uint256)","function approve(address,uint256) returns (bool)","function symbol() view returns (string)"];
 var ethersLoadP=null;
@@ -16886,10 +16943,16 @@ function claimAllowed(t){
 function claimFees(t,btn,statusEl){
  if(!walletAddr){toast("connect your wallet first, then claim fees ☁️");openConnect("signin");return}
  if(!t.creator&&!t.feeRecipient){
-  /* resolve creator from the factory, then re-check the gate */
-  readContract(CROZA_FACTORY,["function creatorOf(address) view returns (address)"],"creatorOf",[t.addr])
-   .then(function(c){t.creator=c;claimFees(t,btn,statusEl)})
-   .catch(function(){if(statusEl)statusEl.textContent="🌧️ couldn't verify the creator wallet — claim is creator / Croza only."});
+  /* resolve creator from whichever factory launched it, then re-check */
+  var facs=t.factory?[t.factory]:CROZA_FACTORIES.slice();
+  (function tryFac(i){
+   if(i>=facs.length){if(statusEl)statusEl.textContent="🌧️ couldn't verify the creator wallet — claim is creator / Croza only.";return}
+   readContract(facs[i],["function creatorOf(address) view returns (address)"],"creatorOf",[t.addr])
+    .then(function(c){
+     if(c&&!/^0x0+$/.test(c)){t.creator=c;t.factory=facs[i];claimFees(t,btn,statusEl)}
+     else tryFac(i+1);
+    }).catch(function(){tryFac(i+1)});
+  })(0);
   return;
  }
  if(!claimAllowed(t)){
@@ -16906,9 +16969,13 @@ function claimFees(t,btn,statusEl){
  resolveId.then(function(tokenId){
   if(!tokenId||String(tokenId)==="0")throw new Error("this token is not registered in the Croza locker");
   var data=collectData(tokenId);var locker=t.locker||crozaLockerFor(t.factory);
+  var lockerP=locker?Promise.resolve(locker)
+   :readContract(t.factory,["function locker() view returns (address)"],"locker",[]); /* v3 locker not hardcoded yet */
   if(statusEl)statusEl.textContent="simulating collect() on X Layer…";
   /* simulate first — revert stops here, nothing is sent */
-  return ethCall({from:walletAddr,to:locker,data:data}).then(function(){
+  return lockerP.then(function(lk){locker=lk;t.locker=lk;
+   return ethCall({from:walletAddr,to:locker,data:data});
+  }).then(function(){
    return estimateGasTx({from:walletAddr,to:locker,data:data}).catch(function(){return null});
   }).then(function(gas){
    if(statusEl)statusEl.innerHTML="simulation ok · locker <b>"+esc(shortAddr(locker))+"</b> · collect(tokenId "+esc(String(tokenId))+")"
@@ -17407,6 +17474,8 @@ function simulateLaunch(noScroll){
  if(!v.name||!v.symbol){status.textContent="add a token name + ticker first ☁️";return}
  if(byteLen(v.name)>64){status.textContent="name is over 64 bytes — shorten it";return}
  if(byteLen(v.symbol)>16){status.textContent="symbol is over 16 bytes — shorten it";return}
+ if(crozaLaunchIsV3()&&(byteLen(v.desc)>500||byteLen(v.twitter)>200||byteLen(v.website)>200||byteLen(v.telegram)>200||(pendingLaunchImage||"").length>60000)){
+  status.textContent="🌧️ description/links/image too long to save on-chain — shorten them (description max 500 bytes, links max 200)";return}
  var taxBps=Math.round(v.taxPct*100);
  var creatorPct=(0.7+v.taxPct).toFixed(2).replace(/\.?0+$/,"");
  btn.disabled=true;
@@ -17448,7 +17517,8 @@ function simulateLaunch(noScroll){
   var factoryAbi=[
    "function launchFee() view returns (uint256)",
    "function predictToken(address creator,bytes32 salt,string name,string symbol) view returns (address)",
-   "function launch(string name,string symbol,uint16 taxBps,address creatorFeeRecipient,bytes32 salt) payable returns (address token,uint256 tokenId)"
+   "function launch(string name,string symbol,uint16 taxBps,address creatorFeeRecipient,bytes32 salt) payable returns (address token,uint256 tokenId)",
+   "function launchWithMeta(string name,string symbol,uint16 taxBps,address creatorFeeRecipient,bytes32 salt,string image,string description,string x,string website,string telegram) payable returns (address token,uint256 tokenId)"
   ];
   return Promise.all([
    readContract(CROZA_LAUNCH_FACTORY,factoryAbi,"launchFee",[]),
@@ -17458,14 +17528,19 @@ function simulateLaunch(noScroll){
   ]).then(function(res){
    var launchFee=res[0],predicted=res[1],bal=res[2],gasPrice=res[3];
    var iface=new ethers.Interface(factoryAbi);
-   var data=iface.encodeFunctionData("launch",[v.name,v.symbol,taxBps,recipient||walletAddr,salt]);
+   var withMeta=crozaLaunchIsV3();
+   var data=withMeta
+    ?iface.encodeFunctionData("launchWithMeta",[v.name,v.symbol,taxBps,recipient||walletAddr,salt,pendingLaunchImage||"",v.desc||"",v.twitter||"",v.website||"",v.telegram||""])
+    :iface.encodeFunctionData("launch",[v.name,v.symbol,taxBps,recipient||walletAddr,salt]);
    var tx={from:walletAddr,to:CROZA_LAUNCH_FACTORY,data:data,value:launchFee+1000n};
    return ethCall(tx).then(function(){
     return estimateGasTx(tx).catch(function(){return null}).then(function(gas){
      var gasCost=gas?gas*gasPrice:null;
      launchPlan={values:v,recipient:recipient||walletAddr,taxBps:taxBps,launchFee:launchFee,
-      value:launchFee+1000n,data:data,predicted:predicted,gas:gas,gasCostWei:gasCost,salt:salt,at:Date.now()};
-     lines.splice(1,0,"from: "+walletAddr+" ("+signerName()+")","factory: "+CROZA_LAUNCH_FACTORY+" · launch(name, symbol, taxBps, creatorFeeRecipient, salt)");
+      value:launchFee+1000n,data:data,predicted:predicted,gas:gas,gasCostWei:gasCost,salt:salt,withMeta:withMeta,at:Date.now()};
+     lines.splice(1,0,"from: "+walletAddr+" ("+signerName()+")","factory: "+CROZA_LAUNCH_FACTORY+(withMeta?" · launchWithMeta(name, symbol, taxBps, creatorFeeRecipient, salt, image, description, x, website, telegram)":" · launch(name, symbol, taxBps, creatorFeeRecipient, salt)"));
+     if(withMeta)lines.push("image/description/links: saved on-chain in this same transaction — one signature total, logo shows on the board + coin page automatically");
+     else if(pendingLaunchImage||v.desc||v.twitter||v.website||v.telegram)lines.push("image/description/links: one extra gas-only sign after launch saves them on-chain (factory v3 makes this automatic)");
      lines.push("predicted contract: "+predicted);
      lines.push("value sent with transaction: "+fmtOkb(launchFee));
      lines.push("gas estimate: "+(gas?gas.toLocaleString()+" gas ≈ "+fmtOkb(gasCost):"unavailable — your wallet will show it at signing"));
@@ -17502,6 +17577,10 @@ function confirmLaunch(){
  sendAndWait({to:CROZA_LAUNCH_FACTORY,value:plan.value,data:plan.data},status,"launch $"+plan.values.symbol)
  .then(function(res){
   var predicted=plan.predicted;
+  if(plan.withMeta){ /* meta already on-chain in the launch tx — show it now */
+   crozaMetaCache[predicted.toLowerCase()]={image:pendingLaunchImage||"",description:plan.values.desc||"",x:plan.values.twitter||"",website:plan.values.website||"",telegram:plan.values.telegram||"",updatedAt:Math.floor(Date.now()/1000)};
+   try{localStorage.setItem("crozaMetaV1",JSON.stringify(crozaMetaCache))}catch(e){}
+  }
   return readContract(CROZA_LAUNCH_FACTORY,["function tokenIdOf(address) view returns (uint256)"],"tokenIdOf",[predicted])
    .then(function(id){return id>0n}).catch(function(){return false})
    .then(function(exists){
@@ -17512,16 +17591,18 @@ function confirmLaunch(){
      +"<br><button class=\"smallBtn solid\" id=\"copyLaunchedCa\" type=\"button\">Copy contract</button> "
      +"<button class=\"smallBtn\" id=\"tradeLaunched\" type=\"button\">Trade it</button> "
      +"<button class=\"smallBtn\" id=\"coinLaunched\" type=\"button\">Open coin page</button>"
-     +((pendingLaunchImage||plan.values.desc||plan.values.twitter||plan.values.website||plan.values.telegram)
-       ?"<br><br><b>Last step:</b> save your image + description + links on-chain so they show on the board (gas only).<br><button class=\"smallBtn solid\" id=\"saveMetaLaunched\" type=\"button\">Save image on-chain</button><p class=\"claimStatus\" id=\"saveMetaStatus\"></p>":"");
+     +(plan.withMeta
+       ?((pendingLaunchImage||plan.values.desc||plan.values.twitter||plan.values.website||plan.values.telegram)?"<br><br>✅ image + description + links saved on-chain in the launch transaction — they show on the board and coin page automatically.":"")
+       :((pendingLaunchImage||plan.values.desc||plan.values.twitter||plan.values.website||plan.values.telegram)
+         ?"<br><br><b>Last step:</b> save your image + description + links on-chain so they show on the board (gas only).<br><button class=\"smallBtn solid\" id=\"saveMetaLaunched\" type=\"button\">Save image on-chain</button><p class=\"claimStatus\" id=\"saveMetaStatus\"></p>":""));
     var cp=$("#copyLaunchedCa");if(cp)cp.addEventListener("click",function(){copyText(predicted,"contract copied ☁️")});
     var tr=$("#tradeLaunched");if(tr)tr.addEventListener("click",function(){
-     tradePinned={name:plan.values.name,sym:plan.values.symbol,addr:predicted,price:0,vol24:0,liq:0,fdv:0,ch24:0,dex:"uniswap-v4-x-layer",created:new Date().toISOString(),img:null,tx24:0,ch1:0,ch6:0,ch5m:0};
+     tradePinned={name:plan.values.name,sym:plan.values.symbol,addr:predicted,price:0,vol24:0,liq:0,fdv:0,ch24:0,dex:"uniswap-v4-x-layer",created:new Date().toISOString(),img:pendingLaunchImage||null,tx24:0,ch1:0,ch6:0,ch5m:0};
      setTradeSide("buy");go("trade");renderTradeSelect();$("#tradeToken").value=predicted;scheduleTradeQuote();
     });
     var cn=$("#coinLaunched");if(cn)cn.addEventListener("click",function(){fetchFeed();setTimeout(function(){openToken(predicted)},600)});
     var sm=$("#saveMetaLaunched");if(sm)sm.addEventListener("click",function(){
-     saveTokenMeta(predicted,{image:pendingLaunchImage,description:plan.values.desc||"",x:plan.values.twitter||"",website:plan.values.website||"",telegram:plan.values.telegram||""},$("#saveMetaStatus"),sm);
+     saveTokenMeta(predicted,{image:pendingLaunchImage,description:plan.values.desc||"",x:plan.values.twitter||"",website:plan.values.website||"",telegram:plan.values.telegram||"",factory:CROZA_LAUNCH_FACTORY},$("#saveMetaStatus"),sm);
     });
     launchPlan=null;$("#launchPreview").hidden=true;
     setTimeout(fetchFeed,4000);
@@ -17539,14 +17620,18 @@ function confirmLaunch(){
 var deployBusy=false,deployGasAt=0;
 function isDeployOwner(addr){return !!addr&&CROZA_DEPLOY_OWNERS.indexOf(String(addr).toLowerCase())>-1}
 function renderDeployPanel(){
+ var hint=$("#lnImgHint");
+ if(hint)hint.textContent=crozaLaunchIsV3()
+  ?"Your image + description + links are saved on-chain in the same launch transaction — one signature total, then they show automatically on the board and coin page."
+  :"After launch you sign once more (gas only) to save this image + description + links on-chain — factory v3 makes this automatic in the launch transaction.";
  var card=$("#deployCard");if(!card)return;
- if(CROZA_FACTORY_V2_HARDCODED){card.hidden=true;return}
+ if(CROZA_FACTORY_V3_HARDCODED){card.hidden=true;return}
  card.hidden=false;
  var pill=$("#deployPill"),btn=$("#deployFactoryBtn"),conn=$("#deployConnectBtn"),note=$("#deployOwnerNote");
- if(CROZA_FACTORY_V2){
+ if(CROZA_FACTORY_V3){
   $("#deployBody").hidden=true;$("#deployDone").hidden=false;
-  pill.textContent="Factory v2 live";pill.classList.add("live");
-  $("#deployFactoryAddr").textContent=CROZA_FACTORY_V2;
+  pill.textContent="Factory v3 live";pill.classList.add("live");
+  $("#deployFactoryAddr").textContent=CROZA_FACTORY_V3;
   return;
  }
  $("#deployBody").hidden=false;$("#deployDone").hidden=true;
@@ -17556,21 +17641,21 @@ function renderDeployPanel(){
   dep.textContent="connect the owner wallet";
   btn.disabled=true;btn.textContent="Connect owner wallet to deploy";
   conn.hidden=false;
-  note.textContent="Owner only: this button only works for the Croza owner wallet. Everyone else can keep launching below on factory v1.";
+  note.textContent="Owner only: this button only works for the Croza owner wallet. Everyone else can keep launching below on factory v3.";
  }else if(!isDeployOwner(walletAddr)){
   dep.textContent=walletAddr;
   btn.disabled=true;btn.textContent="Owner wallet only";
   conn.hidden=true;
-  note.textContent="This wallet is not the Croza owner wallet, so it cannot deploy factory v2. The owner deploys it once; launches below keep using factory v1 until v2 is hardcoded.";
+  note.textContent="This wallet is not the Croza owner wallet, so it cannot deploy factory v3. The owner deploys it once; launches below keep using factory v2 until v2 is hardcoded.";
  }else{
   dep.textContent=walletAddr;
-  btn.disabled=deployBusy;btn.textContent=deployBusy?"Deploying\u2026":"Deploy factory v2 · sign in "+signerName();
+  btn.disabled=deployBusy;btn.textContent=deployBusy?"Deploying\u2026":"Deploy factory v3 · sign in "+signerName();
   conn.hidden=true;
   note.textContent="Owner wallet connected \u2713 Simulation runs first; if it reverts, nothing is sent. You approve the one creation transaction in your wallet.";
  }
 }
 function refreshDeployGas(){
- if(CROZA_FACTORY_V2||Date.now()-deployGasAt<30000)return;
+ if(CROZA_FACTORY_V3||Date.now()-deployGasAt<30000)return;
  deployGasAt=Date.now();
  var from=walletAddr||CROZA_FEE_WALLET;
  function rpc(method,params){
@@ -17591,28 +17676,32 @@ function refreshDeployGas(){
 }
 function deployFactory(){
  var status=$("#deployStatus"),btn=$("#deployFactoryBtn");
- if(deployBusy||CROZA_FACTORY_V2)return;
+ if(deployBusy||CROZA_FACTORY_V3)return;
  if(!walletAddr){openConnect("signin");return}
- if(!isDeployOwner(walletAddr)){status.textContent="\U0001f326\ufe0f owner wallet only \u2014 this wallet cannot deploy Croza factory v2.";return}
+ if(!isDeployOwner(walletAddr)){status.textContent="\U0001f326\ufe0f owner wallet only \u2014 this wallet cannot deploy Croza factory v3.";return}
  deployBusy=true;renderDeployPanel();
- status.textContent="simulating the factory v2 deploy on X Layer\u2026";
+ status.textContent="simulating the factory v3 deploy on X Layer\u2026";
  var tx={from:walletAddr,data:CROZA_FACTORY_DEPLOY_DATA,value:0};
  ethCall(tx).then(function(){
   return estimateGasTx(tx).catch(function(){return null});
  }).then(function(gas){
   status.textContent="simulation passed \u2713"+(gas?" · gas estimate "+gas.toLocaleString("en-US"):"")+" \u2014 opening your wallet to sign the deploy\u2026";
-  return sendAndWait({value:0,data:CROZA_FACTORY_DEPLOY_DATA},status,"deploy Croza factory v2");
+  return sendAndWait({value:0,data:CROZA_FACTORY_DEPLOY_DATA},status,"deploy Croza factory v3");
  }).then(function(res){
   var addr=res&&res.receipt&&res.receipt.contractAddress;
   if(!addr)throw new Error("deploy confirmed but the receipt has no contract address \u2014 check the explorer link above and send Muse the tx hash");
-  CROZA_FACTORY_V2=addr;
-  try{localStorage.setItem("crozaFactoryV2",addr)}catch(e){}
+  CROZA_FACTORY_V3=addr;
+  try{localStorage.setItem("crozaFactoryV3",addr)}catch(e){}
+  CROZA_LAUNCH_FACTORY=addr; /* this browser launches on v3 right away */
+  if(CROZA_FACTORIES.indexOf(addr)<0)CROZA_FACTORIES.push(addr);
+  readContract(addr,["function locker() view returns (address)"],"locker",[])
+   .then(function(lk){CROZA_LOCKER_V3=lk;try{localStorage.setItem("crozaLockerV3",lk)}catch(e){}}).catch(function(){});
   deployBusy=false;
   renderDeployPanel();
   var ds=$("#deployDoneStatus");
   if(ds)ds.innerHTML="tx: <a target=\"_blank\" rel=\"noopener\" href=\""+explorerTx(res.hash)+"\">"+esc(res.hash)+"</a>";
   refreshLaunchWalletNote();
-  toast("Croza factory v2 is live 🎉");
+  toast("Croza factory v3 is live 🎉");
   var card=$("#deployCard");if(card)card.scrollIntoView({behavior:"smooth",block:"nearest"});
  }).catch(function(e){
   deployBusy=false;renderDeployPanel();
@@ -17621,7 +17710,7 @@ function deployFactory(){
 }
 $("#deployFactoryBtn").addEventListener("click",deployFactory);
 $("#deployConnectBtn").addEventListener("click",function(){openConnect("signin")});
-$("#deployCopyBtn").addEventListener("click",function(){if(CROZA_FACTORY_V2)copyText(CROZA_FACTORY_V2,"factory v2 address copied \u2601\ufe0f")});
+$("#deployCopyBtn").addEventListener("click",function(){if(CROZA_FACTORY_V3)copyText(CROZA_FACTORY_V3,"factory v3 address copied \u2601\ufe0f")});
 renderDeployPanel();refreshDeployGas();
 
 /* deploy CrozaMeta registry (owner only, Launch page) */
@@ -17629,7 +17718,7 @@ var CROZA_META_DEPLOY_DATA="0x60e0346100a957601f610d4a38819003918201601f19168301
 var metaDeployBusy=false;
 function renderMetaDeployPanel(){
  var card=$("#metaDeployCard");if(!card)return;
- if(CROZA_META_HARDCODED){card.hidden=true;return}
+ card.hidden=true;return; /* retired: factory v3 saves meta in the launch tx */
  card.hidden=false;
  var pill=$("#metaDeployPill"),btn=$("#metaDeployBtn");
  if(CROZA_META){
@@ -17679,12 +17768,14 @@ renderMetaDeployPanel();
 
 /* A localStorage factory with no code on-chain is stale/wrong: drop it and
    show the deploy panel again instead of enabling launch against nothing. */
-if(CROZA_FACTORY_V2&&!CROZA_FACTORY_V2_HARDCODED){
+if(CROZA_FACTORY_V3&&!CROZA_FACTORY_V3_HARDCODED){
  fetch("https://rpc.xlayer.tech",{method:"POST",headers:{"content-type":"application/json"},
-  body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_getCode",params:[CROZA_FACTORY_V2,"latest"]})})
+  body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_getCode",params:[CROZA_FACTORY_V3,"latest"]})})
  .then(function(r){return r.json()}).then(function(d){
   if(d&&d.result==="0x"){
-   CROZA_FACTORY_V2="";try{localStorage.removeItem("crozaFactoryV2")}catch(e){}
+   CROZA_FACTORY_V3="";CROZA_LOCKER_V3="";CROZA_LAUNCH_FACTORY=CROZA_FACTORY_V2;
+   CROZA_FACTORIES=[CROZA_FACTORY_V1,CROZA_FACTORY_V2_ADDR];
+   try{localStorage.removeItem("crozaFactoryV3");localStorage.removeItem("crozaLockerV3")}catch(e){}
    renderDeployPanel();refreshLaunchWalletNote();refreshDeployGas();
   }
  }).catch(function(){});
@@ -17756,7 +17847,7 @@ function loadCrozaStats(force){
    var pid=ethers.keccak256(ethers.AbiCoder.defaultAbiCoder().encode(
     ["address","address","uint24","int24","address"],
     [ethers.ZeroAddress,it.addr,fee,200,ethers.ZeroAddress])).toLowerCase();
-   poolOf[it.addr.toLowerCase()]=pid;byPool[pid]=it;byTokenId[String(it.tokenId)]=it;
+   poolOf[it.addr.toLowerCase()]=pid;byPool[pid]=it;byTokenId[(it.locker||crozaLockerFor(it.factory)||"").toLowerCase()+":"+String(it.tokenId)]=it;
   });
   return xlRpcBatch([["eth_blockNumber",[]]]).then(function(bres){
    var bn=bres[0]&&bres[0].result?parseInt(bres[0].result,16):0;
@@ -17773,13 +17864,13 @@ function loadCrozaStats(force){
    if(poolIds.length&&bn>=mainFrom)
     jobs.push(scanLogsRange(V4_POOL_MANAGER,[V4_SWAP_TOPIC,poolIds],mainFrom,bn));
    if(bn>=mainFrom)
-    jobs.push(scanLogsRange([CROZA_LOCKER_V1,CROZA_LOCKER_V2],[CROZA_COLLECTED_TOPIC],mainFrom,bn));
+    jobs.push(scanLogsRange(crozaLockers(),[CROZA_COLLECTED_TOPIC],mainFrom,bn));
    return jobs.reduce(function(pr,j){return pr.then(function(acc){return j.then(function(p){acc.push(p);return acc})})},Promise.resolve([])).then(function(parts){
     var failed=parts.reduce(function(s,p){return s+p.failed},0);
     if(failed)throw new Error("log scan incomplete");
     parts.forEach(function(p){p.logs.forEach(function(l){
-     if(l.address&&(l.address.toLowerCase()===CROZA_LOCKER_V1.toLowerCase()||l.address.toLowerCase()===CROZA_LOCKER_V2.toLowerCase())){
-      var tid=BigInt(l.topics[1]).toString(),it2=byTokenId[tid];if(!it2)return;
+     if(l.address&&crozaLockers().some(function(x){return x.toLowerCase()===l.address.toLowerCase()})){
+      var tid=BigInt(l.topics[1]).toString(),it2=byTokenId[l.address.toLowerCase()+":"+tid];if(!it2)return;
       var h=(l.data||"").replace(/^0x/,""),w=function(i){return h.substr(i*64,64)};
       var per2=statsPer(cache,it2.addr);
       per2.claimedCreatorOkb+=Number(BigInt("0x"+w(2)))/1e18;
@@ -18457,7 +18548,7 @@ var ZH={
 "Copy launch summary":"复制发射摘要","Ask croza about fees":"问 croza 费用",
 "Cancel preview":"取消预览","← Back":"← 返回","Preview launch":"预览发射",
 "Factory not deployed yet":"\u5de5\u5382\u5c1a\u672a\u90e8\u7f72",
-"Deploy Croza factory":"\u90e8\u7f72 Croza \u5de5\u5382","Deploy Croza factory v2":"\u90e8\u7f72 Croza \u5de5\u5382 v2","Not deployed yet":"\u5c1a\u672a\u90e8\u7f72","v2 not deployed yet":"v2 \u5c1a\u672a\u90e8\u7f72","Factory live":"\u5de5\u5382\u5df2\u4e0a\u7ebf","Factory v2 live":"\u5de5\u5382 v2 \u5df2\u4e0a\u7ebf","Claim fees":"\u9886\u53d6\u8d39\u7528","OKB only":"\u4ec5 OKB",
+"Deploy Croza factory":"\u90e8\u7f72 Croza \u5de5\u5382","Deploy Croza factory v2":"\u90e8\u7f72 Croza \u5de5\u5382 v2","Deploy Croza factory v3":"\u90e8\u7f72 Croza \u5de5\u5382 v3","v3 not deployed yet":"v3 \u5c1a\u672a\u90e8\u7f72","Factory v3 is live 🎉":"\u5de5\u5382 v3 \u5df2\u4e0a\u7ebf 🎉","Not deployed yet":"\u5c1a\u672a\u90e8\u7f72","v2 not deployed yet":"v2 \u5c1a\u672a\u90e8\u7f72","Factory live":"\u5de5\u5382\u5df2\u4e0a\u7ebf","Factory v2 live":"\u5de5\u5382 v2 \u5df2\u4e0a\u7ebf","Claim fees":"\u9886\u53d6\u8d39\u7528","OKB only":"\u4ec5 OKB",
 "One signature from the owner wallet puts the Croza factory on X Layer. After that, launch signing below opens for everyone. You sign in your own wallet \u2014 Croza never holds keys.":"\u6240\u6709\u8005\u94b1\u5305\u7684\u4e00\u6b21\u7b7e\u540d\u5373\u53ef\u5c06 Croza \u5de5\u5382\u90e8\u7f72\u5230 X Layer\u3002\u4e4b\u540e\uff0c\u4e0b\u65b9\u7684\u53d1\u5c04\u7b7e\u540d\u5c06\u5bf9\u6240\u6709\u4eba\u5f00\u653e\u3002\u4f60\u5728\u81ea\u5df1\u7684\u94b1\u5305\u4e2d\u7b7e\u540d\u2014\u2014Croza \u6c38\u4e0d\u4fdd\u7ba1\u4f60\u7684\u79c1\u94a5\u3002",
 "Chain":"\u94fe","Deployer":"\u90e8\u7f72\u8005","Fee wallet (locked in)":"\u8d39\u7528\u94b1\u5305\uff08\u5df2\u9501\u5b9a\uff09","Launch fee (locked in)":"\u53d1\u5c04\u8d39\uff08\u5df2\u9501\u5b9a\uff09","Value sent":"\u53d1\u9001\u91d1\u989d","Gas estimate":"Gas \u9884\u4f30",
 "connect the owner wallet":"\u8fde\u63a5\u6240\u6709\u8005\u94b1\u5305",
