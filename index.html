@@ -14567,12 +14567,14 @@ function saveTokenMeta(tokenAddr,meta,statusEl,btn){
  });
 }
 
-/* Owner test launches — hidden from board, stats, alerts and claim lists.
-   They still exist on-chain; this only keeps them off the public site. */
+/* Hidden launches — owner tests plus the $CROZA clone. Hidden from board,
+   stats, alerts and claim lists. They still exist on-chain; this only keeps
+   them off the public site. Official $CROZA is CROZA_OFFICIAL_CA below. */
 var CROZA_HIDDEN_ADDRS={
  "0x8aa51610f93de8fd4f3bab5751ec4b98c8e87732":1, /* Test ($TEST) */
  "0x12110d03e67cba79d4e62dccfc66a7621f1b004d":1, /* Test v2 ($TEST) */
- "0xd7f285c18fd4455b15b41f990951559150eff2f0":1  /* Crumble ($CRUMB) — v3 test launch */
+ "0xd7f285c18fd4455b15b41f990951559150eff2f0":1, /* Crumble ($CRUMB) — v3 test launch */
+ "0x8d84143757e805e5ca8261d785d36629ac2f83b1":1  /* Croza ($CROZA) clone — not official, hidden */
 };
 function isHiddenCrozaAddr(addr){return !!CROZA_HIDDEN_ADDRS[String(addr||"").toLowerCase()]}
 function visibleCrozaLaunches(items){return (items||[]).filter(function(it){return !isHiddenCrozaAddr(it.addr)})}
